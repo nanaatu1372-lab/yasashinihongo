@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nihongo Michi リンク</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm teacher, calm and clear, bilingual
+   IDEA: a trail map at a mountain path entrance (michi = path), each stop a signpost
+   PICTURE: Mt Fuji with a red sun over layered waves, as on the book covers
+   COLOUR and TYPE: deep indigo ground, white cards, vermilion sun accent; Zen Maru Gothic + Noto Sans JP
+   LAYOUT: one column, picture header, grouped signposts, footer promise */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0f1b2d);--ink:light-dark(#14213a,#eef2f8);--sub:light-dark(#4b5a73,#a9b6cc);--card:light-dark(#ffffff,#18273e);--line:light-dark(#dde3ee,#2a3b57);--navy:#1c2f4e;--red:#d9462f;--soon:light-dark(#eef1f6,#22324c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.hero{background:var(--navy);color:#fff;padding:28px max(5vw,18px) 0;text-align:center;overflow:hidden}
+.hero h1{font:700 clamp(30px,7vw,44px)/1.05 "Zen Maru Gothic",sans-serif;margin:0 0 6px;text-wrap:balance}
+.hero p{margin:0 auto;max-width:34em;color:#d7e0ef;font-size:15px}
+.hero svg{display:block;width:min(520px,100%);height:auto;margin:14px auto 0}
+main{max-width:620px;margin:0 auto;padding:22px max(4vw,14px) 40px}
+h2{font:700 20px/1.2 "Zen Maru Gothic",sans-serif;margin:30px 4px 10px;display:flex;gap:10px;align-items:center}
+h2 i{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
+.c{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;text-decoration:none;color:inherit;transition:transform .15s}
+a.c:hover,a.c:focus-visible{transform:translateY(-2px);outline:2px solid var(--red);outline-offset:2px}
+.c b{display:block;font-size:17px;line-height:1.35}
+.c span{display:block;color:var(--sub);font-size:14px;margin-top:2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;margin-top:8px;background:var(--red);color:#fff}
+.tag.free{background:#2e7d5b}.tag.soon{background:var(--soon);color:var(--sub)}
+.book{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;text-align:center}
+:root[data-theme=dark] .btn{background:#2c4a78}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#2c4a78}}
+.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.soonc{background:var(--soon);border-style:dashed}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px;max-width:620px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.c{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Nihongo Michi</h1>
+  <p>日本語と日本の文化を、やさしく。<br>Learn Japanese and Japanese culture, step by step.</p>
+  <svg viewBox="0 0 520 150" role="img" aria-label="富士山と赤い太陽">
+    <circle cx="375" cy="58" r="30" fill="#d9462f"/>
+    <path d="M60 150 L200 40 Q215 30 230 40 L370 150Z" fill="#e9eef7"/>
+    <path d="M200 40 Q215 30 230 40 L262 66 L246 60 L232 70 L215 58 L199 70 L185 60 L168 66Z" fill="#fff"/>
+    <path d="M0 132 Q65 112 130 132 T260 132 T390 132 T520 132 V150 H0Z" fill="#3a5a8c"/>
+    <path d="M0 142 Q65 124 130 142 T260 142 T390 142 T520 142 V150 H0Z" fill="#5d82b8"/>
+  </svg>
+</header>
+<main>
+  <h2><i></i>無料で学ぶ <small>Free</small></h2>
+  <a class="c" href="https://claude.ai/artifact/LBSmAmg3PSs3w6wK4crVPy">
+    <b>JLPT N5〜N1 無料練習・模擬テスト</b>
+    <span>Free JLPT N5–N1 practice, mock tests and skill check (10-language guide)</span>
+    <em class="tag free">無料 Free</em>
+  </a>
+  <a class="c" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv">
+    <b>無料レッスン｜Japanese Through Culture</b>
+    <span>動画・音声・クイズで学ぶ「文化の違い」5課（CEFR B1 / JLPT N3） · Videos, audio and quizzes</span>
+    <em class="tag free">無料 Free</em>
+  </a>
+
+  <h2><i></i>カッパとテングの日本語 テキスト</h2>
+  <p style="margin:0 4px;color:var(--sub);font-size:14px">JLPTレベル別の教科書。Kappa &amp; Tengu Japanese textbooks by JLPT level.</p>
+  <div class="c">
+    <b>JLPT N5 テキスト</b><span>はじめての日本語 · Beginner（紙の本・Kindle）</span>
+    <div class="row">
+      <a class="btn" href="https://amzn.asia/d/0bLk6eoK">Amazon.co.jp で見る</a>
+      <a class="btn" href="https://www.amazon.com/s?k=Kappa%20Tengu%20Japanese%20N5%20Nihongo%20Michi">Amazon.com で見る</a>
+    </div>
+  </div>
+  <div class="c">
+    <b>JLPT N4 テキスト</b><span>初級の仕上げ · Upper beginner（紙の本・Kindle）</span>
+    <div class="row">
+      <a class="btn" href="https://www.amazon.co.jp/s?k=%E3%82%AB%E3%83%83%E3%83%91%E3%81%A8%E3%83%86%E3%83%B3%E3%82%B0%E3%81%AE%E6%97%A5%E6%9C%AC%E8%AA%9E%20N4">Amazon.co.jp で見る</a>
+      <a class="btn" href="https://www.amazon.com/s?k=Kappa%20Tengu%20Japanese%20N4%20Nihongo%20Michi">Amazon.com で見る</a>
+    </div>
+  </div>
+  <div class="c soonc">
+    <b>JLPT N3・N2・N1 テキスト</b>
+    <span>2026年12月発売予定（N3 → N2 → N1の順）・レベル別の学習ノートも同時に · Coming in December 2026, with matching study notebooks</span>
+    <em class="tag soon">近日発売 Coming soon</em>
+  </div>
+
+  <h2><i></i>学校・先生向け教科書</h2>
+  <div class="c soonc">
+    <b>日本語で学ぶ 文化の違い 学校版</b>
+    <span>CEFR B1 / JLPT N3・5課・全問解答つき・無料の教師用手引き · School edition with free Teacher's Guide</span>
+    <em class="tag soon">発売準備中 Coming soon</em>
+  </div>
+
+  <h2><i></i>仕事の日本語</h2>
+  <a class="c" href="https://naomi-s-site-ede6.thinkific.com">
+    <b>介護の日本語 模擬テスト（15問）</b>
+    <span>介護日本語評価試験の練習に · Practice test for the Japanese for Care Work test</span>
+    <em class="tag">$3</em>
+  </a>
+  <div class="c">
+    <b>ビジネス日本語ワークブック（PDF・6課・24ページ）</b>
+    <span>外国人スタッフと働く職場に · Business Japanese workbook, instant PDF download</span>
+    <div class="row">
+      <a class="btn" href="https://buy.stripe.com/dRm8wP4N8gQM5Lm9j9aMU03">購入する ¥1,480</a>
+      <a class="btn alt" href="https://note.com/nihongomichi/n/n4539a7124407">noteで購入</a>
+    </div>
+  </div>
+
+  <h2><i></i>フォローする</h2>
+  <div class="row">
+    <a class="btn alt" href="https://www.instagram.com/nihongo_michi00/">Instagram</a>
+    <a class="btn alt" href="https://www.tiktok.com/@nihongomichi00">TikTok</a>
+    <a class="btn alt" href="https://www.youtube.com/channel/UC-I_5xY2hqW3AqOy-mAFfVg">YouTube</a>
+    <a class="btn alt" href="https://note.com/nihongomichi">note</a>
+  </div>
+</main>
+<footer>指導歴20年の日本語教師がつくる教材です。誇大な表現や、にせのレビューは使いません。<br>Made by a Japanese teacher with 20 years of experience. Honest descriptions only.</footer>
+</body>
+</html>
