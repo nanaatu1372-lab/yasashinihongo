@@ -1,0 +1,689 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ブロックランド算数たんけん</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* Layout: a block-world strip on top, a 5-block route map, then one zone "card" at a time. Pixel display face for game signage, rounded gothic for reading. */
+:root{
+  --sky:#cfe8f3; --sky2:#e9f5f9;
+  --paper:#fbfaf5; --ink:#23281f; --muted:#5c6656; --line:#d5d9c9;
+  --grass:#6aa83f; --grass-d:#4f8a2c; --dirt:#8a5a35; --dirt-d:#6c4427;
+  --stone:#8d9196; --stone-d:#6f7378; --wood:#a7783f; --wood-d:#7d5629;
+  --leaf:#3f8a3a; --gem:#2fb8b0; --gold:#e3b23c; --red:#c8453a; --ok:#2f8a4a;
+  --accent:#2a7f86;
+  --f-disp:"DotGothic16","Hiragino Kaku Gothic ProN",monospace;
+  --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --sky:#121a30; --sky2:#1b2442; --paper:#1e2536; --ink:#eef1f6; --muted:#a8b0c0; --line:#343d55;
+  --accent:#5fd0d6; --ok:#5cc87a; --red:#ef7a6e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --sky:#121a30; --sky2:#1b2442; --paper:#1e2536; --ink:#eef1f6; --muted:#a8b0c0; --line:#343d55;
+  --accent:#5fd0d6; --ok:#5cc87a; --red:#ef7a6e; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:linear-gradient(var(--sky),var(--sky2) 320px);background-color:var(--sky2);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:400;text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(26px,6vw,38px);letter-spacing:.04em}
+h2{font-size:24px}
+h3{font-size:19px}
+p{margin:0}
+rt{font-size:.55em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* blocks */
+.blk{display:inline-block;width:var(--s,28px);aspect-ratio:1;flex:none;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 3px 3px 0 rgba(255,255,255,.22)}
+.b-grass{background:linear-gradient(var(--grass) 0 32%,var(--grass-d) 32% 40%,var(--dirt) 40%)}
+.b-dirt{background:radial-gradient(circle at 30% 30%,var(--dirt-d) 12%,transparent 13%),radial-gradient(circle at 70% 65%,var(--dirt-d) 10%,transparent 11%),var(--dirt)}
+.b-stone{background:radial-gradient(circle at 25% 70%,var(--stone-d) 14%,transparent 15%),radial-gradient(circle at 70% 30%,var(--stone-d) 12%,transparent 13%),var(--stone)}
+.b-wood{background:repeating-linear-gradient(90deg,var(--wood) 0 22%,var(--wood-d) 22% 28%)}
+.b-leaf{background:radial-gradient(circle at 30% 30%,#2f6e2b 14%,transparent 15%),radial-gradient(circle at 70% 70%,#58a24f 14%,transparent 15%),var(--leaf)}
+.b-gem{background:radial-gradient(circle at 30% 35%,var(--gem) 14%,transparent 15%),radial-gradient(circle at 68% 62%,var(--gem) 16%,transparent 17%),var(--stone)}
+.b-gold{background:radial-gradient(circle at 35% 40%,var(--gold) 14%,transparent 15%),radial-gradient(circle at 66% 66%,var(--gold) 12%,transparent 13%),var(--stone)}
+.b-egg{background:radial-gradient(ellipse 30% 38% at 50% 55%,#f6eedb 98%,transparent 100%),var(--wood-d)}
+.b-apple{background:radial-gradient(circle at 50% 58%,var(--red) 32%,transparent 33%),linear-gradient(90deg,transparent 46%,var(--wood-d) 46% 54%,transparent 54%) top/100% 30% no-repeat,var(--grass-d)}
+.b-left{outline:2px dashed var(--red);outline-offset:-2px;opacity:.85}
+
+/* top strip */
+.world{border-radius:4px;overflow:hidden;display:grid;gap:0}
+.skyline{display:flex;align-items:flex-end;gap:0;height:84px;overflow:hidden}
+.ground{display:flex;overflow:hidden}
+.ground .blk{--s:34px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.inv{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);padding:6px 12px;border-radius:4px;font-family:var(--f-disp);font-size:18px}
+.inv .blk{--s:22px}
+.lead{color:var(--muted);max-width:60ch}
+
+/* route map */
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.zbtn{background:var(--paper);border:2px solid var(--line);border-radius:4px;padding:10px 6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center;position:relative}
+.zbtn .blk{--s:34px}
+.zbtn .n{font-family:var(--f-disp);font-size:13px;color:var(--muted);letter-spacing:.06em}
+.zbtn .t{font-weight:700;font-size:13px;line-height:1.3}
+.zbtn[aria-current="true"]{border-color:var(--accent);box-shadow:0 4px 0 var(--accent)}
+.zbtn .chk{position:absolute;top:4px;right:6px;color:var(--ok);font-weight:900;font-size:15px}
+@media (max-width:480px){.zbtn .t{font-size:11.5px}.zbtn .blk{--s:28px}}
+
+/* stage */
+.stage{background:var(--paper);border:2px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.tag{font-family:var(--f-disp);font-size:13px;letter-spacing:.08em;color:var(--accent)}
+.npc{display:flex;gap:12px;align-items:flex-start}
+.npc .face{width:44px;height:44px;flex:none;background:
+  linear-gradient(var(--ink),var(--ink)) 10px 16px/7px 7px no-repeat,
+  linear-gradient(var(--ink),var(--ink)) 27px 16px/7px 7px no-repeat,
+  linear-gradient(#7a4b2a,#7a4b2a) 14px 30px/16px 5px no-repeat,#d9a874;box-shadow:inset -3px -3px 0 rgba(0,0,0,.2)}
+.bubble{background:var(--sky2);border:2px solid var(--line);border-radius:4px;padding:10px 14px;min-width:0}
+.steps{display:flex;flex-direction:column;gap:6px;margin:0;padding-left:1.4em}
+.grid{display:grid;gap:3px;justify-content:start;overflow-x:auto;padding:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.num{width:96px;padding:8px 10px;border:2px solid var(--line);border-radius:4px;background:var(--paper);font-family:var(--f-disp);font-size:22px;text-align:center;font-variant-numeric:tabular-nums}
+.btn{font-family:var(--f-disp);font-size:18px;padding:8px 18px;border-radius:4px;border:none;cursor:pointer;background:var(--grass-d);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.btn.sub{background:var(--stone-d)}
+.btn.gem{background:var(--accent);color:#0d2326}
+.fb{font-weight:700;min-height:1.7em}
+.fb.ok{color:var(--ok)} .fb.ng{color:var(--red)}
+.tip{border-left:6px solid var(--gold);background:var(--sky2);padding:10px 14px;border-radius:0 4px 4px 0;font-size:15px}
+.tip b{font-family:var(--f-disp);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);border-radius:4px;padding:4px 10px;background:var(--paper);cursor:pointer;font-family:var(--f-disp);font-size:16px;min-width:44px}
+.chip.on{background:var(--grass-d);color:#fff;border-color:var(--grass-d)}
+.chip.found{border-color:var(--ok)}
+.bar{height:12px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gem)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:2px solid var(--line);border-radius:4px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:4px;flex:none}
+textarea,select,input[type=text]{border:2px solid var(--line);border-radius:4px;background:var(--paper);padding:8px 10px;width:100%}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px;min-width:0}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pitem{border:2px solid var(--line);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.stat{border:2px solid var(--line);border-radius:4px;padding:8px 12px}
+.stat .v{font-family:var(--f-disp);font-size:26px;font-variant-numeric:tabular-nums}
+.stat .k{font-size:13px;color:var(--muted)}
+details.adult{background:var(--paper);border:2px dashed var(--line);border-radius:4px;padding:12px 16px;font-size:15px}
+details.adult summary{cursor:pointer;font-weight:700}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted)}
+.mine{animation:crack .35s steps(3)}
+@keyframes crack{50%{transform:scale(.9) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.mine{animation:none}}
+.small{font-size:14px;color:var(--muted)}
+
+/* mode tabs + craft workshop */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab{font-family:var(--f-disp);font-size:18px;padding:10px;border-radius:4px;border:2px solid var(--line);background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tab .blk{--s:22px}
+.tab[aria-selected="true"]{background:var(--dirt);border-color:var(--dirt-d);color:#fff;box-shadow:inset 0 -4px 0 var(--dirt-d)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ccard{background:var(--paper);border:2px solid var(--line);border-radius:4px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;min-width:0}
+.ccard .blk{grid-row:span 2}
+.ccard .t{font-weight:900;font-size:15px;line-height:1.3}
+.ccard .small{font-size:12.5px;font-variant-numeric:tabular-nums}
+.ccard[aria-current="true"]{border-color:var(--accent);box-shadow:0 4px 0 var(--accent)}
+.sec{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:2px dashed var(--line)}
+.mat{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.mat li{border:2px solid var(--line);border-radius:4px;padding:2px 10px;font-size:15px;background:var(--sky2)}
+.warn{border-left:6px solid var(--red);background:var(--sky2);padding:8px 14px;border-radius:0 4px 4px 0;font-size:15px}
+.chartbox{overflow-x:auto}
+.chartbox svg{display:block}
+.chartbox .lbl{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
+.chartbox .val{fill:var(--ink);font-size:12px;font-family:var(--f-disp)}
+.chartbox .base{stroke:var(--line);stroke-width:2}
+.chartbox .bar0{fill:var(--grass-d)} .chartbox .bar1{fill:var(--gem)}
+.recs{display:flex;flex-direction:column;gap:4px;font-size:15px;font-variant-numeric:tabular-nums}
+.recs div{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:2px 0}
+.unit{font-family:var(--f-disp);font-size:18px}
+.wr{border:3px solid var(--gold);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--sky2)}
+.wr-top{display:flex;gap:12px;align-items:center}
+.wr-badge{flex:none;width:58px;height:58px;display:grid;place-items:center;text-align:center;font-family:var(--f-disp);font-size:14px;line-height:1.2;background:var(--gold);color:#2b2105;box-shadow:inset -4px -4px 0 rgba(0,0,0,.2),inset 4px 4px 0 rgba(255,255,255,.3)}
+.wr-big{font-family:var(--f-disp);font-size:clamp(30px,8vw,42px);line-height:1.1;font-variant-numeric:tabular-nums}
+.wr svg .rl{fill:var(--ink);font-size:12px;font-family:var(--f-body)}
+.wr svg .rv{fill:var(--ink);font-size:12px;font-family:var(--f-disp)}
+.wr svg .rb-w{fill:var(--gold)} .wr svg .rb-y{fill:var(--gem)} .wr svg .rb-r{fill:var(--stone)}
+.links{display:flex;flex-direction:column;gap:6px}
+.lbtn{display:block;padding:8px 12px;border-radius:4px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.lbtn:hover{border-color:var(--accent)}
+</style>
+
+<div class="wrap">
+  <div class="world" aria-hidden="true">
+    <div class="skyline" id="skyline"></div>
+    <div class="ground" id="ground"></div>
+  </div>
+
+  <div class="head">
+    <div>
+      <h1>ブロックランド<br>さんすう たんけん</h1>
+    </div>
+    <div class="inv" title="あつめた ほうせき"><span class="blk b-gem"></span><span id="gems">0</span> こ</div>
+  </div>
+  <p class="lead">5つの ばしょを じゅんばんに たんけんしよう。もんだいに せいかいすると ほうせきが もらえるよ。まちがえても だいじょうぶ。なんども ちょうせんできる！</p>
+
+  <div class="tabs" role="tablist" aria-label="あそぶ ばしょ">
+    <button class="tab" type="button" role="tab" id="tab-math"><span class="blk b-grass"></span>さんすう たんけん</button>
+    <button class="tab" type="button" role="tab" id="tab-craft"><span class="blk b-wood"></span>ものづくり こうぼう</button>
+  </div>
+
+  <div id="mathView" style="display:flex;flex-direction:column;gap:18px">
+    <nav class="route" id="route" aria-label="たんけんマップ"></nav>
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </div>
+
+  <div id="craftView" style="flex-direction:column;gap:18px" hidden>
+    <div class="cgrid" id="cgrid"></div>
+    <section class="stage" id="cstage" aria-live="polite"></section>
+  </div>
+
+  <details class="adult">
+    <summary>おうちの人・先生へ（5つのステップと きろく）</summary>
+    <p style="margin-top:8px">ノートの「Children ReAct」5段階に合わせて、ばしょを並べています。それぞれで見てほしい様子と、この端末に保存された記録です。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>段階</th><th>ばしょ・内容</th><th>見てほしい様子</th><th>記録</th></tr></thead>
+      <tbody id="adultRows"></tbody>
+    </table></div>
+    <p style="margin-top:12px"><b>ものづくり こうぼう</b>：どのチャレンジも ①作り方どおり（受け身）→②1つだけ変える（探る）→③記録して続ける（自分のものに）→④気づき→⑤生かす の順に並べています。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>チャレンジ</th><th>回数</th><th>ベスト</th><th>さいしょ→ベスト</th><th>気づき・生かすメモ</th></tr></thead>
+      <tbody id="craftRows"></tbody>
+    </table></div>
+    <p class="row" style="margin-top:10px"><button class="btn sub" id="reset" type="button">記録を消す</button><span class="small" id="resetMsg"></span></p>
+  </details>
+</div>
+
+<script>
+(function(){
+const KEY='blockland-sansu-v1';
+const base={gems:0,cur:1,done:{},
+  z1:{i:0,ok:0,ng:0},
+  z2:{target:12,found:{}},
+  z3:{ok:0,ng:0,tries:0,miss:0,q:null},
+  z4:{checks:[],note:''},
+  z5:{list:[]},
+  mode:'math',
+  craft:{sel:'plane',rec:{},notes:{}}};
+let S=base;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(JSON.parse(JSON.stringify(base)),s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const blk=(c,s)=>`<span class="blk b-${c}"${s?` style="--s:${s}px"`:''}></span>`;
+
+/* scenery */
+(function(){
+  const sky=$('#skyline');let h='';
+  const tree=()=>`<div style="display:flex;flex-direction:column;align-items:center">${blk('leaf',28).repeat(1)}<div style="display:flex">${blk('leaf',28)}${blk('leaf',28)}${blk('leaf',28)}</div>${blk('wood',28)}</div>`;
+  for(let i=0;i<24;i++){ h+= (i%7===2)?tree():(i%9===5?`<div>${blk('stone',28)}</div>`:'<div style="width:28px;flex:none"></div>'); }
+  sky.innerHTML=h;
+  $('#ground').innerHTML=blk('grass').repeat(30);
+})();
+
+const ZONES=[
+ {id:1,name:'はじめの村',icon:'grass',en:'Passive',jp:'うけみ',stage:'ステップ1　うけみ（Passive）'},
+ {id:2,name:'ひみつの森',icon:'leaf',en:'Exploring',jp:'さぐる',stage:'ステップ2　さぐる（Exploring）'},
+ {id:3,name:'ふかい どうくつ',icon:'gem',en:'Owning',jp:'自分のものに',stage:'ステップ3　自分のものにする（Owning）'},
+ {id:4,name:'見はらしの とう',icon:'stone',en:'Recognising',jp:'気づく',stage:'ステップ4　気づく（Recognising）'},
+ {id:5,name:'ぼくの せかい',icon:'gold',en:'Transferring',jp:'生かす',stage:'ステップ5　生かす（Transferring）'}];
+
+function renderRoute(){
+  $('#route').innerHTML=ZONES.map(z=>`<button class="zbtn" type="button" data-z="${z.id}" aria-current="${S.cur===z.id}">
+    ${S.done[z.id]?'<span class="chk" aria-label="クリア">✓</span>':''}
+    ${blk(z.icon)}<span class="n">${z.id}</span><span class="t">${z.name}</span></button>`).join('');
+  document.querySelectorAll('.zbtn').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.z;save();render();$('#stage').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('#gems').textContent=S.gems;
+}
+function gem(n=1){S.gems+=n;$('#gems').textContent=S.gems;}
+function npc(text){return `<div class="npc"><div class="face" aria-hidden="true"></div><div class="bubble">${text}</div></div>`}
+function head(z,title){return `<div><div class="tag">${z.stage}</div><h2>${title}</h2></div>`}
+function nextBtn(id){return id<5?`<button class="btn gem" type="button" id="goNext">つぎの ばしょへ →</button>`:''}
+function bindNext(id){const b=$('#goNext');if(b)b.onclick=()=>{S.cur=id+1;save();render();}}
+function gridHTML(rows,cols,cls,extra=0,max=300){
+  const s=Math.max(14,Math.min(30,Math.floor(max/cols)-3));
+  let h=`<div class="grid" style="grid-template-columns:repeat(${cols},${s}px)">`;
+  for(let i=0;i<rows*cols;i++)h+=blk(cls,s);
+  h+='</div>';
+  if(extra){h+=`<div class="grid" style="grid-template-columns:repeat(${cols},${s}px)">`;for(let i=0;i<extra;i++)h+=`<span class="blk b-${cls} b-left" style="--s:${s}px"></span>`;h+='</div>';}
+  return h;
+}
+
+/* ---------- ZONE 1 : guided multiplication ---------- */
+const Z1=[
+ {r:3,c:4,item:'wood',q:'木を 1れつに <b>4本</b> ずつ うえたよ。それが <b>3れつ</b>。木は ぜんぶで なん本？',hint:'4 + 4 + 4 と 同じだね。',a:12},
+ {r:5,c:6,item:'egg',q:'1つの かごに たまごが <b>6こ</b>。かごが <b>5つ</b>。たまごは なんこ？',hint:'6のだんの 九九：6×5 は？',a:30},
+ {r:7,c:8,item:'stone',q:'1日に 石を <b>8こ</b> ほるよ。<b>7日間</b> ほると なんこ？',hint:'8×7。8×5=40 に 8×2 を たすと…？',a:56},
+ {r:6,c:9,item:'dirt',q:'土ブロックの かべ。よこに <b>9こ</b>、たてに <b>6だん</b>。なんこ つかった？',hint:'9×6 と 6×9 は 同じ こたえ。',a:54},
+ {r:5,c:0,item:'apple',q:'1つの はこに りんごが <b>0こ</b>。はこが <b>5つ</b>。りんごは なんこ？',hint:'0が いくつ あっても 0 だよ。',a:0}];
+function zone1(z){
+  const st=S.z1;
+  if(st.i>=Z1.length){
+    S.done[1]=true;save();
+    return {html:head(z,'はじめの村　クリア！')+npc(`よく できたね！ ${Z1.length}もん ぜんぶ おわったよ。<br>せいかい ${st.ok}かい／まちがい ${st.ng}かい`)+
+     `<div class="row"><button class="btn sub" type="button" id="again">もういちど</button>${nextBtn(1)}</div>`,
+     bind(){$('#again').onclick=()=>{S.z1={i:0,ok:0,ng:0};save();render()};bindNext(1)}};
+  }
+  const p=Z1[st.i];
+  return {html:head(z,'村人の いうとおりに やってみよう')+
+   npc(`<b>もんだい ${st.i+1} / ${Z1.length}</b><br>${p.q}`)+
+   (p.c?gridHTML(p.r,p.c,p.item):`<div class="row">${'<span class="blk b-wood" style="--s:34px;opacity:.5"></span>'.repeat(5)}<span class="small">← からっぽの はこ 5つ</span></div>`)+
+   `<ol class="steps"><li>1つ分の 数を たしかめる</li><li>いくつ分 あるか かぞえる</li><li>かけ算の しきに する（1つ分 × いくつ分）</li></ol>
+   <div class="row"><input class="num" id="a1" type="number" inputmode="numeric" aria-label="こたえ"><button class="btn" type="button" id="ok1">こたえる</button><button class="btn sub" type="button" id="h1">ヒント</button></div>
+   <p class="fb" id="fb1"></p>
+   <div class="tip"><b>せかいの ちがい</b>　日本では「ににんが し」「さんしち にじゅういち」と 九九を うたで おぼえるね。アメリカや イギリスでは 12×12 まで おぼえることが 多いよ。インドでは 20×20 まで れんしゅうする 学校も あるんだって。</div>`,
+   bind(){
+    const fb=$('#fb1');
+    $('#h1').onclick=()=>{fb.className='fb';fb.textContent='ヒント：'+p.hint};
+    const go=()=>{const v=$('#a1').value.trim();if(v==='')return;
+      if(+v===p.a){st.ok++;gem();fb.className='fb ok';fb.textContent=`せいかい！ ほうせき ゲット！`;st.i++;save();setTimeout(render,900);}
+      else{st.ng++;save();fb.className='fb ng';fb.textContent='おしい！ ブロックを もういちど 数えてみよう。';}};
+    $('#ok1').onclick=go;$('#a1').onkeydown=e=>{if(e.key==='Enter')go()};
+   }};
+}
+
+/* ---------- ZONE 2 : explore arrays ---------- */
+function divisors(n){const d=[];for(let i=1;i<=n;i++)if(n%i===0)d.push(i);return d}
+function zone2(z){
+  const st=S.z2,t=st.target,found=st.found[t]||[],all=divisors(t);
+  return {html:head(z,'ブロックを ならべて しらべよう')+
+   npc(`ここに <b>${t}こ</b> の ブロックが あるよ。<br>なんだんに ならべると、ぴったり 長方形に なるかな？ いろいろ ためしてみよう。`)+
+   `<div class="row"><span class="small">ブロックの 数：</span>${[12,18,24].map(n=>`<button class="chip ${n===t?'on':''}" type="button" data-t="${n}">${n}こ</button>`).join('')}</div>
+   <div><div class="small">なんだんに する？</div><div class="chips" id="rows">${Array.from({length:12},(_,i)=>i+1).map(r=>`<button class="chip ${found.includes(r)?'found':''}" type="button" data-r="${r}">${r}</button>`).join('')}</div></div>
+   <div id="arr" style="min-height:60px"><p class="small">上の 数字を おしてね。</p></div>
+   <p class="fb" id="fb2"></p>
+   <div><div class="small">見つけた ならべかた：${found.length} / ${all.length}</div><div class="bar"><i style="width:${found.length/all.length*100}%"></i></div></div>
+   <p>${found.sort((a,b)=>a-b).map(r=>`<b>${r}だん × ${t/r}こ</b>`).join('、')||'まだ ないよ'}</p>
+   ${found.length===all.length?`<p class="fb ok">${t}こ の ならべかたを ぜんぶ 見つけた！ ${nextBtn(2)}</p>`:''}
+   <div class="tip"><b>せかいの ちがい</b>　数を かぞえる とき、日本では「正」の字を 書くね（5画で 5）。アメリカや ヨーロッパでは たて線を 4本 書いて、5本目で ななめに よこぎる「𝍸」の形を つかうよ。</div>`,
+   bind(){
+    document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.target=+b.dataset.t;save();render()});
+    document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+      const r=+b.dataset.r,c=Math.floor(t/r),left=t-r*c,fb=$('#fb2');
+      $('#arr').innerHTML=gridHTML(r,Math.max(c,1),'leaf',left);
+      if(left===0){fb.className='fb ok';fb.textContent=`${r}だん × ${c}こ = ${t}　ぴったり！`;
+        if(!found.includes(r)){found.push(r);st.found[t]=found;gem();
+          if(found.length===all.length)S.done[2]=true;save();setTimeout(render,1100);}}
+      else{fb.className='fb ng';fb.textContent=`${left}こ あまっちゃった（あかい ブロック）。べつの 数も ためしてみよう。`;}
+    });
+    bindNext(2);
+   }};
+}
+
+/* ---------- ZONE 3 : division with remainder (persistence) ---------- */
+const ITEMS=[['ダイヤ','gem'],['金','gold'],['石','stone'],['りんご','apple']];
+function newQ(){const d=2+Math.floor(Math.random()*7),q=2+Math.floor(Math.random()*8),r=Math.floor(Math.random()*d);
+  const it=ITEMS[Math.floor(Math.random()*ITEMS.length)];return{d,q,r,t:d*q+r,it}}
+function zone3(z){
+  const st=S.z3;if(!st.q)st.q=newQ();const q=st.q,GOAL=6;
+  if(st.ok>=GOAL){S.done[3]=true;save();
+    return{html:head(z,'どうくつの おくまで とうたつ！')+npc(`${GOAL}もん クリア！ ちょうせんした かいすう ${st.tries}かい。<br>むずかしくても あきらめなかったね。それが いちばん すごい ことだよ。`)+
+      `<div class="row"><button class="btn sub" type="button" id="again3">もっと ほる</button>${nextBtn(3)}</div>`,
+      bind(){$('#again3').onclick=()=>{st.ok=0;st.q=newQ();save();render()};bindNext(3)}}}
+  const showGroups=st.miss>=2;
+  let pic='';
+  if(showGroups){pic='<div class="small">ヒント：1人ずつ くばってみると…</div><div style="display:flex;flex-direction:column;gap:4px">';
+    for(let i=0;i<q.d;i++)pic+=`<div class="row" style="gap:3px"><span class="small" style="width:3.5em">${i+1}人目</span>${blk(q.it[1],20).repeat(q.q)}</div>`;
+    pic+=`<div class="row" style="gap:3px"><span class="small" style="width:3.5em">あまり</span>${q.r?`<span class="blk b-${q.it[1]} b-left" style="--s:20px"></span>`.repeat(q.r):'なし'}</div></div>`;}
+  else pic=`<div class="grid" style="grid-template-columns:repeat(10,22px)">${blk(q.it[1],22).repeat(q.t)}</div>`;
+  return{html:head(z,'ほうせきを 分けよう（わり算）')+
+   npc(`${q.it[0]}が <b>${q.t}こ</b> ほれたよ。<b>${q.d}人</b>で 同じ数ずつ 分けると、1人 なんこ？ なんこ あまる？`)+
+   `<div id="mineBox">${pic}</div>
+   <p style="font-family:var(--f-disp);font-size:20px">${q.t} ÷ ${q.d} = <input class="num" id="qa" type="number" inputmode="numeric" aria-label="1人分"> あまり <input class="num" id="ra" type="number" inputmode="numeric" aria-label="あまり" placeholder="0"></p>
+   <div class="row"><button class="btn" type="button" id="ok3">ほる！</button><button class="btn sub" type="button" id="skip3">べつの もんだい</button></div>
+   <p class="fb" id="fb3"></p>
+   <div><div class="small">どうくつの ふかさ：${st.ok} / ${GOAL}</div><div class="bar"><i style="width:${st.ok/GOAL*100}%"></i></div></div>
+   <p class="small">イライラしても OK。わり算は かけ算で たしかめられるよ：${q.d} × (1人分) + (あまり) = ${q.t} になるかな？</p>
+   <div class="tip"><b>せかいの ちがい</b>　日本や アメリカでは わり算に「÷」を つかうけど、ドイツや フランスなど ヨーロッパの 多くの 国では「:」を つかうよ。12 : 3 = 4 と 書くんだ。</div>`,
+   bind(){
+    const fb=$('#fb3');
+    const go=()=>{const a=$('#qa').value.trim();if(a==='')return;const r=+($('#ra').value.trim()||0);st.tries++;
+      if(+a===q.q&&r===q.r){st.ok++;st.miss=0;gem(2);fb.className='fb ok';fb.textContent='カキーン！ せいかい。ほうせき 2こ ゲット！';
+        $('#mineBox').classList.add('mine');st.q=newQ();save();setTimeout(render,1000);}
+      else{st.ng++;st.miss++;save();fb.className='fb ng';
+        fb.textContent=(r>=q.d)?`あまりが ${q.d}より 大きいよ。もう 1こずつ くばれるね！`:(st.miss>=2?'くばった 絵を 出したよ。見ながら かぞえよう。':'ちがうみたい。かけ算で たしかめてみよう。');
+        if(st.miss===2)setTimeout(render,1200);}};
+    $('#ok3').onclick=go;['#qa','#ra'].forEach(s=>$(s).onkeydown=e=>{if(e.key==='Enter')go()});
+    $('#skip3').onclick=()=>{st.q=newQ();st.miss=0;save();render()};
+   }};
+}
+
+/* ---------- ZONE 4 : reflection ---------- */
+const NOTICE=['3×4 と 4×3 は こたえが 同じ','わり算の こたえは かけ算で たしかめられる','あまりは わる数より かならず 小さい','ブロックを ならべると 数えやすい','12こは いろいろな 長方形に ならべられる','まちがえても やりなおすと できるように なった'];
+function zone4(z){
+  const st=S.z4,f2=Object.values(S.z2.found).reduce((a,b)=>a+b.length,0);
+  return{html:head(z,'とうの 上から ふりかえろう')+
+   npc('ここまでの たんけんを 見てみよう。きみは どんな ことに 気づいたかな？')+
+   `<div class="stats">
+     <div class="stat"><div class="v">${S.z1.ok}</div><div class="k">村の かけ算 せいかい</div></div>
+     <div class="stat"><div class="v">${f2}</div><div class="k">森で 見つけた ならべかた</div></div>
+     <div class="stat"><div class="v">${S.z3.tries}</div><div class="k">どうくつで ちょうせんした かいすう</div></div>
+     <div class="stat"><div class="v">${S.gems}</div><div class="k">あつめた ほうせき</div></div></div>
+   <h3>気づいた ことに チェック</h3>
+   <div style="display:flex;flex-direction:column;gap:6px">${NOTICE.map((t,i)=>`<label class="check"><input type="checkbox" id="n${i}" ${st.checks.includes(i)?'checked':''}><span>${t}</span></label>`).join('')}</div>
+   <label class="f" for="note">いちばん うれしかった こと・むずかしかった こと
+     <textarea id="note" rows="3" placeholder="れい：わり算の あまりが わかって うれしかった">${st.note.replace(/</g,'&lt;')}</textarea></label>
+   <div class="row"><button class="btn" type="button" id="save4">ふりかえりを のこす</button>${S.done[4]?nextBtn(4):''}</div>
+   <p class="fb" id="fb4"></p>
+   <div class="tip"><b>せかいの ちがい</b>　日本の そろばんは 上に 玉1つ、下に 4つ。中国の そろばん（スアンパン）は 上に 2つ、下に 5つ あるよ。同じ 計算の 道ぐでも 国に よって 形が ちがうんだね。</div>`,
+   bind(){
+    $('#save4').onclick=()=>{st.checks=NOTICE.map((_,i)=>i).filter(i=>$('#n'+i).checked);st.note=$('#note').value;
+      const fb=$('#fb4');
+      if(!st.checks.length&&!st.note.trim()){fb.className='fb ng';fb.textContent='1つ チェックするか、ひとこと 書いてみよう。';return;}
+      const first=!S.done[4];S.done[4]=true;if(first)gem(3);save();
+      fb.className='fb ok';fb.textContent=`${st.checks.length}こ 気づいたね！ ${first?'たっせいの ほうせき 3こ ゲット！':'ほぞん したよ。'}`;
+      setTimeout(render,1300);};
+    bindNext(4);
+   }};
+}
+
+/* ---------- ZONE 5 : make your own problems ---------- */
+const MAKE=[['ダイヤ','こ','gem'],['りんご','こ','apple'],['木','本','wood'],['たまご','こ','egg'],['石','こ','stone']];
+function zone5(z){
+  const st=S.z5;
+  return{html:head(z,'自分の もんだいを つくろう')+
+   npc('こんどは きみが 先生！ ブロックランドの もんだいを つくって、家の 人に 出してみよう。')+
+   `<div class="form">
+     <label class="f" for="mk-type">しゅるい<select id="mk-type"><option value="m">かけ算（ぜんぶで いくつ）</option><option value="d">わり算（分ける）</option></select></label>
+     <label class="f" for="mk-item">つかう もの<select id="mk-item">${MAKE.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('')}</select></label>
+     <label class="f" for="mk-a"><span id="la">1つ分の 数</span><input type="text" inputmode="numeric" id="mk-a" value="6"></label>
+     <label class="f" for="mk-b"><span id="lb">いくつ分</span><input type="text" inputmode="numeric" id="mk-b" value="4"></label>
+   </div>
+   <div class="bubble" id="preview"></div>
+   <div class="row"><button class="btn" type="button" id="mk-save">もんだいノートに 入れる</button></div>
+   <p class="fb" id="fb5"></p>
+   <h3>もんだいノート（${st.list.length}もん）</h3>
+   <div class="plist">${st.list.length?st.list.map((p,i)=>`<div class="pitem"><div>${p.text}</div><div class="row"><button class="btn sub" type="button" data-show="${i}">こたえを 見る</button><span class="fb ok" id="ans${i}" hidden>こたえ：${p.ans}</span></div></div>`).join(''):'<p class="small">まだ ないよ。上で つくってみよう。</p>'}</div>
+   <div class="tip"><b>せかいの ちがい</b>　日本では「17 ÷ 5 = 3 あまり 2」と 書くね。アメリカでは「17 ÷ 5 = 3 R2」と、あまりを R（Remainder の R）で 書くよ。</div>`,
+   bind(){
+    const fb=$('#fb5');
+    const make=()=>{const t=$('#mk-type').value,m=MAKE[+$('#mk-item').value],a=parseInt($('#mk-a').value,10),b=parseInt($('#mk-b').value,10);
+      $('#la').textContent=t==='m'?'1つ分の 数':'ぜんぶの 数';$('#lb').textContent=t==='m'?'いくつ分':'分ける 人数';
+      if(!(a>=0&&a<=100&&b>0&&b<=12))return null;
+      if(t==='m')return{text:`${m[0]}が 1れつに ${a}${m[1]}、それが ${b}れつ。${m[0]}は ぜんぶで なん${m[1]}？`,ans:`${a}×${b}＝${a*b}　${a*b}${m[1]}`};
+      const q=Math.floor(a/b),r=a%b;
+      return{text:`${m[0]}が ${a}${m[1]} あるよ。${b}人で 同じ数ずつ 分けると、1人 なん${m[1]}？${r?' なん'+m[1]+' あまる？':''}`,ans:`${a}÷${b}＝${q}${r?' あまり '+r:''}　1人 ${q}${m[1]}${r?'、'+r+m[1]+' あまる':''}`};};
+    const upd=()=>{const p=make();$('#preview').innerHTML=p?`<b>できた もんだい：</b>${p.text}`:'<span class="small">数は 0〜100、人数・いくつ分は 1〜12 で 入れてね。</span>'};
+    ['#mk-type','#mk-item','#mk-a','#mk-b'].forEach(s=>$(s).oninput=upd);upd();
+    $('#mk-save').onclick=()=>{const p=make();if(!p){fb.className='fb ng';fb.textContent='数を 見なおしてね。';return;}
+      st.list.unshift(p);const first=!S.done[5];S.done[5]=true;if(first)gem(5);save();
+      fb.className='fb ok';fb.textContent=first?'はじめての もんだい！ ほうせき 5こ ゲット！':'ノートに 入れたよ！';setTimeout(render,1000);};
+    document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{$('#ans'+b.dataset.show).hidden=false});
+   }};
+}
+
+/* ---------- adult table ---------- */
+function renderAdult(){
+  const f2=Object.entries(S.z2.found).map(([k,v])=>`${k}こ:${v.length}`).join(' / ')||'—';
+  const rows=[
+   ['1 受け身<br>(Passive)','はじめの村：手順どおりのかけ算','指示に従えているか。楽しめているか',`正解 ${S.z1.ok}・ミス ${S.z1.ng}`],
+   ['2 探っている<br>(Exploring)','ひみつの森：ならべ方を試す','自分から色々な数を押して試すか',`見つけた数 ${f2}`],
+   ['3 自分のものに<br>(Owning)','ふかいどうくつ：あまりのあるわり算','難しくても続けるか。イライラしても戻ってくるか',`挑戦 ${S.z3.tries}・正解 ${S.z3.ok}・ミス ${S.z3.ng}`],
+   ['4 新しい気づき<br>(Recognising)','見はらしのとう：ふりかえり','体験をうれしそうに話すか',`気づき ${S.z4.checks.length}こ${S.z4.note?'・メモ「'+S.z4.note.replace(/</g,'&lt;').slice(0,40)+'」':''}`],
+   ['5 生かしている<br>(Transferring)','ぼくのせかい：問題づくり','自分から新しい問題を作り、人に出すか',`作った問題 ${S.z5.list.length}`]];
+  $('#adultRows').innerHTML=rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+
+/* ---------- CRAFT WORKSHOP ---------- */
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const CH=[
+ {id:'plane',name:'紙ひこうき',icon:'wood',kind:'mcm',goal:'いちばん 遠くまで とばそう',
+  mat:['A4の 紙 1まい（コピー用紙）','メジャー（なければ 歩はばで）','ひろい ばしょ'],
+  steps:['紙を たてながに おき、たてに 半分に おって ひらく（まん中の 線が できる）。',
+   '上の 2つの 角を、まん中の 線に あわせて 三角に おる。',
+   'ななめの ふちを、もう一度 まん中の 線に あわせて おる。先が とがるよ。',
+   'うらがえして、まん中の 線で 半分に おる。',
+   'つばさを、下の ふち（せなか）に あわせて 左右とも おりさげる。',
+   'つばさを 水平に ひらいて、前から 見て「T」の 形に する。これが「やりひこうき」。'],
+  tips:['おり目は つめで しっかり こする','左右の つばさを 同じ 形・同じ 高さに','少し 上むきに、まっすぐ つよく なげる','すぐ 下に おちる ときは、つばさの うしろの はしを 左右とも ほんの 少し 上に まげる','右に まがる ときは、左の つばさの うしろの はしを ほんの 少し 上に まげる（左に まがる ときは その はんたい）'],
+  vars:['やりひこうき（このとおり）','うしろを 少し 上に まげる','先を 1cm おりかえす','つばさを 大きく','ちがう 紙で'],
+  q1:'いちばん 遠くまで とんだのは どの 作り方？ なぜだと 思う？',
+  q2:'紙ひこうきの くふうは、ほかの なにに 生かせそう？（れい：本ものの ひこうき）',
+  culture:'アメリカでは 長さを「フィート」で はかるよ。1フィートは 約30cm。せかい記録の 88m31cm は、アメリカでは「289フィート9インチ」と いうんだ。'},
+ {id:'roof',name:'紙の やね',icon:'stone',kind:'count',goal:'いちばん 強い やねを 考えよう',
+  mat:['コピー用紙 何まいか','同じ 高さの 本 2さつ（かべ）','1円玉 たくさん','セロハンテープ','ものさし'],
+  steps:['本を 2さつ、15cm はなして おく。これが いえの かべ。',
+   '紙を そのまま（たいらに）のせて、まん中に 1円玉を 1こずつ そっと のせる。',
+   'やねが おちたら、おちる 前の 1円玉の 数を きろくする。',
+   'こんどは 紙の 形を かえて、同じように ためす。かべの はばは いつも 15cm。'],
+  vars:['たいら（このとおり）','じゃばらおり','アーチ（まるく）','三角やね','つつを ならべる'],
+  q1:'どの 形が いちばん 強かった？ おり目や 形に どんな ひみつが ありそう？',
+  q2:'まわりで 同じ 形を さがそう（れい：ダンボールの 中、はしの 形）',
+  culture:'雪の 多い 岐阜県の 白川郷では、雪が すべり おちるように 急な 三角の「合掌造り」の やね。雨の 少ない エジプトなどでは、たいらな やねの 家が 多いよ。'},
+ {id:'tower',name:'1まいの 紙タワー',icon:'stone',kind:'cm',goal:'紙 1まいで いちばん 高く たてよう',
+  mat:['A4の 紙 1まい','はさみ','セロハンテープ（30cmまで）','ものさし'],
+  steps:['つかえる 紙は 1まいだけ。はさみと テープ（30cm）は つかって いい。',
+   'まるめる・おる・切って つなぐ など、高く する 方ほうを 考える。',
+   'つくえの 上に たてて、手を はなして 5びょう たって いたら 高さを はかる。'],
+  vars:['まるめて つつ','三角の はしら','切って たてに つなぐ','じゃばらの 足','土台を 広く'],
+  q1:'高く して、しかも たおれない ための くふうは なんだった？',
+  q2:'本ものの タワーや ビルの どこに、同じ くふうが ある？',
+  culture:'東京スカイツリーは 634m、フランスの エッフェル塔は 約330m。エッフェル塔は 鉄の 三角を たくさん 組み合わせて できているよ。'},
+ {id:'copter',name:'くるくる コプター',icon:'leaf',kind:'sec',goal:'いちばん 長く 空に うかばせよう',
+  mat:['はがきくらいの あつさの 紙','はさみ','ゼムクリップ','ストップウォッチ'],
+  steps:['紙を はば 4cm、長さ 15cm に 切る。',
+   '上から 7cm の ところまで、まん中に 切りこみを 入れる（羽が 2まい）。',
+   '下の ほうの 左右を 1cmずつ 内がわに おり、下を クリップで とめる。',
+   '羽を 1まいは 前、1まいは うしろに おる。',
+   'いつも 同じ 高さから 落として、ゆかに つくまでの 時間を はかる。'],
+  safety:'高い ところから 落とす ときは、おうちの人に たのもう。',
+  vars:['このとおり','羽を 長く','羽を みじかく','クリップ 2こ','紙を うすく'],
+  q1:'長く うかんだのは どれ？ 羽の 長さや おもさと かんけい ある？',
+  q2:'しぜんの 中で くるくる おちる ものを 知ってる？（れい：カエデの たね）',
+  culture:'日本には むかしから「竹とんぼ」が あるね。イタリアの レオナルド・ダ・ヴィンチは 500年くらい 前に、らせんの 形で 空を とぶ 乗りものの 絵を かいたよ。'},
+ {id:'boat',name:'ホイルの ふね',icon:'gem',kind:'count',goal:'1円玉を いちばん たくさん のせよう',
+  mat:['アルミホイル（15cm×15cm）','1円玉 たくさん','水を 入れた せんめんき'],
+  steps:['アルミホイルを 15cm の 正方形に 切る。',
+   'ふちを おり上げて、ふねの 形に する。',
+   '水に うかべて、1円玉を 1こずつ そっと のせる。',
+   'しずんだら、しずむ 前の 数を きろくする。'],
+  vars:['ひくい はこ（このとおり）','ふかい はこ','ボートの 形','おわんの 形','1円玉を はしに のせる'],
+  q1:'たくさん のせられたのは どんな 形？ そこの 広さと かんけい ある？',
+  q2:'鉄で できた 大きな 船が しずまない わけを 考えて みよう。',
+  culture:'2200年くらい 前、ギリシャの アルキメデスは おふろで「ものが うく 力」に 気づいて、「エウレカ！（わかった！）」と さけんだ という お話が あるよ。'},
+ {id:'phone',name:'糸電話',icon:'wood',kind:'mcm',goal:'いちばん 遠くまで 声を とどけよう',
+  mat:['紙コップ 2こ','たこ糸（10mくらい）','つまようじ 2本','セロハンテープ'],
+  steps:['紙コップの そこの まん中に、小さな あなを あける。',
+   '糸を あなに 通し、コップの 中で つまようじに むすんで テープで とめる。',
+   '2人で 糸を ピンと はって、小さな 声で 話す。',
+   'だんだん はなれて、ことばが 聞きとれた いちばん 長い きょりを はかる。'],
+  safety:'あなを あける ときは おうちの人と いっしょに。',
+  vars:['たこ糸（このとおり）','毛糸','つり糸','糸を たるませる','とちゅうを 指で つまむ'],
+  q1:'よく 聞こえたのは どんな 糸？ 糸を つまむと どうなった？',
+  q2:'音が「ふるえ」で つたわる ことを、ほかに どこで 感じる？（れい：たいこ）',
+  culture:'英語では 糸電話を「tin can telephone（かんの 電話）」と よぶよ。むかしの アメリカでは 空きかんで つくったからだね。'},
+ {id:'egg',name:'たまごを まもれ',icon:'egg',kind:'cm',goal:'紙で たまごを まもって 高くから 落とそう',
+  mat:['ゆでたまご 1こ','A4の 紙 2まい','セロハンテープ（50cmまで）','メジャー','新聞紙（ゆかに しく）'],
+  steps:['紙と テープだけで、たまごを まもる いれものを つくる。',
+   'まず 30cm の 高さから 落として、われないか たしかめる。',
+   'われなかったら、10cm ずつ 高く する。',
+   'われなかった いちばん 高い ところを きろくする。'],
+  safety:'ゆかに 新聞紙を しこう。高い ところから 落とす ときは おうちの人に たのもう。',
+  vars:['くしゃくしゃ クッション','パラシュート','つつに 入れる','じゃばらの ばね','かごの 形'],
+  q1:'たまごを まもれたのは どの くふう？ ぶつかる 力を どう 小さく した？',
+  q2:'たまごパックや ヘルメットなど、まもる くふうを さがそう。',
+  culture:'日本の たまごパックは とうめいな プラスチックが 多いけど、ヨーロッパや アメリカでは 紙で できた パックも よく つかわれるよ。'}];
+const CHmap=Object.fromEntries(CH.map(c=>[c.id,c]));
+/* world records: v is in the challenge's own unit (mcm/cm = cm, sec = seconds) so it can be compared with the child's best */
+const GWR='https://www.guinnessworldrecords.com';
+const REC={
+ plane:{v:8831,title:'紙ひこうきが いちばん 遠くまで とんだ きろく',big:'88m31cm',who:'ディロン・ルーブルさん（アメリカ）',when:'2022年',
+   more:'その前の きろくは、2022年4月に 韓国の チームが 出した 77m13cm。たった 8か月で ぬかされたんだ。',
+   ref:[['25mプール',2500],['きょうしつの よこはば',800]],
+   links:[['▶ 動画：77mの せかい記録の しゅんかん（2022年）','https://www.youtube.com/watch?v=lVQYAdqHjcc'],
+     ['▶ 動画：せかい記録の 人が 紙ひこうきを おる（英語）','https://www.youtube.com/watch?v=E68rUBhuDTA'],
+     ['→つばさ 20mの 世界一 大きい 紙ひこうき（2026年）','https://kids.guinnessworldrecords.com/news/2026/7/these-students-built-the-largest-paper-plane-ever-its-6-stories-long-and-it-flies']]},
+ copter:{v:31.2,title:'紙ひこうきが いちばん 長く 空に うかんでいた きろく',big:'31.2秒',who:'中国の 学生チーム',when:'2026年2月',
+   more:'その前は 日本の 戸田拓夫さんの 29.2秒が 長い あいだ せかい一 だったよ。日本の 人も がんばっていたんだね。',
+   ref:[['50m走（3年生 くらい）',10]],
+   links:[['→ギネス世界記録の ページ',GWR.replace('.com','.jp')+'/world-records/longest-time-flying-a-paper-aircraft']]},
+ roof:{v:null,title:'世界一 大きい 紙で できた 家',big:'高さ 6.4m',who:'タイの 会社',when:'2003年',
+   more:'ゆかの 広さは 15m × 18m くらい。紙でも 形を くふうすると、人が 入れる 家が つくれるんだ。',
+   blocks:{n:6.4,unit:'m',per:1,label:'1ブロック = 1m。大人の 身長の 4人分くらい'},
+   links:[['→ギネス世界記録の ページ',GWR+'/world-records/largest-paper-building']]},
+ tower:{v:1008,title:'紙コップで つくった いちばん 高い タワー',big:'10m8cm',who:'中国の 会社',when:'2017年',
+   more:'紙コップを つみあげて、3かいだての 家より 高く したよ。下を 広く して たおれないように したんだ。',
+   ref:[['大人の 身長',170],['学校の 1かいの 高さ',300]],
+   links:[['→ギネス世界記録の ページ',GWR+'/world-records/477120-tallest-paper-cup-sculpture']]},
+ boat:{v:null,title:'おりがみの ふねを いちばん たくさん ならべた きろく',big:'4345そう',who:'ドイツの ようちえん',when:'ようちえんの 100さいの おいわい',
+   more:'子どもたちが みんなで おった ふねを ならべて、せかい記録に なったよ。',
+   blocks:{n:4345,unit:'そう',per:100,label:'1ブロック = 100そう'},
+   links:[['→ギネス世界記録の 記事（英語）',GWR+'/news/2013/9/from-the-archives-paper-boats-50964']]},
+ phone:{v:37379,title:'いちばん 長い 糸電話',big:'373m79cm',who:'イギリスの 科学フェスティバル',when:'2022年',
+   more:'25mプールが 15こ ならぶ 長さ！ それでも 声が とどいたんだって。',
+   ref:[['25mプール',2500]],
+   links:[['→ギネス世界記録の ページ',GWR+'/world-records/98017-longest-functioning-tin-can-telephone']]},
+ egg:{v:2530,title:'まもった たまごを いちばん 高くから 落とした きろく',big:'25m30cm',who:'アメリカの 高校生と 先生',when:'2024年',
+   more:'学校の じっけんから はじまって、せかい記録に なったよ。ビルの 8かい くらいの 高さだね。',
+   ref:[['学校の 1かいの 高さ',300]],
+   links:[['▶ 動画：たまごを 25mから 落とす','https://guinnessworldrecords.com/humix/v/greatest-height-to-drop-a-protected-egg-without-breaking'],
+     ['→ギネス世界記録の 記事（英語）','https://guinnessworldrecords.com/news/2024/10/students-and-teacher-reclaim-egg-drop-record-for-usa-with-whopping-83-ft-descent']]}};
+function recUnit(ch,v){return ch.kind==='sec'?(+v).toFixed(1)+'秒':fmt(ch,Math.round(v))}
+function recordHTML(ch,best){
+  const r=REC[ch.id];if(!r)return '';
+  let pic='';
+  if(r.v!==null){
+    const rows=[['せかい記録',r.v,'w'],...(r.ref||[]).map(x=>[x[0],x[1],'r'])];
+    if(best!==null)rows.splice(1,0,['きみの ベスト',best,'y']);
+    const max=Math.max(...rows.map(x=>x[1])),W=340,L=118,bw=W-L-8,rh=30;
+    pic=`<svg viewBox="0 0 ${W} ${rows.length*rh+6}" width="100%" style="max-width:520px" role="img" aria-label="せかい記録と くらべた グラフ">`+
+      rows.map((x,i)=>{const w=Math.max(3,x[1]/max*bw),y=i*rh+4;
+        return `<text class="rl" x="0" y="${y+17}">${x[0]}</text><rect class="rb-${x[2]}" x="${L}" y="${y}" width="${w}" height="20"/>`+
+          `<text class="rv" x="${Math.min(L+w+4,W-4)}" y="${y+15}" text-anchor="${L+w+60>W?'end':'start'}">${recUnit(ch,x[1])}</text>`}).join('')+'</svg>';
+    if(best!==null){const left=r.v-best;
+      pic+=`<p class="small">${left>0?`せかい記録まで あと <b>${recUnit(ch,left)}</b>。${Math.round(r.v/Math.max(best,0.1))>1?`せかい記録は きみの ベストの 約${Math.round(r.v/Math.max(best,0.1))}ばい！`:''}`:'きみの きろく、せかい記録を こえてる…？ もう一度 はかってみよう！'}</p>`;}
+    else pic+=`<p class="small">きろくを 入れると、きみの ベストも この グラフに 出るよ。</p>`;
+  }else if(r.blocks){
+    const b=r.blocks,n=Math.ceil(b.n/b.per);
+    pic=`<div class="grid" style="grid-template-columns:repeat(${Math.min(n,15)},18px)">${(ch.id==='boat'?blk('wood',18):blk('stone',18)).repeat(n)}</div><p class="small">${b.label}</p>`;
+  }
+  return `<div class="wr">
+    <div class="wr-top"><span class="wr-badge">せかい<br>記録</span><div style="min-width:0"><div class="small">${r.title}</div><div class="wr-big">${r.big}</div><div class="small">${r.who}・${r.when}</div></div></div>
+    ${pic}
+    <p>${r.more}</p>
+    <div class="links">${r.links.map(l=>`<a class="lbtn" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>
+    <p class="small">動画や ページは べつの 画面で ひらくよ。おうちの人と いっしょに 見てね。</p>
+  </div>`;
+}
+function fmt(ch,v){
+  if(ch.kind==='mcm'){const m=Math.floor(v/100),c=v%100;return m?`${m}m${c?c+'cm':''}`:`${c}cm`}
+  if(ch.kind==='cm')return `${v}cm`;
+  if(ch.kind==='sec')return `${(+v).toFixed(1)}秒`;
+  return `${v}こ`;
+}
+function chartSVG(ch,recs){
+  if(!recs.length)return '<p class="small">まだ きろくが ないよ。1回目を ためしたら 下に 入れてね。</p>';
+  const r=recs.slice(-12),off=recs.length-r.length,best=Math.max(...recs.map(x=>x.v)),max=Math.max(...r.map(x=>x.v),1);
+  const gap=46,W=Math.max(300,r.length*gap+20),H=190,base=150,top=26;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="きろくの グラフ">`;
+  s+=`<line class="base" x1="10" x2="${W-10}" y1="${base}" y2="${base}"/>`;
+  r.forEach((x,i)=>{const h=Math.max(2,(x.v/max)*(base-top)),cx=20+i*gap+gap/2;
+    s+=`<rect class="bar${x.v===best?1:0}" x="${cx-14}" y="${base-h}" width="28" height="${h}"/>`;
+    s+=`<text class="val" x="${cx}" y="${base-h-6}" text-anchor="middle">${fmt(ch,x.v)}</text>`;
+    s+=`<text class="lbl" x="${cx}" y="${base+16}" text-anchor="middle">${off+i+1}回</text>`;
+    s+=`<text class="lbl" x="${cx}" y="${base+31}" text-anchor="middle">${esc(x.date)}</text>`;});
+  return s+'</svg>';
+}
+function mathLine(ch,recs){
+  if(recs.length<2)return '';
+  const first=recs[0].v,best=Math.max(...recs.map(x=>x.v)),last=recs[recs.length-1].v,prev=recs[recs.length-2].v;
+  const d=v=>ch.kind==='sec'?(v).toFixed(1)+'秒':fmt(ch,Math.abs(v));
+  let t=`<b>さんすうで 見てみよう</b>　さいしょ ${fmt(ch,first)} → いちばん ${fmt(ch,best)}。ひき算すると <b>${ch.kind==='sec'?(best-first).toFixed(1)+'秒':fmt(ch,best-first)}</b> のびたね！`;
+  t+=` 前回と くらべると ${last>prev?d(last-prev)+' のびた':last<prev?d(prev-last)+' みじかい':'同じ'}。`;
+  if(ch.kind==='mcm')t+=` ${fmt(ch,best)} は ${best}cm と 同じ だよ。`;
+  if(ch.kind==='count')t+=` 1円玉 1こは 1g。${best}こ なら ${best}g の おもさに たえたよ。`;
+  return `<p class="tip" style="border-left-color:var(--accent)">${t}</p>`;
+}
+function renderCraft(){
+  const C=S.craft,ch=CHmap[C.sel]||CH[0],recs=C.rec[ch.id]||[],note=C.notes[ch.id]||{a:'',b:''};
+  $('#cgrid').innerHTML=CH.map(c=>{const r=C.rec[c.id]||[];const b=r.length?Math.max(...r.map(x=>x.v)):null;
+    return `<button class="ccard" type="button" data-c="${c.id}" aria-current="${c.id===ch.id}">${blk(c.icon,30)}<span class="t">${c.name}</span><span class="small">${b!==null?'ベスト '+fmt(c,b)+'・'+r.length+'回':'まだ ちょうせん していない'}</span></button>`}).join('');
+  document.querySelectorAll('.ccard').forEach(b=>b.onclick=()=>{C.sel=b.dataset.c;save();render();$('#cstage').scrollIntoView({behavior:'smooth',block:'start'})});
+  const best=recs.length?Math.max(...recs.map(x=>x.v)):null;
+  const inputs=ch.kind==='mcm'
+    ?`<input class="num" id="cv1" type="number" inputmode="numeric" min="0" aria-label="メートル"><span class="unit">m</span><input class="num" id="cv2" type="number" inputmode="numeric" min="0" max="99" aria-label="センチメートル"><span class="unit">cm</span>`
+    :`<input class="num" id="cv1" type="number" inputmode="decimal" min="0" ${ch.kind==='sec'?'step="0.1"':''} aria-label="きろく"><span class="unit">${ch.kind==='sec'?'秒':ch.kind==='cm'?'cm':'こ'}</span>`;
+  $('#cstage').innerHTML=`
+   <div><div class="tag">ものづくり チャレンジ</div><h2>${ch.name}</h2><p>${ch.goal}</p></div>
+   ${recordHTML(ch,best)}
+   <ul class="mat" aria-label="ざいりょう">${ch.mat.map(m=>`<li>${m}</li>`).join('')}</ul>
+   ${ch.safety?`<p class="warn">あんぜん：${ch.safety}</p>`:''}
+   <div class="sec"><div class="tag">① まずは このとおり（うけみ）</div><h3>つくりかた</h3>
+     <ol class="steps">${ch.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+     ${ch.tips?`<div class="bubble"><b>よく とぶ ひみつ</b><ul class="steps" style="margin-top:4px">${ch.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div>
+   <div class="sec"><div class="tag">② 1つだけ かえて ためそう（さぐる）</div>
+     <p class="small">かえるのは 1回に 1つだけ。ほかは 同じに すると、なにが きいたか わかるよ。</p>
+     <div class="chips" id="vchips">${ch.vars.map((v,i)=>`<button class="chip" type="button" data-v="${i}">${v}</button>`).join('')}</div></div>
+   <div class="sec"><div class="tag">③ きろくして ねばろう（自分のものに）</div>
+     <label class="f" for="cvar">ためした 作り方<select id="cvar">${ch.vars.map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label>
+     <div class="row">${inputs}<button class="btn" type="button" id="crec">きろくする</button></div>
+     <p class="fb" id="cfb"></p>
+     <div class="stats">
+       <div class="stat"><div class="v">${recs.length}</div><div class="k">ちょうせんした 回数</div></div>
+       <div class="stat"><div class="v">${best!==null?fmt(ch,best):'—'}</div><div class="k">いちばんの きろく</div></div>
+       <div class="stat"><div class="v">${recs.length?fmt(ch,recs[recs.length-1].v):'—'}</div><div class="k">前回の きろく${recs.length?'（'+esc(recs[recs.length-1].date)+'）':''}</div></div></div>
+     <div class="chartbox">${chartSVG(ch,recs)}</div>
+     ${mathLine(ch,recs)}
+     ${recs.length?`<div class="recs">${recs.slice().reverse().slice(0,8).map((x,i)=>`<div><span>${recs.length-i}回目</span><b>${fmt(ch,x.v)}</b><span class="small">${esc(ch.vars[x.var]||'')}・${esc(x.date)}</span></div>`).join('')}</div>
+       <div class="row"><button class="btn sub" type="button" id="cundo">さいごの きろくを けす</button><span class="small" id="cundoMsg"></span></div>`:''}</div>
+   <div class="sec"><div class="tag">④ 気づいた ことは？（気づき）</div>
+     <label class="f" for="cn1">${ch.q1}<textarea id="cn1" rows="2">${esc(note.a)}</textarea></label></div>
+   <div class="sec"><div class="tag">⑤ 生かそう（生かす）</div>
+     <label class="f" for="cn2">${ch.q2}<textarea id="cn2" rows="2">${esc(note.b)}</textarea></label>
+     <div class="row"><button class="btn gem" type="button" id="cnsave">ノートに のこす</button><span class="fb" id="cnfb"></span></div></div>
+   <div class="tip"><b>せかいの ちがい</b>　${ch.culture}</div>`;
+  document.querySelectorAll('#vchips .chip').forEach(b=>b.onclick=()=>{$('#cvar').value=b.dataset.v;
+    document.querySelectorAll('#vchips .chip').forEach(x=>x.classList.toggle('on',x===b));$('#cv1').focus();});
+  const fb=$('#cfb');
+  const rec=()=>{let v;
+    if(ch.kind==='mcm'){const m=parseInt($('#cv1').value||'0',10),c=parseInt($('#cv2').value||'0',10);
+      if(isNaN(m)||isNaN(c)||c<0||c>99||m<0||(m===0&&c===0)){fb.className='fb ng';fb.textContent='m と cm を 入れてね（cm は 0〜99）。';return;}v=m*100+c;}
+    else{v=parseFloat($('#cv1').value);
+      if(isNaN(v)||v<0){fb.className='fb ng';fb.textContent='数を 入れてね。';return;}
+      v=ch.kind==='sec'?Math.round(v*10)/10:Math.round(v);}
+    const d=new Date(),old=recs.length?Math.max(...recs.map(x=>x.v)):null;
+    recs.push({v,var:+$('#cvar').value,date:`${d.getMonth()+1}/${d.getDate()}`});C.rec[ch.id]=recs;gem();save();
+    fb.className='fb ok';fb.textContent=old!==null&&v>old?`しんきろく！ ${fmt(ch,v)}！ ほうせき ゲット！`:`きろく したよ：${fmt(ch,v)}。ほうせき ゲット！`;
+    setTimeout(render,1100);};
+  $('#crec').onclick=rec;['#cv1','#cv2'].forEach(s=>{const e=$(s);if(e)e.onkeydown=k=>{if(k.key==='Enter')rec()}});
+  const u=$('#cundo');let arm=false;
+  if(u)u.onclick=()=>{if(!arm){arm=true;$('#cundoMsg').textContent='もう一度 おすと けすよ';setTimeout(()=>{arm=false;const m=$('#cundoMsg');if(m)m.textContent=''},4000);return;}
+    recs.pop();C.rec[ch.id]=recs;save();render();};
+  $('#cnsave').onclick=()=>{const a=$('#cn1').value,b=$('#cn2').value,nf=$('#cnfb');
+    if(!a.trim()&&!b.trim()){nf.className='fb ng';nf.textContent='ひとこと 書いてみよう。';return;}
+    const first=!(C.notes[ch.id]&&(C.notes[ch.id].a||C.notes[ch.id].b));C.notes[ch.id]={a,b};if(first)gem(2);save();
+    nf.className='fb ok';nf.textContent=first?'のこしたよ！ ほうせき 2こ ゲット！':'のこしたよ！';};
+}
+function renderCraftAdult(){
+  $('#craftRows').innerHTML=CH.map(c=>{const r=S.craft.rec[c.id]||[],n=S.craft.notes[c.id];
+    const b=r.length?Math.max(...r.map(x=>x.v)):null;
+    return `<tr><td>${c.name}</td><td>${r.length}</td><td>${b!==null?fmt(c,b):'—'}</td><td>${r.length>1?fmt(c,r[0].v)+' → '+fmt(c,b):'—'}</td><td>${n?esc((n.a+' / '+n.b).slice(0,60)):'—'}</td></tr>`}).join('');
+}
+
+const FN={1:zone1,2:zone2,3:zone3,4:zone4,5:zone5};
+function render(){
+  const craft=S.mode==='craft';
+  $('#tab-math').setAttribute('aria-selected',String(!craft));$('#tab-craft').setAttribute('aria-selected',String(craft));
+  $('#mathView').hidden=craft;$('#craftView').hidden=!craft;$('#craftView').style.display=craft?'flex':'';
+  if(craft){renderCraft();}
+  else{renderRoute();const z=ZONES[S.cur-1],v=FN[S.cur](z);$('#stage').innerHTML=v.html;v.bind();}
+  $('#gems').textContent=S.gems;
+  renderAdult();renderCraftAdult();
+}
+$('#tab-math').onclick=()=>{S.mode='math';save();render()};
+$('#tab-craft').onclick=()=>{S.mode='craft';save();render()};
+let armed=false;
+$('#reset').onclick=()=>{const m=$('#resetMsg');
+  if(!armed){armed=true;m.textContent='もう一度押すと消えます';setTimeout(()=>{armed=false;m.textContent=''},4000);return;}
+  S=JSON.parse(JSON.stringify(base));save();armed=false;m.textContent='消しました';render();};
+render();
+})();
+</script>
+
+</body></html>
