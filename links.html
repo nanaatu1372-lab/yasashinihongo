@@ -36,6 +36,7 @@ a.c:hover,a.c:focus-visible{transform:translateY(-2px);outline:2px solid var(--r
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#2c4a78}}
 .btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.cta1{background:var(--red);color:#fff;border-color:var(--red)}.cta1 span{color:#ffe9e4}.cta1 .tag{background:#fff;color:var(--red)}
 .soonc{background:var(--soon);border-style:dashed}
 footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px;max-width:620px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.c{transition:none}}
@@ -54,9 +55,14 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px;
   </svg>
 </header>
 <main>
+  <a class="c cta1" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#level" data-k="level">
+    <b>What's your level? 🇯🇵 あなたの日本語レベルは？</b>
+    <span>1分でわかる無料レベルチェック → あなたに合ったJLPT練習へ · Free 1-minute level check, no sign-up</span>
+    <em class="tag free">無料 Free · 登録なし</em>
+  </a>
   <h2><i></i>無料で学ぶ <small>Free</small></h2>
-  <a class="c" href="https://claude.ai/artifact/LBSmAmg3PSs3w6wK4crVPy">
-    <b>JLPT N5〜N1 無料練習・模擬テスト</b>
+  <a class="c" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#jlpt" data-k="jlpt">
+    <b>JLPT N5〜N1 無料練習・ハーフ模試＋苦手分析</b>
     <span>Free JLPT N5–N1 practice, mock tests and skill check (10-language guide)</span>
     <em class="tag free">無料 Free</em>
   </a>
@@ -110,6 +116,19 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px;
     </div>
   </div>
 
+  <h2><i></i>先生に直接たのむ · Work with the teacher</h2>
+  <p style="margin:0 4px;color:var(--sub);font-size:14px">指導歴20年の日本語教師が、Fiverr（安全な決済）で受け付けています。· Order safely on Fiverr.</p>
+  <a class="c" href="https://www.fiverr.com/nihongomichi" data-k="fiverr">
+    <b>オンラインレッスン（子ども・初心者）· Japanese lessons for kids &amp; beginners</b>
+    <span>30分 $10〜・絵カードとゲームで楽しく · 30-min lessons from $10, picture cards and games</span>
+    <em class="tag">Fiverr</em>
+  </a>
+  <a class="c" href="https://www.fiverr.com/nihongomichi" data-k="fiverr-proof">
+    <b>日本語の校正・翻訳・教材づくり · Proofreading, translation &amp; custom workbooks</b>
+    <span>英語→自然な日本語、ネイティブチェック、子ども向けひらがなワークブック · English→natural Japanese, native check, kids' workbooks</span>
+    <em class="tag">Fiverr</em>
+  </a>
+
   <h2><i></i>フォローする</h2>
   <div class="row">
     <a class="btn alt" href="https://www.instagram.com/nihongo_michi00/">Instagram</a>
@@ -119,5 +138,10 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px;
   </div>
 </main>
 <footer>指導歴20年の日本語教師がつくる教材です。誇大な表現や、にせのレビューは使いません。<br>Made by a Japanese teacher with 20 years of experience. Honest descriptions only.</footer>
+<script>
+(function(){var GC='nihongomichi';function hit(p,e){try{var q=new URLSearchParams(location.search).get('from')||'';var u='https://'+GC+'.goatcounter.com/count?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(document.title)+(e?'&e=true':'')+'&r='+encodeURIComponent(q||document.referrer||'')+'&rnd='+Math.random().toString(36).slice(2);if(window.fetch)fetch(u,{mode:'no-cors',keepalive:true}).catch(function(){});else{new Image().src=u}}catch(x){}}
+hit('/links',false);
+document.addEventListener('click',function(ev){var a=ev.target.closest('a');if(!a)return;var k=a.getAttribute('data-k')||(a.textContent||'').trim().slice(0,30);var b=a.closest('.c');var h=b&&b.querySelector('b');hit('click: '+(h?h.textContent.trim().slice(0,30)+' / ':'')+k,true);});})();
+</script>
 </body>
 </html>
