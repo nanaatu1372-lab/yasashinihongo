@@ -4924,7 +4924,7 @@ const MONEY={
  contact:IGURL         // business inquiries: Instagram DM
 };
 const GUM={travel:'https://japaneseculture.gumroad.com/l/abuje',manga:'https://japaneseculture.gumroad.com/l/dzpatp',kaigo:'https://japaneseculture.gumroad.com/l/asedlq'};
-function gumBtns(ctx){const k=ctx==='kaigo'?['kaigo']:ctx==='home'?['travel','kaigo']:['manga','travel'];const L={travel:'✈️ 旅行{りょこう}の 日本語{にほんご} PDF $6',manga:'💬 マンガの 日本語{にほんご} PDF $8',kaigo:'📝 介護{かいご}の 日本語{にほんご} 模擬{もぎ}テスト $5'};return k.map(x=>mBtn(GUM[x],L[x])).join('');}
+function gumBtns(ctx){const k=ctx==='kaigo'?['kaigo']:ctx==='home'?['travel','kaigo']:['manga','travel'];const L={travel:'✈️ 旅行{りょこう}の 日本語{にほんご} PDF $6',manga:'💬 マンガの 日本語{にほんご} PDF $8',kaigo:'📝 介護{かいご}の 日本語{にほんご} 模擬{もぎ}テスト $5'};return k.map(x=>mBtn(GUM[x],L[x])).join('')+(Date.now()<Date.parse('2027-01-01T00:00:00+09:00')?'<small style="color:#c41e3a;align-self:center">🎁 LAUNCH30 = 30%OFF（12/31まで）</small>':'');}
 function mBtn(url,label,cls){return url?`<a class="cta ${cls||''}" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`:`<span class="cta ghost soon" aria-disabled="true">${label} · 準備中{じゅんびちゅう}</span>`;}
 function plusCard(ctx){ // contextual next step
  const t={jlpt:['弱点{じゃくてん}を 一気{いっき}に のばす','Want a guided plan for your weak skills? Video courses and workbooks go deeper than the free practice.'],
@@ -4942,7 +4942,7 @@ function viewPlus(){
  <section class="stack" style="gap:10px"><h2 style="margin:0">👤 学習者{がくしゅうしゃ}の 方{かた}へ · For learners</h2><div class="plusgrid">
   <div class="card stack"><span class="tag">ONLINE COURSE</span><b>🎓 外国人{がいこくじん}のための 介護福祉士{かいごふくしし} 国家試験{こっかしけん}対策{たいさく}</b><small>技能実習{ぎのうじっしゅう}・特定技能{とくていぎのう}・EPA の 方{かた}へ。ふりがな付{つ}き 動画{どうが}＋小{しょう}テスト＋課題{かだい}。<br>For care workers in Japan: furigana videos, quizzes and assignments.</small>${mBtn(MONEY.udemy,'Udemy で 見{み}る','udbtn')}</div>
   <div class="card stack"><span class="tag">PDF</span><b>📘 JLPT 弱点{じゃくてん}対策{たいさく} ワークブック</b><small>このサイトの 模試{もし}分析{ぶんせき}に 合{あ}わせた 印刷用{いんさつよう} ドリル。<br>Printable drills matched to the mock-test analysis.</small>${mBtn(MONEY.shop,'ショップ')}</div>
-  <div class="card stack"><span class="tag">PDF · Gumroad</span><b>📄 すぐ 使{つか}える PDF 教材{きょうざい}</b><small>旅行{りょこう}・マンガ・介護{かいご}の 日本語{にほんご}。英語{えいご}つき、ダウンロードして すぐ 使{つか}えます。<br>Printable PDFs with English: travel, manga and kaigo Japanese.</small><div class="row" style="gap:6px;flex-wrap:wrap">${mBtn(GUM.travel,'✈️ Travel $6')}${mBtn(GUM.manga,'💬 Manga $8')}${mBtn(GUM.kaigo,'📝 Kaigo $5')}</div></div>
+  <div class="card stack"><span class="tag">PDF · Gumroad</span><b>📄 すぐ 使{つか}える PDF 教材{きょうざい}</b><small style="color:#c41e3a"><b>🎁 12/31まで 30%オフ：コード LAUNCH30</b> · 30% off with code LAUNCH30 until Dec 31</small><small>旅行{りょこう}・マンガ・介護{かいご}の 日本語{にほんご}。英語{えいご}つき、ダウンロードして すぐ 使{つか}えます。<br>Printable PDFs with English: travel, manga and kaigo Japanese.</small><div class="row" style="gap:6px;flex-wrap:wrap">${mBtn(GUM.travel,'✈️ Travel $6')}${mBtn(GUM.manga,'💬 Manga $8')}${mBtn(GUM.kaigo,'📝 Kaigo $5')}</div></div>
   <div class="card stack"><span class="tag">1 : 1</span><b>🗣 オンライン レッスン</b><small>会話{かいわ}・面接{めんせつ}・作文{さくぶん}・JLPT。経験{けいけん}20年{ねん}の 日本語{にほんご}教師{きょうし}。<br>Conversation, interview, essay and JLPT coaching.</small>${mBtn(MONEY.lessons,'予約{よやく}する')}</div>
  </div></section>
 
