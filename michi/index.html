@@ -4906,8 +4906,11 @@ const UDBTN=UDURL?`<a class="cta sm udbtn" href="${UDURL}" target="_blank" rel="
 /* ===== Books on Amazon (by Nihongo Michi) ===== */
 const AMZ={jp:q=>'https://www.amazon.co.jp/s?k='+encodeURIComponent(q)+'&i=stripbooks',com:q=>'https://www.amazon.com/s?k='+encodeURIComponent(q)+'&i=stripbooks'};
 const BOOKS={text:{N5:'https://amzn.asia/d/0amPFUfr',N4:'https://amzn.asia/d/0heKZBeM',N3:'https://amzn.asia/d/04PzSwPw'},note:{N5:'https://amzn.asia/d/03ek77Ts'}};
+const BOOKS_COM={text:{N5:'https://www.amazon.com/dp/B0HRRXVXWK',N4:'https://www.amazon.com/dp/B0HRRQV3N9',N3:'https://www.amazon.com/dp/B0HT9R17TW'},note:{N5:'https://www.amazon.com/dp/B0HT9QFKK5'}};
+const IN_JP=(()=>{try{return /^ja/i.test(navigator.language||'')||Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Tokyo';}catch(e){return true;}})();
+const bookUrl=(t,k)=>(IN_JP?BOOKS:BOOKS_COM)[t][k]||BOOKS[t][k];
 function bookCard(L){const q='カッパとテングの日本語'+(L?' '+L:'');
- const ks=L?[L]:['N5','N4','N3'];const direct=ks.flatMap(k=>[BOOKS.text[k]?`<a class="cta" href="${BOOKS.text[k]}" target="_blank" rel="noopener">📗 ${k} テキスト ↗</a>`:'',BOOKS.note[k]?`<a class="cta" href="${BOOKS.note[k]}" target="_blank" rel="noopener">📝 ${k} ノート <span class="tag">NEW</span> ↗</a>`:'']).join('');
+ const ks=L?[L]:['N5','N4','N3'];const direct=ks.flatMap(k=>[BOOKS.text[k]?`<a class="cta" href="${bookUrl('text',k)}" target="_blank" rel="noopener">📗 ${k} テキスト ↗</a>`:'',BOOKS.note[k]?`<a class="cta" href="${bookUrl('note',k)}" target="_blank" rel="noopener">📝 ${k} ノート <span class="tag">NEW</span> ↗</a>`:'']).join('');
  return `<section class="card plus stack" style="gap:8px"><b style="font-size:1.05rem">📚 カッパとテングの 日本語{にほんご}${L?' '+L:''} テキスト・ノート</b>
  <small style="color:var(--muted)">このサイトを 作{つく}った 日本語{にほんご}教師{きょうし}（Nihongo Michi）の 本{ほん}です。テキストで 読{よ}んで、ノートに 書{か}いて 覚{おぼ}えます。紙{かみ}の 本{ほん}と Kindle。<br>Books by the teacher who made this site: read in the textbook, then write and remember in the notebook. Paperback & Kindle.</small>
  ${direct?`<div class="row" style="gap:8px;flex-wrap:wrap">${direct}</div>`:''}<div class="row" style="gap:8px"><a class="cta${direct?' ghost':''}" href="${AMZ.jp(q)}" target="_blank" rel="noopener">Amazon.co.jp ${direct?'（すべて）':''}↗</a><a class="cta ghost" href="${AMZ.com(q)}" target="_blank" rel="noopener">Amazon.com ↗</a></div></section>`;}
