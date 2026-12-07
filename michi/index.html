@@ -288,6 +288,7 @@ details.more summary{cursor:pointer;font-weight:700}
 .kcheck input{width:20px;height:20px;margin-top:5px;flex:none}
 .kf{display:flex;flex-direction:column;gap:4px;font-weight:700}
 .kf textarea,.kf select,#et{width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-weight:400;background:var(--white);color:var(--ink)}
+.wbform input{width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-weight:400;background:var(--white);color:var(--ink)}
 .kframe{width:100%;height:min(80vh,900px);border:2px solid var(--line);border-radius:16px;background:#fff}
 .ktimer{display:inline-flex;gap:8px;align-items:center}.ktimer b{font-variant-numeric:tabular-nums;font-size:1.2rem;color:var(--sky-deep)}.ktimer.run b{color:var(--bad)}
 .eframe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
@@ -3865,6 +3866,278 @@ function addDeck(u){const now=Date.now();cardsOf(u).forEach(c=>{if(!S.deck[c.id]
 function allCards(){const m={};U.forEach(u=>cardsOf(u).forEach(c=>m[c.id]=c));return m;}
 function dueList(){const now=Date.now(),m=allCards();return Object.entries(S.deck).filter(([id,v])=>v.due<=now&&m[id]).map(([id])=>m[id]);}
 
+/* ---------- personal wordbook (マイ単語帳) + AI diagnosis ---------- */
+function wbAll(){if(!Array.isArray(S.words))S.words=[];return S.words;}
+function wbSet(){S.wbSet=Object.assign({newPerDay:5,maxReview:30,dir:'jm'},S.wbSet||{});return S.wbSet;}
+function wbKey(jp,read){return plain(jp||'').trim().toLowerCase()+'|'+plain(read||'').trim();}
+function wbAdd(e){
+  const jp=String(e.jp||'').trim();if(!jp)return 0;
+  const list=wbAll();const key=wbKey(jp,e.read);
+  const ex=list.find(w=>wbKey(w.jp,w.read)===key);
+  if(ex){if(ex.st==='mastered'){ex.st='learning';ex.box=0;ex.due=Date.now();}if(!ex.en&&e.en)ex.en=e.en;if(!ex.ex&&e.ex)ex.ex=e.ex;save();return 0;}
+  list.push({id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),jp,read:String(e.read||'').trim(),en:String(e.en||'').trim(),ex:String(e.ex||'').trim(),tag:String(e.tag||'').trim(),lv:String(e.lv||'').trim(),src:String(e.src||'').trim(),sent:'',box:0,due:Date.now(),st:'learning',added:Date.now(),last:0,ok:0,ng:0});
+  save();return 1;
+}
+function wbAddMany(list){let n=0;(list||[]).forEach(e=>{n+=wbAdd(e);});return n;}
+function wbDueWords(){const now=Date.now();return wbAll().filter(w=>w.st!=='mastered'&&w.due<=now);}
+function wbNewWords(){return wbAll().filter(w=>w.st!=='mastered'&&!w.last);}
+function wbTodayQueue(){const st=wbSet();const due=wbDueWords().slice().sort((a,b)=>a.due-b.due);const dueIds=new Set(due.map(w=>w.id));const fresh=wbNewWords().filter(w=>!dueIds.has(w.id)).slice(0,st.newPerDay);return due.concat(fresh).slice(0,st.maxReview);}
+function wbGrade(w,g){
+  if(g===0){w.box=0;w.due=Date.now()+10*60*1000;w.ng=(w.ng||0)+1;}
+  else if(g===1){w.box=Math.min((w.box||0)+1,IV.length-1);w.due=Date.now()+IV[w.box]*DAY;w.ok=(w.ok||0)+1;}
+  else{w.box=Math.min((w.box||0)+2,IV.length-1);w.due=Date.now()+IV[w.box]*DAY;w.ok=(w.ok||0)+1;}
+  w.last=Date.now();save();
+}
+function wbMaster(w){w.st='mastered';w.due=Date.now()+365*DAY;w.last=Date.now();save();}
+function wbEncode(list){const j=JSON.stringify((list||[]).map(w=>({jp:w.jp,read:w.read||'',en:w.en||'',ex:w.ex||'',tag:w.tag||'',lv:w.lv||''})));return 'NM-WB1:'+btoa(unescape(encodeURIComponent(j)));}
+function wbDecode(code){code=String(code||'').trim();const i=code.indexOf('NM-WB1:');if(i>=0)return JSON.parse(decodeURIComponent(escape(atob(code.slice(i+7).trim().split(/\s/)[0]))));return JSON.parse(code);}
+function wbFromUnit(u){return (u.review||[]).map(function(pr){return {jp:pr[0],en:pr[1],tag:'Unit '+(u.kind?'':num(u))+' '+plain(u.title),lv:'Stage '+u.stage,src:u.id};});}
+function wbStarter(n){
+  const order=[];STAGE_ORDER.forEach(function(st){const sn=typeof st==='object'?st.n:st;if(sn===7)return;U.filter(u=>u.stage===sn).forEach(u=>order.push(u));});
+  let from=0;const sid=S.level&&S.level.test&&S.level.test.start;if(sid){const i=order.findIndex(u=>u.id===sid);if(i>=0)from=i;}
+  const out=[];for(let i=from;i<order.length&&out.length<n;i++){wbFromUnit(order[i]).forEach(w=>{if(out.length<n)out.push(w);});}
+  return out;
+}
+function wbMissedFromLevel(){
+  const T=S.ltest||{};const out=[];
+  LTQ.forEach(function(q,i){if(T[i]!==undefined&&T[i]!==q.a){const ans=plain(q.o[q.a]);out.push({jp:q.kanji||ans,read:q.kanji?ans:'',en:'Level '+q.b+' · '+plain(LTK[q.k])+' · correct answer',ex:plain(String(q.q).replace(/<[^>]+>/g,' ')),tag:'レベルチェック',lv:'Level '+q.b,src:'level'});}});
+  return out;
+}
+function wbFmtDate(d){try{return new Date(d).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'});}catch(e){return '';}}
+function wbNext7(){
+  const out=[];const now=Date.now();const day0=new Date();day0.setHours(0,0,0,0);
+  for(let i=0;i<7;i++){const a=day0.getTime()+i*DAY,b=a+DAY;const c=wbAll().filter(w=>w.st!=='mastered'&&(i===0?w.due<b:(w.due>=a&&w.due<b))).length;out.push(c);}
+  return out;
+}
+let wbFilter='all',wbQuery='',wbEditId=null,wbQ=[],wbI=0,wbFlipped=false,wbDone=0,wbAgainN=0;
+function wbCardHTML(w){
+  const due=w.st!=='mastered'&&w.due<=Date.now();
+  return `<div class="card stack wbword" data-wid="${w.id}" style="gap:6px;padding:12px 14px">
+   <div class="row" style="justify-content:space-between;gap:8px"><b style="font-size:1.15rem">${J(w.jp)}${w.read?` <small style="color:var(--muted)">（${esc(plain(w.read))}）</small>`:''}</b><span class="chip">${w.st==='mastered'?'覚えた · Mastered':due?'今日の復習 · Due':'次回 '+wbFmtDate(w.due)}</span></div>
+   ${w.en?`<div>${esc(w.en)}</div>`:''}${w.ex?`<div style="color:var(--muted)">${J(w.ex)}</div>`:''}${w.sent?`<div>✍️ ${J(w.sent)}</div>`:''}
+   <div class="row" style="gap:6px;flex-wrap:wrap">${w.tag?`<span class="chip">${esc(w.tag)}</span>`:''}${w.lv?`<span class="chip">${esc(w.lv)}</span>`:''}<span class="chip">Box ${w.box||0} · ○${w.ok||0} ×${w.ng||0}</span></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="pill wbact" data-act="say" style="border:2px solid var(--sky)">🔊 聞く</button>${w.st==='mastered'?`<button class="pill wbact" data-act="back" style="border:2px solid var(--sky)">↩ もどす</button>`:`<button class="pill wbact" data-act="master" style="border:2px solid var(--sky)">✓ 覚えた</button><button class="pill wbact" data-act="again" style="border:2px solid var(--sky)">まだ覚えていない</button>`}<button class="pill wbact" data-act="edit" style="border:2px solid var(--sky)">✏️ 編集</button><button class="pill wbact" data-act="del" style="border:2px solid var(--sky)">🗑 削除</button></div></div>`;
+}
+function wbFiltered(){
+  let list=wbAll().slice().sort((a,b)=>(a.st==='mastered')-(b.st==='mastered')||a.due-b.due||b.added-a.added);
+  if(wbFilter==='due')list=list.filter(w=>w.st!=='mastered'&&w.due<=Date.now());
+  else if(wbFilter==='learning')list=list.filter(w=>w.st!=='mastered');
+  else if(wbFilter==='mastered')list=list.filter(w=>w.st==='mastered');
+  if(wbQuery){const q=wbQuery.toLowerCase();list=list.filter(w=>((w.jp+' '+w.read+' '+w.en+' '+w.ex+' '+w.tag).toLowerCase().includes(q)));}
+  return list;
+}
+function wbDrawList(){
+  const box=document.getElementById('wbList');if(!box)return;
+  const list=wbFiltered();
+  box.innerHTML=list.length?list.map(wbCardHTML).join(''):`<div class="box">単語{たんご}が ありません。上の フォームから 追加{ついか}するか、「スターター単語{たんご}を 入{い}れる」を 押{お}して ください。<br><small style="color:var(--muted)">No words here yet. Add your own above, or load the starter words.</small></div>`;
+  box.querySelectorAll('.wbword').forEach(function(card){
+    const w=wbAll().find(x=>x.id===card.dataset.wid);if(!w)return;
+    card.querySelectorAll('.wbact').forEach(function(b){b.onclick=function(){
+      const act=b.dataset.act;
+      if(act==='say')speak(w.jp);
+      else if(act==='master'){wbMaster(w);wbRefresh();}
+      else if(act==='back'){w.st='learning';w.box=0;w.due=Date.now();save();wbRefresh();}
+      else if(act==='again'){w.box=0;w.due=Date.now();w.ng=(w.ng||0)+1;save();wbRefresh();}
+      else if(act==='del'){if(confirm('「'+plain(w.jp)+'」を削除しますか？ Delete this word?')){S.words=wbAll().filter(x=>x.id!==w.id);save();wbRefresh();}}
+      else if(act==='edit'){wbEditId=w.id;document.getElementById('wbJp').value=w.jp;document.getElementById('wbRead').value=w.read||'';document.getElementById('wbEn').value=w.en||'';document.getElementById('wbEx').value=w.ex||'';document.getElementById('wbTag').value=w.tag||'';document.getElementById('wbAddBtn').textContent='保存する · Save changes';document.getElementById('wbJp').scrollIntoView({behavior:'smooth',block:'center'});}
+    };});
+  });
+}
+function wbRefresh(){
+  const all=wbAll();const due=wbDueWords().length;const mas=all.filter(w=>w.st==='mastered').length;
+  const el=document.getElementById('wbStats');if(el)el.innerHTML=`<span class="chip">全部 ${all.length}語</span><span class="chip">今日の復習 ${due}語</span><span class="chip">学習中 ${all.length-mas}語</span><span class="chip">覚えた ${mas}語</span>`;
+  const wk=document.getElementById('wbWeek');if(wk){const n7=wbNext7();const mx=Math.max(1,...n7);const names=['今日','明日','3日目','4日目','5日目','6日目','7日目'];wk.innerHTML=n7.map((c,i)=>`<div style="flex:1;text-align:center;min-width:56px"><div class="bar" style="height:10px"><i style="width:${Math.round(c/mx*100)}%"></i></div><small>${names[i]}<br><b>${c}語</b></small></div>`).join('');}
+  wbDrawList();renderTOC('words');
+}
+function wbSessionDraw(){
+  const box=document.getElementById('wbSession');if(!box)return;
+  if(wbI>=wbQ.length){
+    box.innerHTML=`<div class="box stack" style="gap:8px"><h3 style="margin:0">おつかれさまでした！ · Session complete</h3><p style="margin:0">${wbDone}語を復習しました（もう一度 ${wbAgainN}回）。次の復習は単語帳の「次回」の日付に出ます。短い復習を毎日続けるのがいちばん効きます。</p><div class="row"><button class="cta ghost" id="wbSessAgain">もう1セット</button><a class="cta" href="#level">レベルチェックへ</a></div></div>`;
+    const b=document.getElementById('wbSessAgain');if(b)b.onclick=wbSessionStart;wbRefresh();return;
+  }
+  const w=wbQ[wbI];const st=wbSet();const jm=st.dir!=='mj';
+  const front=jm?`${J(w.jp)}<small>意味{いみ}を 思{おも}い出{だ}してから めくって ください · Recall the meaning, then flip</small>`:`${esc(w.en||plain(w.jp))}<small>日本語{にほんご}を 思{おも}い出{だ}してから めくって ください · Recall the Japanese, then flip</small>`;
+  const back=`${J(w.jp)}${w.read?`<small>（${esc(plain(w.read))}）</small>`:''}<small>${esc(w.en||'')}</small>${w.ex?`<small>${J(w.ex)}</small>`:''}`;
+  box.innerHTML=`<div class="stack" style="gap:12px;max-width:560px">
+   <div class="row"><span class="chip">${wbI+1} / ${wbQ.length}</span><span class="chip">Box ${w.box||0}</span>${w.tag?`<span class="chip">${esc(w.tag)}</span>`:''}</div>
+   <div class="bar" style="height:8px"><i style="width:${Math.round(wbI/wbQ.length*100)}%"></i></div>
+   <button class="flash${wbFlipped?' back':''}" id="wbFc">${wbFlipped?back:front}</button>
+   <div id="wbAfter" ${wbFlipped?'':'hidden'}>
+    <label class="kf"><span>この語{ご}で 文{ぶん}を 作{つく}って みよう · Make your own sentence</span><textarea id="wbSent" rows="2" placeholder="れい：${esc(plain(w.jp))}を つかって 文{ぶん}を 書{か}く">${esc(w.sent||'')}</textarea></label>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button class="cta ghost" id="wbG0">もう一度 · Again</button><button class="cta" id="wbG1">わかった · Got it</button><button class="cta" id="wbG2">かんたん · Easy</button><button class="pill" id="wbGM" style="border:2px solid var(--sky)">✓ 覚えた（卒業）</button>${sayBtn(w.jp)}</div>
+    <small style="color:var(--muted)">わかった → 次は ${IV[Math.min((w.box||0)+1,IV.length-1)]}日後。もう一度 → 今日もう1回出ます。</small>
+   </div></div>`;
+  document.getElementById('wbFc').onclick=function(){wbFlipped=!wbFlipped;wbSessionDraw();if(wbFlipped)speak(w.jp);};
+  const saveSent=function(){const t=document.getElementById('wbSent');if(t){w.sent=t.value.trim();save();}};
+  const grade=function(g){saveSent();wbGrade(w,g);wbDone++;if(g===0){wbAgainN++;wbQ.push(w);}wbI++;wbFlipped=false;wbSessionDraw();};
+  const g0=document.getElementById('wbG0'),g1=document.getElementById('wbG1'),g2=document.getElementById('wbG2'),gm=document.getElementById('wbGM');
+  if(g0)g0.onclick=function(){grade(0);};if(g1)g1.onclick=function(){grade(1);};if(g2)g2.onclick=function(){grade(2);};
+  if(gm)gm.onclick=function(){saveSent();wbMaster(w);wbDone++;wbI++;wbFlipped=false;wbSessionDraw();};
+}
+function wbSessionStart(){
+  wbQ=wbTodayQueue();wbI=0;wbFlipped=false;wbDone=0;wbAgainN=0;
+  const box=document.getElementById('wbSession');
+  if(!wbQ.length){box.innerHTML=`<div class="box">今日{きょう}の 復習{ふくしゅう}は 終{お}わって います。新しい語{ご}を 追加{ついか}するか、スターター単語{たんご}を 入{い}れて ください。<br><small style="color:var(--muted)">Nothing is due now. Add new words or load starter words.</small></div>`;return;}
+  wbSessionDraw();
+}
+function viewWords(){
+  const st=wbSet();const missed=wbMissedFromLevel().length;
+  setMain(`<div class="stack"><span class="eyebrow">My wordbook · マイ単語帳</span><h1>📒 マイ単語帳{たんごちょう}</h1>
+  <p class="lead">覚{おぼ}えていない語{ご}を 集{あつ}めて、忘{わす}れる 前{まえ}に 繰{く}り返{かえ}し 思{おも}い出{だ}すための 単語帳{たんごちょう}です。語{ご}は 1つずつ 管理{かんり}でき、「覚えた」で 学習中{がくしゅうちゅう}の 一覧{いちらん}から 外{はず}れます。記録{きろく}は この ブラウザの 中{なか}だけに 保存{ほぞん}されます。</p>
+  <div class="row" id="wbStats" style="gap:6px;flex-wrap:wrap"></div>
+  <section class="card stack" style="gap:10px"><h2 style="margin:0">🔁 今日{きょう}の 復習{ふくしゅう}プログラム · Today's review program</h2>
+   <div class="planform">
+    <label class="kf"><span>新しい語{ご}（1日）· New words a day</span><select id="wbNewPer">${[3,5,8,10,15,20].map(m=>`<option${st.newPerDay===m?' selected':''}>${m}</option>`).join('')}</select></label>
+    <label class="kf"><span>1回の上限{じょうげん} · Max per session</span><select id="wbMax">${[10,20,30,50].map(m=>`<option${st.maxReview===m?' selected':''}>${m}</option>`).join('')}</select></label>
+    <label class="kf"><span>出{だ}し方{かた} · Direction</span><select id="wbDir"><option value="jm"${st.dir==='jm'?' selected':''}>日本語 → 意味</option><option value="mj"${st.dir==='mj'?' selected':''}>意味 → 日本語</option></select></label>
+   </div>
+   <div class="row"><button class="cta" id="wbStart">▶ 復習{ふくしゅう}を はじめる · Start review</button><a class="cta ghost" href="#review">ユニットの 思い出しカード</a></div>
+   <div id="wbSession"></div>
+   <h3 style="margin:0">今後{こんご}7日間{にちかん}の 予定{よてい} · Next 7 days</h3><div class="row" id="wbWeek" style="gap:8px;align-items:flex-end"></div>
+   <small style="color:var(--muted)">間隔{かんかく}: 当日 → 1日 → 3日 → 7日 → 14日 → 30日 → 60日。間違{まちが}えた語{ご}は 短{みじか}い 間隔{かんかく}に 戻{もど}ります。</small></section>
+  <section class="card stack wbform" style="gap:10px"><h2 style="margin:0">＋ 語{ご}を 追加{ついか}する · Add words</h2>
+   <div class="planform">
+    <label class="kf"><span>日本語{にほんご}（必須）· Japanese</span><input id="wbJp" type="text" placeholder="れい：約束{やくそく}"></label>
+    <label class="kf"><span>読{よ}み · Reading</span><input id="wbRead" type="text" placeholder="やくそく"></label>
+    <label class="kf"><span>意味{いみ} · Meaning (your language)</span><input id="wbEn" type="text" placeholder="promise"></label>
+    <label class="kf"><span>タグ · Tag</span><input id="wbTag" type="text" placeholder="仕事 / JLPT N3 / 旅行"></label>
+   </div>
+   <label class="kf"><span>例文{れいぶん} · Example sentence</span><input id="wbEx" type="text" placeholder="明日{あした}、友達{ともだち}と 約束{やくそく}が あります。"></label>
+   <div class="row"><button class="cta" id="wbAddBtn">追加{ついか}する · Add</button><small id="wbMsg" style="color:var(--muted)"></small></div>
+   <label class="kf"><span>まとめて追加{ついか}（1行に1語：日本語 | 読み | 意味 | 例文）· Bulk add</span><textarea id="wbBulk" rows="4" placeholder="約束 | やくそく | promise | 明日、約束があります。"></textarea></label>
+   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="cta ghost" id="wbBulkBtn">まとめて入れる</button><button class="cta ghost" id="wbStarterBtn">⭐ レベルに合ったスターター20語</button>${missed?`<button class="cta ghost" id="wbMissedBtn">レベルチェックで間違えた語（${missed}語）</button>`:''}<a class="cta ghost" href="#level">レベルチェックへ</a></div></section>
+  <section class="card stack" style="gap:10px"><h2 style="margin:0">📚 単語帳{たんごちょう}の 一覧{いちらん} · Your words</h2>
+   <div class="row" style="gap:6px;flex-wrap:wrap"><input id="wbSearch" type="search" placeholder="検索 · Search" style="flex:1;min-width:160px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;background:var(--white);color:var(--ink)">
+   ${[['all','全部'],['due','今日の復習'],['learning','学習中'],['mastered','覚えた']].map(function(f){return `<button class="pill wbfilt" data-f="${f[0]}" style="border:2px solid var(--sky)">${f[1]}</button>`;}).join('')}</div>
+   <div id="wbList" class="stack" style="gap:10px"></div></section>
+  <section class="card stack" style="gap:10px"><h2 style="margin:0">⇅ 持ち出し・取り込み · Export &amp; import</h2>
+   <label class="kf"><span>インポートコード（有料パックの専用単語帳はここから）· Import code</span><textarea id="wbCode" rows="3" placeholder="NM-WB1:..."></textarea></label>
+   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="cta" id="wbImportBtn">取り込む · Import</button><button class="cta ghost" id="wbTsvBtn">Anki用TSVをコピー</button><button class="cta ghost" id="wbJsonBtn">JSONを保存</button><button class="cta ghost" id="wbMyCodeBtn">自分のコードを作る</button></div>
+   <small style="color:var(--muted)">有料のAIカスタム教材パックを買うと、あなた専用の単語帳コードが届きます。ここに貼ると、復習プログラムにそのまま入ります。</small></section>
+  </div>`);
+  const msg=function(t){document.getElementById('wbMsg').textContent=t;};
+  document.getElementById('wbAddBtn').onclick=function(){
+    const e={jp:document.getElementById('wbJp').value,read:document.getElementById('wbRead').value,en:document.getElementById('wbEn').value,ex:document.getElementById('wbEx').value,tag:document.getElementById('wbTag').value};
+    if(!e.jp.trim()){msg('日本語を入れてください。');return;}
+    if(wbEditId){const w=wbAll().find(x=>x.id===wbEditId);if(w){Object.assign(w,e);save();}wbEditId=null;document.getElementById('wbAddBtn').textContent='追加する · Add';msg('保存しました。');}
+    else{const n=wbAdd(e);msg(n?'追加しました。今日の復習に出ます。':'すでに単語帳にあります。');}
+    ['wbJp','wbRead','wbEn','wbEx','wbTag'].forEach(id=>document.getElementById(id).value='');wbRefresh();
+  };
+  document.getElementById('wbBulkBtn').onclick=function(){
+    const lines=document.getElementById('wbBulk').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    const list=lines.map(function(l){const p=l.split('|').map(s=>s.trim());return {jp:p[0]||'',read:p[1]||'',en:p[2]||'',ex:p[3]||'',tag:p[4]||''};});
+    const n=wbAddMany(list);msg(n+'語を追加しました。');document.getElementById('wbBulk').value='';wbRefresh();
+  };
+  document.getElementById('wbStarterBtn').onclick=function(){const n=wbAddMany(wbStarter(20));msg('スターター'+n+'語を追加しました。');wbRefresh();};
+  const mb=document.getElementById('wbMissedBtn');if(mb)mb.onclick=function(){const n=wbAddMany(wbMissedFromLevel());msg('間違えた問題から'+n+'語を追加しました。');wbRefresh();};
+  document.getElementById('wbStart').onclick=wbSessionStart;
+  const bindSet=function(id,key,num){document.getElementById(id).onchange=function(ev){wbSet()[key]=num?+ev.target.value:ev.target.value;save();wbRefresh();};};
+  bindSet('wbNewPer','newPerDay',1);bindSet('wbMax','maxReview',1);bindSet('wbDir','dir',0);
+  document.getElementById('wbSearch').oninput=function(ev){wbQuery=ev.target.value;wbDrawList();};
+  document.querySelectorAll('.wbfilt').forEach(function(b){b.onclick=function(){wbFilter=b.dataset.f;wbDrawList();};});
+  document.getElementById('wbImportBtn').onclick=function(){
+    try{const list=wbDecode(document.getElementById('wbCode').value);const n=wbAddMany(list);msg(n+'語を取り込みました。');document.getElementById('wbCode').value='';wbRefresh();}
+    catch(e){msg('コードが読めませんでした。NM-WB1: で始まるコードを貼ってください。');}
+  };
+  document.getElementById('wbTsvBtn').onclick=function(){
+    const tsv=wbAll().map(w=>[plain(w.jp),[w.read?'（'+plain(w.read)+'）':'',w.en,w.ex].filter(Boolean).join(' / ')].join('\t')).join('\n');
+    const done=function(){msg('Anki用TSVをコピーしました。');};
+    try{navigator.clipboard.writeText(tsv).then(done,function(){prompt('Copy this TSV',tsv);});}catch(e){prompt('Copy this TSV',tsv);}
+  };
+  document.getElementById('wbJsonBtn').onclick=function(){
+    const blob=new Blob([JSON.stringify(wbAll(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nihongo-michi-wordbook.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  };
+  document.getElementById('wbMyCodeBtn').onclick=function(){document.getElementById('wbCode').value=wbEncode(wbAll());msg('自分の単語帳コードを作りました。保存しておくと別の端末でも取り込めます。');};
+  wbRefresh();
+}
+/* ----- AI diagnosis (free preview) + paid custom pack ----- */
+function dxAnalyze(){
+  const T=S.ltest||{};const ev=ltEval(T);
+  const cats={};['listen','vocab','grammar','read'].forEach(k=>cats[k]={ok:0,n:0,miss:[]});
+  LTQ.forEach(function(q,i){if(T[i]===undefined)return;const c=cats[q.k];c.n++;if(T[i]===q.a)c.ok++;else c.miss.push(i);});
+  const cd=(S.level&&S.level.cd)||{};const rated=Object.keys(cd).length;
+  const sk=ACTS.map(function(a){let lv=0;for(let i=0;i<6;i++){if((cd[a.k+i]||0)>=3)lv=i+1;else break;}return {k:a.k,jp:a.jp,en:a.en,lv};});
+  const testN=[0,1,1,2,3,4,5][ev.lv]||0;
+  const cdAvg=sk.reduce((s,x)=>s+x.lv,0)/sk.length;
+  const overallN=rated?Math.round((testN*2+cdAvg)/3):testN;
+  const nx=LTB.find(B=>B.b===ev.lv+1)||LTB[LTB.length-1];
+  const startU=U.find(u=>u.id===(S.level&&S.level.test&&S.level.test.start))||U.find(u=>u.stage===(ev.lv===0?0:nx.st))||U[0];
+  const catList=Object.keys(cats).map(k=>({k,ok:cats[k].ok,n:cats[k].n,miss:cats[k].miss,pct:cats[k].n?cats[k].ok/cats[k].n:null})).filter(c=>c.n>0);
+  const answered=catList.reduce((s,c)=>s+c.n,0);
+  const weakCats=catList.slice().sort((a,b)=>a.pct-b.pct);
+  const weakSk=sk.slice().sort((a,b)=>a.lv-b.lv)[0];
+  const talkAvg=(sk.find(x=>x.k==='talk').lv+sk.find(x=>x.k==='speak').lv)/2;
+  let type=['バランス型','Balanced learner'],typeWhy='テストの分野と Can-do のバランスが 大きく 崩{くず}れて いません。';
+  if(answered&&weakCats.length){
+    const w=weakCats[0],s=weakCats[weakCats.length-1];
+    if(rated>=10&&testN-talkAvg>=2){type=['読めるのに話せない型','Reads well, speaking lags'];typeWhy='テストの力に比べて、「話す」の Can-do が 低{ひく}めです。知識{ちしき}を 声{こえ}に 出{だ}す 練習{れんしゅう}が 近道{ちかみち}です。';}
+    else if(w.k==='listen'&&w.pct<0.6){type=['聞き取り強化型','Listening-first'];typeWhy='「聞{き}く」の 正答率{せいとうりつ}が いちばん 低{ひく}い 分野{ぶんや}です。短{みじか}い 音声{おんせい}の シャドーイングから 始{はじ}めましょう。';}
+    else if(w.k==='grammar'&&w.pct<0.6){type=['文法の土台づくり型','Grammar foundation'];typeWhy='「文法{ぶんぽう}」の ミスが 目立{めだ}ちます。文型{ぶんけい}を 1つずつ 確実{かくじつ}に する 順番{じゅんばん}が 合{あ}って います。';}
+    else if(w.k==='vocab'&&w.pct<0.6){type=['語彙・漢字の積み上げ型','Vocabulary & kanji builder'];typeWhy='「ことば・漢字{かんじ}」が 弱点{じゃくてん}です。単語帳{たんごちょう}の 繰{く}り返{かえ}し復習{ふくしゅう}が そのまま 対策{たいさく}に なります。';}
+    else if(w.k==='read'&&w.pct<0.6){type=['読解の速度づくり型','Reading speed builder'];typeWhy='「読{よ}む」の 正答率{せいとうりつ}が 低{ひく}めです。短{みじか}い 文章{ぶんしょう}を 毎日{まいにち} 読{よ}む 習慣{しゅうかん}が 効{き}きます。';}
+    else if(s.pct-w.pct>=0.4){type=['得意を伸ばす型','Strength-led'];typeWhy='得意{とくい}な 分野{ぶんや}と 弱{よわ}い 分野{ぶんや}の 差{さ}が 大{おお}きい タイプです。得意{とくい}な 入口{いりぐち}から 弱点{じゃくてん}に つなげましょう。';}
+  }
+  return {ev,cats,catList,weakCats,sk,rated,testN,overallN,overall:CEFR6[overallN],startU,weakSk,type,typeWhy,answered};
+}
+function dxCode(dx){
+  const data={v:1,at:new Date().toISOString(),lv:dx.ev.lv,overall:dx.overall,cats:{},missed:[],cd:{},weak:dx.weakCats.length?dx.weakCats[0].k:'',weakSk:dx.weakSk.k,goal:(S.plan&&S.plan.goal)||'',plan:S.plan||null,start:dx.startU.id};
+  dx.catList.forEach(c=>{data.cats[c.k]=[c.ok,c.n];data.missed=data.missed.concat(c.miss);});
+  dx.sk.forEach(s=>data.cd[s.k]=s.lv);
+  return 'NM-DX1:'+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function dxMail(plan,dx){
+  const code=dxCode(dx);
+  const subject=encodeURIComponent('Nihongo Michi AIカスタム教材 申込 / Custom pack order ('+plan+')');
+  const body=encodeURIComponent('AIカスタム教材パック（'+plan+'）を希望します。\n\n診断コード:\n'+code+'\n\n希望（目標・興味のある話題・母語など）:\n\nお名前（任意）:\n');
+  return 'mailto:'+CUSTOM.mail+'?subject='+subject+'&body='+body;
+}
+function dxHTML(){
+  const dx=dxAnalyze();
+  if(!dx.answered){
+    return `<section class="box stack" style="gap:10px;margin-top:12px"><h2 style="margin:0">🤖 AI診断{しんだん}プレビュー · AI diagnosis</h2><p style="margin:0">上の テストを 終{お}えると、分野別{ぶんやべつ}の 分析{ぶんせき}・間違{まちが}えた 問題{もんだい}の 見直{みなお}し・7日間{にちかん}の サンプルプログラムが ここに 出{で}ます。</p><div class="row"><a class="cta" href="#words">📒 マイ単語帳{たんごちょう}を 開{ひら}く</a></div></section>`;
+  }
+  const jlpt=['','N5','N4','N3','N2','N1','N1'][dx.overallN]||'N5';
+  const catRows=dx.catList.map(function(c){const pct=Math.round(c.pct*100);return `<div class="stack" style="gap:4px"><div class="row" style="justify-content:space-between"><span>${LTK[c.k]}</span><b>${c.ok}/${c.n}（${pct}%）</b></div><div class="bar" style="height:10px"><i style="width:${pct}%"></i></div></div>`;}).join('');
+  const missedRows=[];
+  dx.catList.forEach(function(c){c.miss.forEach(function(i){const q=LTQ[i];const T=S.ltest||{};const mine=T[i]===-1?'わからない':plain(q.o[T[i]]||'');missedRows.push(`<div class="card stack" style="gap:4px;padding:10px 12px"><span class="chip">Level ${q.b} · ${LTK[q.k]}</span><div>${q.q}</div><small>あなたの答え: ${esc(mine)} ／ 正解: <b>${esc(plain(q.o[q.a]))}</b>${q.why?' ／ '+esc(q.why):''}</small></div>`);});});
+  const order=[];STAGE_ORDER.forEach(function(st){const sn=typeof st==='object'?st.n:st;if(sn===7)return;U.filter(u=>u.stage===sn).forEach(u=>order.push(u));});
+  let from=order.findIndex(u=>u.id===dx.startU.id);if(from<0)from=0;
+  const uAt=function(n){return order[Math.min(from+n,order.length-1)];};
+  const uLink=function(u){return u?`<a href="#${u.id}">Stage ${u.stage} · ${J(u.title)}</a>`:'';};
+  const wk=dx.weakCats.length?dx.weakCats[0].k:'vocab';
+  const drill={listen:`<a href="#jlpt-${jlpt}">JLPT ${jlpt} 練習{れんしゅう}</a>の 聞{き}く 問題{もんだい}＋ユニットの 会話{かいわ}シャドーイング 10分`,vocab:`<a href="#words">マイ単語帳{たんごちょう}</a>の 今日{きょう}の 復習{ふくしゅう}＋新しい語{ご}5つ`,grammar:`<a href="#jlpt-${jlpt}">JLPT ${jlpt} 練習{れんしゅう}</a>の 文法{ぶんぽう}問題{もんだい}＋間違{まちが}えた 文型{ぶんけい}で 文{ぶん}作{づく}り`,read:`<a href="#culture">文化{ぶんか}ライブラリー</a>の 短{みじか}い 読{よ}みもの1つ＋音読{おんどく}`}[wk];
+  const week=[['1日目',uLink(uAt(0))+' STEP 1〜2＋スターター単語5語'],['2日目',uLink(uAt(0))+' STEP 3〜5＋単語帳の復習'],['3日目','弱点ドリル: '+drill],['4日目',uLink(uAt(1))+' STEP 1〜3'],['5日目','単語帳の語で文作り3つ＋弱点ドリル: '+drill],['6日目',uLink(uAt(1))+' STEP 4〜5＋JLPT '+jlpt+' 練習1セット'],['7日目','単語帳の総復習＋レベルチェックの間違い見直し']];
+  const code=dxCode(dx);
+  const tierBtn=function(plan,p){return p.url?mBtn(p.url,'Gumroadで購入 · Buy $'+p.price):`<a class="cta" href="${dxMail(plan,dx)}">申込メールを送る · Order by email（$${p.price}）</a>`;};
+  return `<section class="box stack" id="dxBox" style="gap:12px;margin-top:12px">
+   <h2 style="margin:0">🤖 AI診断{しんだん}プレビュー · AI diagnosis (free preview)</h2>
+   <p style="margin:0">学習{がくしゅう}タイプ: <b>${dx.type[0]} · ${dx.type[1]}</b><br>${dx.typeWhy}</p>
+   <p style="margin:0">総合{そうごう}: <b>${dx.overall}（JLPT ${jlpt} くらい）</b>／テスト基準{きじゅん}の 開始{かいし}: ${uLink(dx.startU)}<br><small style="color:var(--muted)">開始ユニットはテスト結果が基準です。総合は自己評価も含むため、少しずれることがあります。${dx.rated<10?'Can-do の回答が少ないため、技能バランスは参考値です。Part 2 に答えると診断が正確になります。':''}</small></p>
+   <div class="stack" style="gap:8px"><b>分野別{ぶんやべつ}スコア · Scores by skill area</b>${catRows}</div>
+   <div class="stack" style="gap:8px"><b>技能{ぎのう}バランス（Can-do）</b>${dx.sk.map(s=>`<div class="row" style="justify-content:space-between"><span>${s.jp} · ${s.en}</span><b>${CEFR6[s.lv]}</b></div>`).join('')}</div>
+   ${missedRows.length?`<details><summary><b>間違{まちが}えた 問題{もんだい}の 見直{みなお}し（${missedRows.length}問）· Review your mistakes</b></summary><div class="stack" style="gap:8px;margin-top:8px">${missedRows.join('')}</div></details>`:`<p style="margin:0">間違{まちが}えた 問題{もんだい}は ありませんでした。素晴{すば}らしい！</p>`}
+   <div class="stack" style="gap:8px"><b>🗓 7日間{にちかん}サンプルプログラム · Your 7-day sample</b><div class="tablewrap"><table><tbody>${week.map(w=>`<tr><td style="white-space:nowrap"><b>${w[0]}</b></td><td>${w[1]}</td></tr>`).join('')}</tbody></table></div></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap">${missedRows.length?`<button class="cta" id="dxMissedBtn">間違えた問題の語を単語帳へ（${missedRows.length}語）</button>`:''}<button class="cta ghost" id="dxStarterBtn">スターター単語20語を入れる</button><a class="cta ghost" href="#words">📒 マイ単語帳を開く</a><small id="dxMsg" style="color:var(--muted)"></small></div>
+   <label class="kf"><span>診断{しんだん}コード（有料パック申込に使います）· Your diagnosis code</span><textarea id="dxCode" rows="3" readonly>${esc(code)}</textarea></label>
+   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="cta ghost" id="dxCopyBtn">コードをコピー</button><button class="cta ghost" id="dxDlBtn">コードを保存</button><small style="color:var(--muted)">診断はこの端末の中で行われます。コードは、あなたが申込のときに送る場合だけ外に出ます。</small></div>
+   <h3 style="margin:0">🎯 あなた専用{せんよう}の 教材{きょうざい}を 作{つく}ります · Your custom pack</h3>
+   <p style="margin:0">この診断{しんだん}を もとに、弱点{じゃくてん}に 合{あ}わせた 教材{きょうざい}と 単語帳{たんごちょう}を 個別{こべつ}に 作{つく}ります。サイトの 無料{むりょう}機能{きのう}は そのまま 無料{むりょう}です。</p>
+   <div class="plusgrid">
+    <div class="card stack" style="gap:8px"><span class="tag">STANDARD · $${CUSTOM.standard.price}</span><b>AIカスタム教材パック</b><small>・診断レポートPDF（分野別分析＋4週間プラン）<br>・あなた専用ワークブック（弱点ドリル、例文は目標・興味に合わせて作成、解答つき）<br>・専用単語帳50語コード（解説・例文つき。マイ単語帳の復習プログラムに連動）<br>・4週間復習プログラム</small>${tierBtn('Standard',CUSTOM.standard)}</div>
+    <div class="card stack" style="gap:8px"><span class="tag">PREMIUM · $${CUSTOM.premium.price}</span><b>教師チェック付きパック</b><small>・スタンダードの全部<br>・単語帳で作った文／短い作文の教師添削1回<br>・4週後の再診断レポート（伸びの確認＋次のプラン）</small>${tierBtn('Premium',CUSTOM.premium)}</div>
+   </div>
+   <small style="color:var(--muted)">流れ: 購入 → 診断コードと希望（目標・興味・母語）を送る → 3営業日以内にPDFと単語帳コードをメールでお届けします。個別作成のため作成開始後の返金は原則できません。JLPT合格の保証ではありません。診断データは教材作成のためだけに使います。${CUSTOM.standard.url?'':'（購入ページ準備中のため、現在は申込メールで購入手続きをご案内します。）'}</small>
+  </section>`;
+}
+function dxBind(){
+  const msg=function(t){const e=document.getElementById('dxMsg');if(e)e.textContent=t;};
+  const mb=document.getElementById('dxMissedBtn');if(mb)mb.onclick=function(){const n=wbAddMany(wbMissedFromLevel());msg(n+'語を単語帳へ入れました。');renderTOC('level');};
+  const sb=document.getElementById('dxStarterBtn');if(sb)sb.onclick=function(){const n=wbAddMany(wbStarter(20));msg('スターター'+n+'語を入れました。');renderTOC('level');};
+  const cb=document.getElementById('dxCopyBtn');if(cb)cb.onclick=function(){const t=document.getElementById('dxCode');const done=function(){msg('診断コードをコピーしました。');};try{navigator.clipboard.writeText(t.value).then(done,function(){t.select();});}catch(e){t.select();}};
+  const db=document.getElementById('dxDlBtn');if(db)db.onclick=function(){const t=document.getElementById('dxCode');const blob=new Blob([t.value],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nihongo-michi-diagnosis-code.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);};
+}
+
+
 /* ---------- kana data ---------- */
 const KANA_ROWS=[['あいうえお','a i u e o'],['かきくけこ','ka ki ku ke ko'],['さしすせそ','sa shi su se so'],['たちつてと','ta chi tsu te to'],['なにぬねの','na ni nu ne no'],['はひふへほ','ha hi fu he ho'],['まみむめも','ma mi mu me mo'],['や・ゆ・よ','ya - yu - yo'],['らりるれろ','ra ri ru re ro'],['わ・・・を','wa - - - o'],['ん・・・・','n - - - -']];
 const DAKU_ROWS=[['がぎぐげご','ga gi gu ge go'],['ざじずぜぞ','za ji zu ze zo'],['だぢづでど','da ji zu de do'],['ばびぶべぼ','ba bi bu be bo'],['ぱぴぷぺぽ','pa pi pu pe po']];
@@ -3896,6 +4169,7 @@ function renderTOC(cur){
   });
   h+=`<div class="tg">まいにち <small>Daily</small></div>
   <a href="#review" class="${cur==='review'?'on':''}">思{おも}い出{だ}しカード <small>· Recall</small>${due?`<span class="badge">${due}</span>`:''}</a>
+  <a href="#words" class="${cur==='words'?'on':''}">📒 マイ単語帳 <small>· My wordbook</small>${wbDueWords().length?`<span class="badge">${wbDueWords().length}</span>`:''}</a>
   <a href="#culture" class="${cur==='culture'?'on':''}">文化{ぶんか}ライブラリー <small>· Culture</small></a>
   <a href="#books" class="${cur==='books'||String(cur).startsWith('bk-')?'on':''}">ブックライブラリー <small>· Picture books</small></a>
   <small class="credit">Illustrations: Fluent Emoji © Microsoft (MIT) and original drawings. Voices: VOICEVOX.</small>`;
@@ -4101,7 +4375,7 @@ function viewReview(){
   let queue=shuffle(dueList()), cur=null, flipped=false, doneCount=0;
   setMain(`<div class="stack"><span class="eyebrow">Spaced recall · 思い出しカード</span><h1>今日{きょう}の 思{おも}い出{だ}しカード</h1>
   <p class="lead">Try to recall each answer before you flip the card. "わかった" moves the card to a longer gap (1 → 3 → 7 → 14 → 30 → 60 days). "もう一度" brings it back today.</p>
-  <div class="row"><span class="chip">In your deck: ${total}</span><span class="chip" id="left"></span></div>
+  <div class="row"><span class="chip">In your deck: ${total}</span><span class="chip" id="left"></span></div><div class="row"><a class="cta ghost" href="#words">📒 マイ単語帳（今日の復習 ${wbDueWords().length}語）· My wordbook</a></div>
   <div id="rv"></div></div>`);
   const rv=document.getElementById('rv');
   function step(){
@@ -4151,7 +4425,7 @@ function viewLevel(){
       h+=`<section class="card stack ltband" style="gap:10px"><h2 style="margin:0">Level ${B.b}　${J(B.jp)} <small style="color:var(--muted);font-size:.85rem">${B.en} · ${B.cefr} · JLPT ${B.jlpt}</small></h2>
        <div class="bar" style="height:8px"><i style="width:${(B.b-1)/LTB.length*100}%"></i></div>`;
       let n=0;LTQ.forEach((q,i)=>{if(q.b!==B.b)return;n++;
-        h+=`<div class="q" data-li="${i}"><span class="qn">Q${n}</span><div class="qt"><span class="chip">${LTK[q.k]}</span> ${q.q}</div>${q.say?`<div><button class="cta lplay" data-say="${esc(plain(q.say))}" data-who="JN">▶ 音声{おんせい}を 聞{き}く · Play</button></div>`:''}
+        h+=`<div class="q" data-li="${i}"><span class="qn">Q${n}</span><div class="qt"><span class="chip">${LTK[q.k]}</span> ${q.kanji?String(q.q).replace(/\{[^}]*\}/g,''):q.q}</div>${q.say?`<div><button class="cta lplay" data-say="${esc(plain(q.say))}" data-who="JN">▶ 音声{おんせい}を 聞{き}く · Play</button></div>`:''}
          <div class="opts">${ltOrder(i).map(j=>`<button class="opt${T['p'+i]===j?' ok':''}" data-j="${j}">${q.o[j]}</button>`).join('')}<button class="opt dk${T['p'+i]===-1?' ok':''}" data-j="-1">わからない</button></div></div>`;});
       h+=`<div class="row"><button class="cta" id="ltNext">答{こた}え合{あ}わせして 次{つぎ}へ · Check and continue</button><small id="ltMsg" style="color:var(--bad)"></small></div></section>`;}
     else{const L=LTB.find(B=>B.b===ev.lv), nx=LTB.find(B=>B.b===ev.lv+1)||LTB[LTB.length-1];
@@ -4160,14 +4434,14 @@ function viewLevel(){
       h+=`<section class="box stack" style="gap:10px"><h2 style="margin:0">テストの 結果{けっか} · Test result</h2>
        <p style="margin:0;font-size:1.15rem">${ev.lv?`<b>Level ${ev.lv}　${J(L.jp)}</b>（${L.cefr} · JLPT ${L.jlpt} くらい）`:'<b>Level 0　はじめて</b>（Pre-A1）'}</p>
        <p style="margin:0">${ev.stop?`The questions at Level ${ev.stop} were clearly above your level, so the test stopped there.`:'You finished all levels!'} Recommended start: <a href="#${startU.id}"><b>Stage ${startU.stage} · ${J(startU.title)}</b></a></p>
-       <div class="row"><button class="cta ghost" id="ltAgain">やりなおす · Take the test again</button></div></section>`;h+=plusCard('level');}
+       <div class="row"><button class="cta" id="ltDx">🤖 AI診断を見る · See AI diagnosis</button><button class="cta ghost" id="ltAgain">やりなおす · Take the test again</button></div></section>`;h+=plusCard('level');if(document.getElementById('allRes')&&document.getElementById('allRes').innerHTML)setTimeout(function(){drawOverall();},0);}
     area.innerHTML=RB(h);
     area.querySelectorAll('[data-li]').forEach(q=>q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{T['p'+q.dataset.li]=+b.dataset.j;save();q.querySelectorAll('.opt').forEach(x=>x.classList.toggle('ok',x===b));}));
     const nb=document.getElementById('ltNext');
     if(nb)nb.onclick=()=>{const qs=[...area.querySelectorAll('[data-li]')];const miss=qs.filter(q=>T['p'+q.dataset.li]===undefined);
       if(miss.length){document.getElementById('ltMsg').textContent='Please answer every question (or choose わからない).';miss[0].scrollIntoView({behavior:'smooth',block:'center'});return;}
       qs.forEach(q=>T[q.dataset.li]=T['p'+q.dataset.li]);save();drawTest();area.scrollIntoView({behavior:'smooth'});};
-    const ag=document.getElementById('ltAgain');if(ag)ag.onclick=()=>{S.ltest={};save();viewLevel();};
+    const ag=document.getElementById('ltAgain');if(ag)ag.onclick=()=>{S.ltest={};if(S.level)delete S.level.test;delete S.plan;save();viewLevel();};const dxb=document.getElementById('ltDx');if(dxb)dxb.onclick=()=>{drawOverall();document.getElementById('allRes').scrollIntoView({behavior:'smooth'});};
   };
   drawTest();
   // can-do with English
@@ -4209,7 +4483,7 @@ function drawOverall(){
     <label class="kf"><span>1日{にち}の 時間{じかん} · Minutes a day</span><select id="pMin">${[15,30,45,60,90].map(m=>`<option${P.min===m?' selected':''}>${m}</option>`).join('')}</select></label>
     <label class="kf"><span>1週間{しゅうかん}の 日数{にっすう} · Days a week</span><select id="pDays">${[2,3,4,5,6,7].map(m=>`<option${P.days===m?' selected':''}>${m}</option>`).join('')}</select></label>
     <label class="kf"><span>期間{きかん} · Weeks</span><select id="pWeeks">${[4,8,12,16,24,36,52].map(m=>`<option${P.weeks===m?' selected':''}>${m}</option>`).join('')}</select></label></div>
-   <div id="planOut"></div></section>`);
+   <div id="planOut"></div></section>${dxHTML()}`);
   const draw=()=>{
     const Q=S.plan={goal:document.getElementById('pGoal').value,min:+document.getElementById('pMin').value,days:+document.getElementById('pDays').value,weeks:+document.getElementById('pWeeks').value,start:startU.id};save();
     const order=[];STAGE_ORDER.forEach(st=>{const sn=typeof st==='object'?st.n:st;if(sn===7)return;U.filter(u=>u.stage===sn).forEach(u=>order.push(u));});
@@ -4221,12 +4495,12 @@ function drawOverall(){
       rows.push([w,us.length?us.map(u=>`<a href="#${u.id}">${u.kind?'':'U'}${num(u)} ${J(u.title)}</a>`).join('、'):`<i>continue ${order[pos]?num(order[pos]):''}</i>`]);}
     const endU=order[Math.min(pos,order.length)-1]||order[from];const endStage=endU?endU.stage:0;
     const reach=['Pre-A1','A1','A1+','A2','B1','B1+','B2','','C1'][endStage]||'';
-    document.getElementById('planOut').innerHTML=RB(`<p style="margin:0">${weekMin} min a week → about <b>${uPerWeek.toFixed(1)} units a week</b>. In ${Q.weeks} weeks you can reach <b>${endU?(endU.kind?'':'U')+num(endU)+' '+J(endU.title):''}</b> (Stage ${endStage}${reach?', about '+reach:''}).</p>
+    const m1=Math.round(Q.min*.15),m2=Math.round(Q.min*.6),m3=Q.min-m1-m2;document.getElementById('planOut').innerHTML=RB(`<p style="margin:0">${weekMin} min a week → about <b>${uPerWeek.toFixed(1)} units a week</b>. In ${Q.weeks} weeks you can reach <b>${endU?(endU.kind?'':'U')+num(endU)+' '+J(endU.title):''}</b> (Stage ${endStage}${reach?', about '+reach:''}).</p>
      <div class="tablewrap"><table><thead><tr><th>週{しゅう} · Week</th><th>ユニット · Units</th></tr></thead><tbody>${rows.slice(0,24).map(r=>`<tr><td>Week ${r[0]}</td><td>${r[1]}</td></tr>`).join('')}${rows.length>24?`<tr><td colspan="2">… ${rows.length-24} more weeks</td></tr>`:''}</tbody></table></div>
      <div class="stack" style="gap:4px"><b>毎回{まいかい}の 流{なが}れ · Each session (${Q.min} min)</b>
-      <span>① ${Math.round(Q.min*.15)} min 思{おも}い出{だ}す — review cards</span><span>② ${Math.round(Q.min*.6)} min ユニット — 聞{き}く → 見{み}つける → ためす → 使{つか}う</span><span>③ ${Math.round(Q.min*.25)} min ${esc(extra)}, focusing on <b>${weak[0].jp}</b></span></div>
-     <small style="color:var(--muted)">The plan is saved on this device. Take the level test again every 4–8 weeks to update it.</small>`);};
-  ['pGoal','pMin','pDays','pWeeks'].forEach(id=>document.getElementById(id).onchange=draw);draw();
+      <span>① ${m1} min 思{おも}い出{だ}す — review cards</span><span>② ${m2} min ユニット — 聞{き}く → 見{み}つける → ためす → 使{つか}う</span><span>③ ${m3} min ${esc(extra)}, focusing on <b>${weak[0].jp}</b></span></div>
+     <small style="color:var(--muted)">The plan is saved on this device. Take the level test again every 4–8 weeks to update it.</small>`);const dc=document.getElementById('dxCode');if(dc)dc.value=dxCode(dxAnalyze());};
+  ['pGoal','pMin','pDays','pWeeks'].forEach(id=>document.getElementById(id).onchange=draw);draw();dxBind();
 }
 function lineHTML(l){
   const [sp,jp,en,label]=l; const c=CH[sp]||CH.X;
@@ -4391,7 +4665,7 @@ function stepReview(u){
   const cards=cardsOf(u).slice(0,u.kind==='kana'?12:20);
   return `<p class="how">Recall before you flip. When you finish the unit, these cards go into your review deck and come back on a spaced schedule.</p>
   <div class="stack" style="gap:10px;max-width:560px"><button class="flash" id="uf"></button>
-  <div class="row"><button class="pill" id="ufp" style="border:2px solid var(--sky)">← まえ</button><span id="ufc" class="chip"></span><button class="pill" id="ufn" style="border:2px solid var(--sky)">つぎ →</button></div></div>
+  <div class="row"><button class="pill" id="ufp" style="border:2px solid var(--sky)">← まえ</button><span id="ufc" class="chip"></span><button class="pill" id="ufn" style="border:2px solid var(--sky)">つぎ →</button></div><div class="row"><button class="pill" id="ufw" style="border:2px solid var(--sky)">＋ この語を単語帳へ</button><button class="pill" id="ufall" style="border:2px solid var(--sky)">このユニットの語を全部入れる</button><small id="ufwm" style="color:var(--muted)"></small></div></div>
   <div class="box row" style="justify-content:space-between"><span>${S.done[u.id]?'✓ This unit is finished and its cards are in your deck.':'Finished all five steps?'}</span>
   <button class="cta" id="finish">${S.done[u.id]?'完了{かんりょう}済{ず}み · Done':'ユニット完了{かんりょう} · Finish unit'}</button></div>
   ${u.reading?`<h2>よみもの · Culture reading</h2>${readingHTML(u.reading)}`:''}
@@ -4404,6 +4678,8 @@ function bindReview(u,p){
   fc.onclick=()=>{f=!f;draw();if(f)speak(cards[i].f);};
   p.querySelector('#ufp').onclick=()=>{i=(i-1+cards.length)%cards.length;f=false;draw();};
   p.querySelector('#ufn').onclick=()=>{i=(i+1)%cards.length;f=false;draw();};
+  p.querySelector('#ufw').onclick=()=>{const c=cards[i];const n=wbAdd({jp:c.f,en:c.b,tag:'Unit '+(u.kind?'':num(u))+' '+plain(u.title),lv:'Stage '+u.stage,src:u.id});p.querySelector('#ufwm').textContent=n?'単語帳へ入れました。':'すでに単語帳にあります。';};
+  p.querySelector('#ufall').onclick=()=>{const n=wbAddMany(cards.map(c=>({jp:c.f,en:c.b,tag:'Unit '+(u.kind?'':num(u))+' '+plain(u.title),lv:'Stage '+u.stage,src:u.id})));p.querySelector('#ufwm').textContent=n+'語を単語帳へ入れました。';};
   p.querySelector('#finish').onclick=()=>{S.done[u.id]=true;addDeck(u);save();renderTOC(u.id);showStep(u,4,true);};
   draw();
 }
@@ -4927,6 +5203,7 @@ const MONEY={
  contact:IGURL         // business inquiries: Instagram DM
 };
 const GUM={travel:'https://japaneseculture.gumroad.com/l/abuje',manga:'https://japaneseculture.gumroad.com/l/dzpatp',kaigo:'https://japaneseculture.gumroad.com/l/asedlq'};
+const CUSTOM={standard:{price:19,url:''},premium:{price:39,url:''},mail:'nihongomichi.support@gmail.com'}; // AI custom pack: set Gumroad URLs here after creating the products
 function gumBtns(ctx){const k=ctx==='kaigo'?['kaigo']:ctx==='home'?['travel','kaigo']:['manga','travel'];const L={travel:'✈️ 旅行{りょこう}の 日本語{にほんご} PDF $6',manga:'💬 マンガの 日本語{にほんご} PDF $8',kaigo:'📝 介護{かいご}の 日本語{にほんご} 模擬{もぎ}テスト $5'};return k.map(x=>mBtn(GUM[x],L[x])).join('')+(Date.now()<Date.parse('2027-01-01T00:00:00+09:00')?'<small style="color:#c41e3a;align-self:center">🎁 LAUNCH30 = 30%OFF（12/31まで）</small>':'');}
 function mBtn(url,label,cls){return url?`<a class="cta ${cls||''}" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`:`<span class="cta ghost soon" aria-disabled="true">${label} · 準備中{じゅんびちゅう}</span>`;}
 function plusCard(ctx){ // contextual next step
@@ -4946,6 +5223,7 @@ function viewPlus(){
   <div class="card stack"><span class="tag">ONLINE COURSE</span><b>🎓 外国人{がいこくじん}のための 介護福祉士{かいごふくしし} 国家試験{こっかしけん}対策{たいさく}</b><small>技能実習{ぎのうじっしゅう}・特定技能{とくていぎのう}・EPA の 方{かた}へ。ふりがな付{つ}き 動画{どうが}＋小{しょう}テスト＋課題{かだい}。<br>For care workers in Japan: furigana videos, quizzes and assignments.</small>${mBtn(MONEY.udemy,'Udemy で 見{み}る','udbtn')}</div>
   <div class="card stack"><span class="tag">PDF</span><b>📘 JLPT 弱点{じゃくてん}対策{たいさく} ワークブック</b><small>このサイトの 模試{もし}分析{ぶんせき}に 合{あ}わせた 印刷用{いんさつよう} ドリル。<br>Printable drills matched to the mock-test analysis.</small>${mBtn(MONEY.shop,'ショップ')}</div>
   <div class="card stack"><span class="tag">PDF · Gumroad</span><b>📄 すぐ 使{つか}える PDF 教材{きょうざい}</b><small style="color:#c41e3a"><b>🎁 12/31まで 30%オフ：コード LAUNCH30</b> · 30% off with code LAUNCH30 until Dec 31</small><small>旅行{りょこう}・マンガ・介護{かいご}の 日本語{にほんご}。英語{えいご}つき、ダウンロードして すぐ 使{つか}えます。<br>Printable PDFs with English: travel, manga and kaigo Japanese.</small><div class="row" style="gap:6px;flex-wrap:wrap">${mBtn(GUM.travel,'✈️ Travel $6')}${mBtn(GUM.manga,'💬 Manga $8')}${mBtn(GUM.kaigo,'📝 Kaigo $5')}${mBtn('https://japaneseculture.gumroad.com/l/tvaqqy','📦 3-pack $15')}${mBtn('https://japaneseculture.gumroad.com/l/jmxscj','🆓 Free sample')}</div></div>
+  <div class="card stack"><span class="tag">AI · CUSTOM</span><b>🤖 AI診断{しんだん}＋あなた専用{せんよう}教材{きょうざい}</b><small>レベルチェックの結果から弱点を分析し、専用ワークブックと単語帳50語を作ります。単語帳はサイトの復習プログラムに連動します。<br>Personalized workbook + 50-word deck from your level-check diagnosis.</small><div class="row" style="gap:6px;flex-wrap:wrap"><a class="cta" href="#level">診断を受ける</a><a class="cta ghost" href="#words">📒 マイ単語帳</a></div><small>Standard $${CUSTOM.standard.price} · Premium $${CUSTOM.premium.price}</small></div>
   <div class="card stack"><span class="tag">1 : 1</span><b>🗣 オンライン レッスン</b><small>会話{かいわ}・面接{めんせつ}・作文{さくぶん}・JLPT。経験{けいけん}20年{ねん}の 日本語{にほんご}教師{きょうし}。<br>Conversation, interview, essay and JLPT coaching.</small>${mBtn(MONEY.lessons,'予約{よやく}する')}</div>
  </div></section>
 
@@ -4993,6 +5271,7 @@ function route(){
   else if(h==='characters')viewCharacters();
   else if(h==='culture')viewCulture();
   else if(h==='review')viewReview();
+  else if(h==='words')viewWords();
   else if(h==='level')viewLevel();
   else if(h==='jlpt')viewJLPT();
   else if(h==='videos')viewVideos();
