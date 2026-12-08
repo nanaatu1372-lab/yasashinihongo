@@ -4125,6 +4125,8 @@ function dxHTML(){
    <div class="plusgrid">
     <div class="card stack" style="gap:8px"><span class="tag">STANDARD · $${CUSTOM.standard.price}</span><b>AIカスタム教材パック</b><small>・診断レポートPDF（分野別分析＋4週間プラン）<br>・あなた専用ワークブック（弱点ドリル、例文は目標・興味に合わせて作成、解答つき）<br>・専用単語帳50語コード（解説・例文つき。マイ単語帳の復習プログラムに連動）<br>・4週間復習プログラム</small>${tierBtn('Standard',CUSTOM.standard)}</div>
     <div class="card stack" style="gap:8px"><span class="tag">PREMIUM · $${CUSTOM.premium.price}</span><b>教師チェック付きパック</b><small>・スタンダードの全部<br>・単語帳で作った文／短い作文の教師添削1回<br>・4週後の再診断レポート（伸びの確認＋次のプラン）</small>${tierBtn('Premium',CUSTOM.premium)}</div>
+    <div class="card stack" style="gap:8px"><span class="tag">BUNDLE · $${CUSTOM.bundle.price}</span><b>お得なセット（全課版＋Standard）</b><small>・『ココとピピ』全課版PDF（第14〜29課、購入後すぐダウンロード）<br>・AI診断カスタム教材 Standard（診断レポート＋専用ワークブック＋単語帳50語＋4週間プログラム）<br>単品合計$29 → セット$25</small>${tierBtn('Bundle',CUSTOM.bundle)}</div>
+   <small style="color:var(--muted)">🎁 12月22日まで、コード <b>DIAG20</b> で上記3商品が20%オフ（Standard $15.20／Premium $31.20／セット $20）。</small>
    </div>
    <small style="color:var(--muted)">流れ: 購入 → 診断コードと希望（目標・興味・母語）を送る → 3営業日以内にPDFと単語帳コードをメールでお届けします。個別作成のため作成開始後の返金は原則できません。JLPT合格の保証ではありません。診断データは教材作成のためだけに使います。${CUSTOM.standard.url?'':'（購入ページ準備中のため、現在は申込メールで購入手続きをご案内します。）'}</small><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><a class="cta ghost" href="sample-pack.html" target="_blank" rel="noopener">📄 サンプル教材を見る（無料）</a></div>
 <details style="margin-top:6px"><summary><b>よくある質問</b></summary><small>Q. いつ届きますか？ A. 診断コードと希望をメールで受け取ってから3営業日以内に、PDFと単語帳コードをお届けします。<br>Q. 例文はどう作られますか？ A. あなたの弱点分野と、目標・興味のある話題・母語に合わせて作ります。<br>Q. 単語帳コードはどう使いますか？ A. マイ単語帳の「コードを取り込む」に貼ると、50語が復習プログラムに入ります。<br>Q. 返金はできますか？ A. 個別作成のため、作成開始後の返金は原則できません。内容に不備があれば修正します。<br>Q. JLPTに合格できますか？ A. 合格の保証ではありません。弱点を効率よく直すための教材です。</small></details>
@@ -5204,7 +5206,7 @@ const MONEY={
  contact:IGURL         // business inquiries: Instagram DM
 };
 const GUM={travel:'https://japaneseculture.gumroad.com/l/abuje',manga:'https://japaneseculture.gumroad.com/l/dzpatp',kaigo:'https://japaneseculture.gumroad.com/l/asedlq'};
-const CUSTOM={standard:{price:19,url:'https://japaneseculture.gumroad.com/l/pphcye'},premium:{price:39,url:'https://japaneseculture.gumroad.com/l/zyckve'},mail:'nihongomichi.support@gmail.com'}; // AI custom pack: set Gumroad URLs here after creating the products
+const CUSTOM={standard:{price:19,url:'https://japaneseculture.gumroad.com/l/pphcye'},premium:{price:39,url:'https://japaneseculture.gumroad.com/l/zyckve'},bundle:{price:25,url:'https://japaneseculture.gumroad.com/l/xktkbm'},mail:'nihongomichi.support@gmail.com'}; // AI custom pack: set Gumroad URLs here after creating the products
 function gumBtns(ctx){const k=ctx==='kaigo'?['kaigo']:ctx==='home'?['travel','kaigo']:['manga','travel'];const L={travel:'✈️ 旅行{りょこう}の 日本語{にほんご} PDF $6',manga:'💬 マンガの 日本語{にほんご} PDF $8',kaigo:'📝 介護{かいご}の 日本語{にほんご} 模擬{もぎ}テスト $5'};return k.map(x=>mBtn(GUM[x],L[x])).join('')+(Date.now()<Date.parse('2027-01-01T00:00:00+09:00')?'<small style="color:#c41e3a;align-self:center">🎁 LAUNCH30 = 30%OFF（12/31まで）</small>':'');}
 function mBtn(url,label,cls){return url?`<a class="cta ${cls||''}" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`:`<span class="cta ghost soon" aria-disabled="true">${label} · 準備中{じゅんびちゅう}</span>`;}
 function plusCard(ctx){ // contextual next step
