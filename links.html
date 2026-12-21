@@ -57,6 +57,11 @@ div.th{cursor:default}
 .th.wide{aspect-ratio:16/10}
 .th img{width:100%;height:100%;object-fit:contain;transition:transform .25s}
 .th.cover img{object-fit:cover}
+.grid:not(.books) .th{aspect-ratio:16/10}
+.grid:not(.books) .th img{object-fit:cover;object-position:top}
+#member .grid{grid-template-columns:1fr}
+#member .p{flex-direction:row}
+#member .th{width:38%;flex:none;aspect-ratio:auto;min-height:160px}
 a.th:hover img,button.th:hover img,.th:focus-visible img{transform:scale(1.04)}
 .th:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .peek{position:absolute;left:8px;bottom:8px;background:rgba(20,33,58,.86);color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:4px 10px}
@@ -149,27 +154,10 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
 
 <main class="wrap">
 
-  <section id="member">
-    <h2><i></i>もっと深く学ぶ（noteメンバーシップ）</h2>
-    <div class="grid">
-      <article class="p">
-        <a class="th tile" href="https://note.com/nihongomichi/membership/info" data-k="membership-img" style="--pc:#2e7d5b" aria-label="noteメンバーシップのページを開く">
-          <span class="ph"><span class="ic">🧭</span><span class="t">ことばと文化の探検隊</span><span class="s">note メンバーシップ</span></span>
-        </a>
-        <div class="bd">
-          <div class="tags"><em class="tag">月500円</em></div>
-          <h3>ことばと文化の探検隊プラン（月500円）</h3>
-          <p>ドラマ・映画で学ぶ語彙と文化のちがい、漢字や古代文字の「ふしぎ」、JLPT N2・N1の練習問題をメンバー限定記事で · Members-only articles on Japanese words, kanji history and culture</p>
-          <div class="acts"><a class="btn" href="https://note.com/nihongomichi/membership/info" data-k="membership">くわしく見る</a></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <section id="books">
     <h2><i></i>カッパとテングの日本語 テキスト・ノート <small>Books</small></h2>
     <p class="lead">JLPTレベル別の教科書と、書いて覚えるノート。写真を押すと中のページが見られます。· Tap a cover to look inside.</p>
-    <div class="grid g4">
+    <div class="grid g4 books">
       <article class="p" data-desc="はじめての日本語 · Beginner（紙の本・Kindle）">
         <button class="th" type="button" data-gal="media/links/text-n5.jpg|media/links/text-n5-p4.jpg|media/links/text-n5-p5.jpg" aria-label="JLPT N5 テキストの中を見る">
           <img src="media/links/text-n5.jpg" alt="カッパとテングの日本語 テキスト JLPT N5" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
@@ -244,6 +232,23 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
           <div class="tags"><em class="tag soon">近日発売 Coming soon</em></div>
           <h3>JLPT N1 テキスト（紙の本）／N4〜N1 ノート</h3>
           <p>2026年12月に順次発売 · Coming through December 2026</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="member">
+    <h2><i></i>もっと深く学ぶ（noteメンバーシップ）</h2>
+    <div class="grid">
+      <article class="p">
+        <a class="th tile" href="https://note.com/nihongomichi/membership/info" data-k="membership-img" style="--pc:#2e7d5b" aria-label="noteメンバーシップのページを開く">
+          <span class="ph"><span class="ic">🧭</span><span class="t">ことばと文化の探検隊</span><span class="s">note メンバーシップ</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">月500円</em></div>
+          <h3>ことばと文化の探検隊プラン（月500円）</h3>
+          <p>ドラマ・映画で学ぶ語彙と文化のちがい、漢字や古代文字の「ふしぎ」、JLPT N2・N1の練習問題をメンバー限定記事で · Members-only articles on Japanese words, kanji history and culture</p>
+          <div class="acts"><a class="btn" href="https://note.com/nihongomichi/membership/info" data-k="membership">くわしく見る</a></div>
         </div>
       </article>
     </div>
