@@ -3,49 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nihongo Michi リンク</title>
+<title>Nihongo Michi リンク｜日本語教材・無料レッスン</title>
+<meta name="description" content="日本語教師がつくる教材の一覧。JLPT N5〜N1のテキストとノート、PDF教材、無料レッスン、介護の日本語、ゲーム。Japanese learning materials by a teacher with 20 years of experience.">
+<meta property="og:title" content="Nihongo Michi｜日本語教材と無料レッスン">
+<meta property="og:description" content="JLPT N5–N1 textbooks, printable PDFs, free lessons and games.">
+<meta property="og:image" content="https://nanaatu1372-lab.github.io/yasashinihongo/media/links/note-n5.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm teacher, calm and clear, bilingual
-   IDEA: a trail map at a mountain path entrance (michi = path), each stop a signpost
-   PICTURE: Mt Fuji with a red sun over layered waves, as on the book covers
-   COLOUR and TYPE: deep indigo ground, white cards, vermilion sun accent; Zen Maru Gothic + Noto Sans JP
-   LAYOUT: one column, picture header, grouped signposts, footer promise */
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0f1b2d);--ink:light-dark(#14213a,#eef2f8);--sub:light-dark(#4b5a73,#a9b6cc);--card:light-dark(#ffffff,#18273e);--line:light-dark(#dde3ee,#2a3b57);--navy:#1c2f4e;--red:#d9462f;--soon:light-dark(#eef1f6,#22324c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Design notes (Dec 2026 redesign)
+   - Link-in-bio pattern: profile + 3 main actions at the top, socials near the header.
+   - Storefront pattern: every material shows its cover or a sample page; tap a picture to look inside.
+   - Short card text for overseas visitors; full details in the viewer for visitors who want them.
+   - Brand: deep indigo, white cards, vermilion sun; Zen Maru Gothic + Noto Sans JP. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0f1b2d);--ink:light-dark(#14213a,#eef2f8);--sub:light-dark(#4b5a73,#a9b6cc);--card:light-dark(#ffffff,#18273e);--line:light-dark(#dde3ee,#2a3b57);--thumb:light-dark(#eef2f8,#22324c);--navy:#1c2f4e;--red:#d9462f;--green:#2e7d5b;--soon:light-dark(#eef1f6,#22324c);--btn:light-dark(#1c2f4e,#2c4a78)}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-.hero{background:var(--navy);color:#fff;padding:28px max(5vw,18px) 0;text-align:center;overflow:hidden}
-.hero h1{font:700 clamp(30px,7vw,44px)/1.05 "Zen Maru Gothic",sans-serif;margin:0 0 6px;text-wrap:balance}
+a{color:inherit}
+img{display:block;max-width:100%}
+.hero{background:var(--navy);color:#fff;padding:26px max(5vw,18px) 0;text-align:center;overflow:hidden}
+.hero h1{font:700 clamp(30px,7vw,44px)/1.05 "Zen Maru Gothic",sans-serif;margin:0 0 6px}
 .hero p{margin:0 auto;max-width:34em;color:#d7e0ef;font-size:15px}
-.hero svg{display:block;width:min(520px,100%);height:auto;margin:14px auto 0}
-main{max-width:620px;margin:0 auto;padding:22px max(4vw,14px) 40px}
-h2{font:700 20px/1.2 "Zen Maru Gothic",sans-serif;margin:30px 4px 10px;display:flex;gap:10px;align-items:center}
-h2 i{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
-.c{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;text-decoration:none;color:inherit;transition:transform .15s}
+.soc{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.soc a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;border:1.5px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px}
+.soc a:hover,.soc a:focus-visible{background:rgba(255,255,255,.12)}
+.hero svg{display:block;width:min(520px,100%);height:auto;margin:12px auto 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+.start{display:grid;gap:10px;margin:20px auto 4px;max-width:640px}
+.c{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:inherit;transition:transform .15s}
 a.c:hover,a.c:focus-visible{transform:translateY(-2px);outline:2px solid var(--red);outline-offset:2px}
 .c b{display:block;font-size:17px;line-height:1.35}
 .c span{display:block;color:var(--sub);font-size:14px;margin-top:2px}
-.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;margin-top:8px;background:var(--red);color:#fff}
-.tag.free{background:#2e7d5b}.tag.soon{background:var(--soon);color:var(--sub)}
-.book{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.btn{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;text-align:center}
-:root[data-theme=dark] .btn{background:#2c4a78}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#2c4a78}}
-.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.cta1{background:var(--red);color:#fff;border-color:var(--red)}.cta1 span{color:#ffe9e4}
+.start .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.start .duo .c b{font-size:15px}
+nav.cats{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:18px}
+nav.cats div{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,14px);max-width:980px;margin:0 auto;scrollbar-width:none}
+nav.cats div::-webkit-scrollbar{display:none}
+nav.cats a{flex:none;text-decoration:none;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;white-space:nowrap}
+nav.cats a:hover,nav.cats a:focus-visible{border-color:var(--red);color:var(--red)}
+section{padding-top:8px}
+h2{font:700 21px/1.25 "Zen Maru Gothic",sans-serif;margin:30px 2px 4px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+h2 i{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
+h2 small{font:600 13px "Noto Sans JP",sans-serif;color:var(--sub)}
+.lead{margin:0 2px 12px;color:var(--sub);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:960px){.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.th{position:relative;display:block;width:100%;aspect-ratio:4/5;background:var(--thumb);border:0;padding:0;margin:0;cursor:pointer;overflow:hidden;color:inherit;font:inherit;text-decoration:none}
+div.th{cursor:default}
+.th.wide{aspect-ratio:16/10}
+.th img{width:100%;height:100%;object-fit:contain;transition:transform .25s}
+.th.cover img{object-fit:cover}
+a.th:hover img,button.th:hover img,.th:focus-visible img{transform:scale(1.04)}
+.th:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.peek{position:absolute;left:8px;bottom:8px;background:rgba(20,33,58,.86);color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:4px 10px}
+.ph{display:none;position:absolute;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:14px;text-align:center;background:var(--pc,#1c2f4e);color:#fff}
+.ph .ic{font-size:40px;line-height:1}
+.ph .t{font:700 16px/1.35 "Zen Maru Gothic",sans-serif}
+.ph .s{font-size:12px;opacity:.85}
+.th.noimg .ph,.th.tile .ph{display:flex}
+.th.noimg img,.th.noimg .peek{display:none}
+.bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.bd h3{font-size:15px;line-height:1.4;margin:0}
+.bd p{margin:0;color:var(--sub);font-size:13px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-block;font-size:12px;font-weight:600;font-style:normal;border-radius:99px;padding:2px 9px;background:var(--red);color:#fff}
+.tag.free{background:var(--green)}.tag.new{background:#e8a317;color:#1d1d1d}.tag.soon{background:var(--soon);color:var(--sub)}.tag.plain{background:var(--thumb);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.btn{flex:1 1 120px;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:6px 10px;text-align:center;line-height:1.3}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.cta1{background:var(--red);color:#fff;border-color:var(--red)}.cta1 span{color:#ffe9e4}.cta1 .tag{background:#fff;color:var(--red)}
-.soonc{background:var(--soon);border-style:dashed}
-footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px;max-width:620px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){.c{transition:none}}
+.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.soonc{border-style:dashed;background:var(--soon)}
+.sale{display:block;margin:10px 0 14px;border:2px solid #c41e3a;background:light-dark(#fff4f4,#3a1d24);border-radius:16px;padding:12px 16px;text-decoration:none}
+.sale b{display:block}.sale span{display:block;font-size:14px;color:var(--sub)}
+.shop{margin-top:12px}
+dialog{border:0;padding:0;width:min(760px,100vw);max-width:100vw;max-height:100dvh;border-radius:18px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,18,32,.72)}
+.vw{display:flex;flex-direction:column;max-height:92dvh}
+.vw-top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.vw-top b{flex:1;font-size:15px;line-height:1.35}
+.x{border:0;background:var(--thumb);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--thumb);flex:1;min-height:0}
+.slides img{flex:none;width:100%;max-height:66dvh;object-fit:contain;scroll-snap-align:center;background:var(--thumb)}
+.vw-nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px;font-size:13px;color:var(--sub)}
+.vw-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;width:38px;height:38px;font-size:18px;cursor:pointer}
+.vw-info{padding:0 14px 14px}
+.vw-info p{margin:0 0 8px;font-size:14px;color:var(--sub)}
+.vw-info .acts{padding-top:0}
+.vw-info .btn{font-size:14px;min-height:44px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;max-width:620px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c,.th img{transition:none}}
 </style>
 </head>
 <body>
 <header class="hero">
   <h1>Nihongo Michi</h1>
   <p>日本語と日本の文化を、やさしく。<br>Learn Japanese and Japanese culture, step by step.</p>
+  <div class="soc">
+    <a href="https://www.instagram.com/nihongo_michi00/" data-k="sns-ig">Instagram</a>
+    <a href="https://www.tiktok.com/@nihongomichi00" data-k="sns-tt">TikTok</a>
+    <a href="https://www.youtube.com/channel/UC-I_5xY2hqW3AqOy-mAFfVg" data-k="sns-yt">YouTube</a>
+    <a href="https://note.com/nihongomichi" data-k="sns-note">note</a>
+  </div>
   <svg viewBox="0 0 520 150" role="img" aria-label="富士山と赤い太陽">
     <circle cx="375" cy="58" r="30" fill="#d9462f"/>
     <path d="M60 150 L200 40 Q215 30 230 40 L370 150Z" fill="#e9eef7"/>
@@ -54,201 +116,469 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px;
     <path d="M0 142 Q65 124 130 142 T260 142 T390 142 T520 142 V150 H0Z" fill="#5d82b8"/>
   </svg>
 </header>
-<main>
-  <a class="c cta1" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#level" data-k="level">
-    <b>What's your level? 🇯🇵 あなたの日本語レベルは？</b>
-    <span>1分でわかる無料レベルチェック → あなたに合ったJLPT練習へ · Free 1-minute level check, no sign-up</span>
-    <em class="tag free">無料 Free · 登録なし</em>
-  </a>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/wfqhlo" data-k="gum-kids-free-top">
-    <b>🆓 無料サンプル：ココとピピ 第14課</b><span>日本語を学ぶ小・中学生向けワークブックの無料サンプル · Free sample lesson from the Koko and Pipi workbook for kids</span><em class="tag free">無料 Free</em>
-  </a>
-  <a class="c" href="https://japaneseculture.gumroad.com/" data-k="gum-store">
-    <b>📚 教材一覧（PDF教材ストア）</b><span>旅行・マンガ・介護・子ども向けワークブックなど、PDF教材の一覧 · All printable PDF materials on Gumroad</span>
-  </a>
-  <h2><i></i>もっと深く学ぶ（noteメンバーシップ）</h2>
-  <a class="c" href="https://note.com/nihongomichi/membership/info" data-k="membership">
-    <b>ことばと文化の探検隊プラン（月500円）</b>
-    <span>ドラマ・映画で学ぶ語彙と文化のちがい、漢字や古代文字の「ふしぎ」、JLPT N2・N1の練習問題をメンバー限定記事で · Members-only articles on Japanese words, kanji history and culture</span>
-    <em class="tag">月500円</em>
-  </a>
-  <h2><i></i>カッパとテングの日本語 テキスト・ノート</h2>
-  <p style="margin:0 4px;color:var(--sub);font-size:14px">JLPTレベル別の教科書と、書いて覚えるノート。Kappa &amp; Tengu textbooks and matching notebooks.</p>
-  <div class="c">
-    <b>JLPT N5 テキスト</b><span>はじめての日本語 · Beginner（紙の本・Kindle）</span>
-    <div class="row">
-      <a class="btn" href="https://amzn.asia/d/0amPFUfr">Amazon.co.jp で見る</a>
-      <a class="btn" href="https://www.amazon.com/dp/B0HRRXVXWK">Amazon.com で見る</a>
-    </div>
-  </div>
-  <div class="c">
-    <b>JLPT N4 テキスト</b><span>初級の仕上げ · Upper beginner（紙の本・Kindle）</span>
-    <div class="row">
-      <a class="btn" href="https://amzn.asia/d/0heKZBeM">Amazon.co.jp で見る</a>
-      <a class="btn" href="https://www.amazon.com/dp/B0HRRQV3N9">Amazon.com で見る</a>
-    </div>
-  </div>
-  <div class="c">
-    <b>JLPT N3 テキスト <em class="tag free">NEW 新発売</em></b><span>中級 · Intermediate：旅のトラブル・マンガのキャラ言葉・まつり（紙の本・Kindle）</span>
-    <div class="row">
-      <a class="btn" href="https://amzn.asia/d/04PzSwPw">Amazon.co.jp で見る</a>
-      <a class="btn" href="https://www.amazon.com/dp/B0HT9R17TW">Amazon.com で見る</a>
-    </div>
-  </div>
-  <div class="c">
-    <b>JLPT N2 テキスト <em class="tag free">NEW 新発売</em></b><span>中上級 · Upper intermediate：観光と地域のくらし・オノマトペとマンガの翻訳・和食と季節（紙の本・Kindle）</span>
-    <div class="row">
-      <a class="btn" href="https://www.amazon.co.jp/dp/B0HV894GRC?tag=naomi492202-22">Amazon.co.jp で見る</a>
-      <a class="btn" href="https://www.amazon.com/dp/B0HV894GRC">Amazon.com で見る</a>
-    </div>
-  </div>
-  <div class="c">
-    <b>JLPT N1 テキスト <em class="tag free">NEW 新発売</em></b><span>上級 · Advanced：聖地巡礼・マンガは文学か・翻訳できないことば（Kindle）</span>
-    <div class="row">
-      <a class="btn" href="https://www.amazon.co.jp/dp/B0HTKH4MLQ?tag=naomi492202-22">Amazon.co.jp で見る</a>
-      <a class="btn" href="https://www.amazon.com/dp/B0HTKH4MLQ">Amazon.com で見る</a>
-    </div>
-  </div>
-  <div class="c">
-    <b>JLPT N5 ノート <em class="tag free">NEW 新発売</em></b><span>漢字・語彙テスト・作文（原稿用紙）· テキストN5とページが対応 · Notebook matching the N5 textbook（紙の本）</span>
-    <div class="row">
-      <a class="btn" href="https://amzn.asia/d/03ek77Ts">Amazon.co.jp で見る</a>
-      <a class="btn" href="https://www.amazon.com/dp/B0HT9QFKK5">Amazon.com で見る</a>
-    </div>
-  </div>
-  <div class="c soonc">
-    <b>JLPT N1 テキスト（紙の本）／N4〜N1 ノート</b>
-    <span>2026年12月に順次発売 · Coming through December 2026</span>
-    <em class="tag soon">近日発売 Coming soon</em>
-  </div>
 
-  <h2><i></i>無料で学ぶ <small>Free</small></h2>
-  <a class="c" href="https://nihongomichi.substack.com/subscribe?utm_source=links" data-k="substack">
-    <b>✉️ Free weekly Japanese lessons (newsletter)</b><span>毎週1回、ことば・漢字・文化の短いレッスンをメールでお届け · One short story about Japanese words, kanji and culture every week — free</span><em class="tag free">無料 Free</em>
-  </a>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/jmxscj" data-k="gum-free">
-    <b>🆓 Free PDF: Japanese for Travel, Unit 1</b><span>無料サンプル（4ページ・ローマ字と英語つき）· Printable 4-page sample — $0, download instantly</span><em class="tag free">無料 Free</em>
-  </a>
-  <a class="c" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#jlpt" data-k="jlpt">
-    <b>JLPT N5〜N1 無料練習・ハーフ模試＋苦手分析</b>
-    <span>Free JLPT N5–N1 practice, mock tests and skill check (10-language guide)</span>
-    <em class="tag free">無料 Free</em>
-  </a>
-  <a class="c" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv">
-    <b>無料レッスン｜Japanese Through Culture</b>
-    <span>動画・音声・クイズで学ぶ「文化の違い」5課（CEFR B1 / JLPT N3） · Videos, audio and quizzes</span>
-    <em class="tag free">無料 Free</em>
-  </a>
-
-  <h2><i></i>PDF教材（海外の方向け・英語つき）</h2>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/abuje" data-k="sale-banner" style="border:2px solid #c41e3a;background:#fff4f4">
-    <b>🎁 発売記念セール：PDF教材が30%オフ（12/31まで）</b><span>コード <b>LAUNCH30</b> をお会計で入力 · Use code LAUNCH30 for 30% off new PDFs until Dec 31</span>
-  </a>
-
-  <p style="margin:0 4px;color:var(--sub);font-size:14px">ダウンロードしてすぐ使えるPDF。Printable PDFs on Gumroad.</p>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/tvaqqy" data-k="gum-bundle">
-    <b>📦 3冊セット（旅行・マンガ・介護）</b><span>別々に買うより$4おトク · All 3 PDFs, save $4</span><em class="tag">$15</em>
-  </a>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/abuje" data-k="gum-travel">
-    <b>✈️ Japanese You'll Really Use in Japan</b><span>旅行で絶対に使う日本語・8つの場面（初級・ローマ字と英語つき）</span><em class="tag">$6</em>
-  </a>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/dzpatp" data-k="gum-manga">
-    <b>💬 Understand the Japanese in Manga &amp; Anime</b><span>マンガの日本語・8レッスン（JLPT N4〜N3）</span><em class="tag">$8</em>
-  </a>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo">
-    <b>📝 Kaigo Japanese Practice Tests 1 &amp; 2</b><span>介護の日本語 模擬テスト2回分（解答・解説つき）</span><em class="tag">$5</em>
-  </a>
-
-  <h2><i></i>学校・先生向け教科書</h2>
-  <div class="c">
-    <b>日本語で学ぶ 文化の違い 学校版 <em class="tag free">発売中 On sale</em></b>
-    <span>CEFR B1 / JLPT N3・5課・全問解答つき・無料の教師用手引き · School edition with free Teacher's Guide（紙の本 ¥1,800）</span>
-    <div class="row">
-      <a class="btn" href="https://www.amazon.co.jp/dp/B0HT2KL9PG" data-k="school-jp">Amazon.co.jp で見る</a>
-      <a class="btn alt" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv">無料レッスンで中身をためす</a>
+<div class="wrap">
+  <div class="start">
+    <a class="c cta1" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#level" data-k="level">
+      <b>What's your level? 🇯🇵 あなたの日本語レベルは？</b>
+      <span>1分でわかる無料レベルチェック → あなたに合ったJLPT練習へ · Free 1-minute level check, no sign-up</span>
+    </a>
+    <div class="duo">
+      <a class="c" href="https://japaneseculture.gumroad.com/l/wfqhlo" data-k="gum-kids-free-top">
+        <b>🆓 無料サンプル：ココとピピ 第14課</b><span>小・中学生向けワークブック · Free sample for kids</span>
+      </a>
+      <a class="c" href="https://japaneseculture.gumroad.com/" data-k="gum-store">
+        <b>📚 PDF教材ストア</b><span>旅行・マンガ・介護・子ども向け · All printable PDFs</span>
+      </a>
     </div>
   </div>
-  <div class="c">
-    <b>ココとピピの にほんご大ぼうけん ワークブック Vol.1</b>
-    <span>日本語を学ぶ小・中学生（9〜15歳）向け · Workbook for kids learning Japanese（Kindle ¥750）</span>
-    <div class="row">
-      <a class="btn" href="https://www.amazon.co.jp/dp/B0HPG2QPZ9" data-k="kids-jp">Amazon.co.jp で見る</a>
-      <a class="btn alt" href="https://japaneseculture.gumroad.com/l/flxfcl" data-k="gum-kids-vol1">PDF版 $5</a>
-      <a class="btn alt" href="https://japaneseculture.gumroad.com/l/tcoxee" data-k="gum-kids-all">全課版（第14〜29課）PDF $10</a>
-      <a class="btn alt" href="https://japaneseculture.gumroad.com/l/wfqhlo" data-k="gum-kids-free">無料サンプル（第14課）</a>
+</div>
+
+<nav class="cats" aria-label="カテゴリー">
+  <div>
+    <a href="#books">📚 本 Books</a>
+    <a href="#free">🆓 無料 Free</a>
+    <a href="#pdf">📄 PDF教材</a>
+    <a href="#school">🏫 学校・子ども</a>
+    <a href="#work">💼 仕事・介護</a>
+    <a href="#games">🎮 ゲーム</a>
+    <a href="#member">⭐ メンバーシップ</a>
+    <a href="#teacher">👩‍🏫 先生にたのむ</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="member">
+    <h2><i></i>もっと深く学ぶ（noteメンバーシップ）</h2>
+    <div class="grid">
+      <article class="p">
+        <a class="th tile" href="https://note.com/nihongomichi/membership/info" data-k="membership-img" style="--pc:#2e7d5b" aria-label="noteメンバーシップのページを開く">
+          <span class="ph"><span class="ic">🧭</span><span class="t">ことばと文化の探検隊</span><span class="s">note メンバーシップ</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">月500円</em></div>
+          <h3>ことばと文化の探検隊プラン（月500円）</h3>
+          <p>ドラマ・映画で学ぶ語彙と文化のちがい、漢字や古代文字の「ふしぎ」、JLPT N2・N1の練習問題をメンバー限定記事で · Members-only articles on Japanese words, kanji history and culture</p>
+          <div class="acts"><a class="btn" href="https://note.com/nihongomichi/membership/info" data-k="membership">くわしく見る</a></div>
+        </div>
+      </article>
     </div>
-  </div>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/snwgr" data-k="gum-baseball">
-    <b>日本文化テーマ教材：日本の野球（N4）</b>
-    <span>読解・語彙・文型を1テーマで · Japanese baseball culture reader for JLPT N4 (PDF)</span>
-    <em class="tag">¥500</em>
-  </a>
+  </section>
 
-  <h2><i></i>ゲームで楽しむ · Games</h2>
-  <a class="c" href="https://nihongomichi.booth.pm/" data-k="booth">
-    <b>🎮 BOOTHショップ：ブラウザゲーム</b>
-    <span>物語ゲーム・ドライブゲーム・お弁当づくりなど、パソコンのブラウザで遊べるゲーム · Browser games on BOOTH</span>
-    <em class="tag">BOOTH</em>
-  </a>
-
-  <h2><i></i>仕事の日本語</h2>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo-work">
-    <b>介護の日本語 模擬テスト2回分（PDF）</b>
-    <span>解答・解説つき · Kaigo Japanese practice tests with answers</span>
-    <em class="tag">$5</em>
-  </a>
-  <a class="c" href="https://japaneseculture.gumroad.com/l/qenmv" data-k="gum-kaigofukushi">
-    <b>外国人のための介護福祉士国家試験対策教材（PDF）</b>
-    <span>介護福祉士の国家試験をめざす外国人スタッフに · Exam prep for the Japanese Certified Care Worker exam</span>
-    <em class="tag">¥1,980</em>
-  </a>
-  <a class="c" href="kaigo-free5.html" data-k="kaigo-free5">
-    <b>【無料】介護福祉士 5問でたしかめよう</b>
-    <span>1月31日の試験に向けて、本番と同じ5択・ふりがな・やさしい解説つき · Free 5 practice questions</span>
-    <em class="tag free">無料</em>
-  </a>
-  <a class="c" href="kaigo-facility.html" data-k="kaigo-facility">
-    <b>【施設向け】介護福祉士試験対策 10名セット</b>
-    <span>外国人職員10名分の対策教材。請求書払い対応 · For care facilities, 10 staff</span>
-    <em class="tag">¥14,800</em>
-  </a>
-  <div class="c">
-    <b>ビジネス日本語ワークブック（PDF・6課・24ページ）</b>
-    <span>外国人スタッフと働く職場に · Business Japanese workbook, instant PDF download</span>
-    <div class="row">
-      <a class="btn" href="https://buy.stripe.com/5kQaEX93ofMIb5G2ULaMU05">購入する ¥980</a>
-      <a class="btn alt" href="https://note.com/nihongomichi/n/n4539a7124407">noteで購入</a>
+  <section id="books">
+    <h2><i></i>カッパとテングの日本語 テキスト・ノート <small>Books</small></h2>
+    <p class="lead">JLPTレベル別の教科書と、書いて覚えるノート。写真を押すと中のページが見られます。· Tap a cover to look inside.</p>
+    <div class="grid g4">
+      <article class="p" data-desc="はじめての日本語 · Beginner（紙の本・Kindle）">
+        <button class="th" type="button" data-gal="media/links/text-n5.jpg|media/links/text-n5-p4.jpg|media/links/text-n5-p5.jpg" aria-label="JLPT N5 テキストの中を見る">
+          <img src="media/links/text-n5.jpg" alt="カッパとテングの日本語 テキスト JLPT N5" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+        </button>
+        <div class="bd">
+          <div class="tags"><em class="tag plain">紙の本・Kindle</em></div>
+          <h3>JLPT N5 テキスト</h3>
+          <p>はじめての日本語 · Beginner</p>
+          <div class="acts"><a class="btn" href="https://amzn.asia/d/0amPFUfr" data-k="n5-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HRRXVXWK" data-k="n5-com">Amazon.com</a></div>
+        </div>
+      </article>
+      <article class="p" data-desc="初級の仕上げ · Upper beginner（紙の本・Kindle）">
+        <button class="th" type="button" data-gal="media/links/text-n4.jpg|media/links/text-n4-p4.jpg|media/links/text-n4-p5.jpg" aria-label="JLPT N4 テキストの中を見る">
+          <img src="media/links/text-n4.jpg" alt="カッパとテングの日本語 テキスト JLPT N4" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+        </button>
+        <div class="bd">
+          <div class="tags"><em class="tag plain">紙の本・Kindle</em></div>
+          <h3>JLPT N4 テキスト</h3>
+          <p>初級の仕上げ · Upper beginner</p>
+          <div class="acts"><a class="btn" href="https://amzn.asia/d/0heKZBeM" data-k="n4-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HRRQV3N9" data-k="n4-com">Amazon.com</a></div>
+        </div>
+      </article>
+      <article class="p" data-desc="中級 · Intermediate：旅のトラブル・マンガのキャラ言葉・まつり（紙の本・Kindle）">
+        <button class="th" type="button" data-gal="media/links/text-n3.jpg|media/links/text-n3-p4.jpg|media/links/text-n3-p5.jpg" aria-label="JLPT N3 テキストの中を見る">
+          <img src="media/links/text-n3.jpg" alt="カッパとテングの日本語 テキスト JLPT N3" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+        </button>
+        <div class="bd">
+          <div class="tags"><em class="tag new">NEW 新発売</em></div>
+          <h3>JLPT N3 テキスト</h3>
+          <p>中級 · Intermediate：旅のトラブル・マンガのキャラ言葉・まつり（紙の本・Kindle）</p>
+          <div class="acts"><a class="btn" href="https://amzn.asia/d/04PzSwPw" data-k="n3-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HT9R17TW" data-k="n3-com">Amazon.com</a></div>
+        </div>
+      </article>
+      <article class="p" data-desc="中上級 · Upper intermediate：観光と地域のくらし・オノマトペとマンガの翻訳・和食と季節（紙の本・Kindle）">
+        <button class="th" type="button" data-gal="media/links/text-n2.jpg|media/links/text-n2-p4.jpg|media/links/text-n2-p5.jpg" aria-label="JLPT N2 テキストの中を見る">
+          <img src="media/links/text-n2.jpg" alt="カッパとテングの日本語 テキスト JLPT N2" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+        </button>
+        <div class="bd">
+          <div class="tags"><em class="tag new">NEW 新発売</em></div>
+          <h3>JLPT N2 テキスト</h3>
+          <p>中上級 · Upper intermediate：観光と地域のくらし・オノマトペとマンガの翻訳・和食と季節（紙の本・Kindle）</p>
+          <div class="acts"><a class="btn" href="https://www.amazon.co.jp/dp/B0HV894GRC?tag=naomi492202-22" data-k="n2-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HV894GRC" data-k="n2-com">Amazon.com</a></div>
+        </div>
+      </article>
+      <article class="p" data-desc="上級 · Advanced：聖地巡礼・マンガは文学か・翻訳できないことば（Kindle）">
+        <button class="th" type="button" data-gal="media/links/text-n1.jpg|media/links/text-n1-p4.jpg|media/links/text-n1-p5.jpg" aria-label="JLPT N1 テキストの中を見る">
+          <img src="media/links/text-n1.jpg" alt="カッパとテングの日本語 テキスト JLPT N1" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+        </button>
+        <div class="bd">
+          <div class="tags"><em class="tag new">NEW 新発売</em></div>
+          <h3>JLPT N1 テキスト</h3>
+          <p>上級 · Advanced：聖地巡礼・マンガは文学か・翻訳できないことば（Kindle）</p>
+          <div class="acts"><a class="btn" href="https://www.amazon.co.jp/dp/B0HTKH4MLQ?tag=naomi492202-22" data-k="n1-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HTKH4MLQ" data-k="n1-com">Amazon.com</a></div>
+        </div>
+      </article>
+      <article class="p" data-desc="漢字・語彙テスト・作文（原稿用紙）· テキストN5とページが対応 · Notebook matching the N5 textbook（紙の本）">
+        <button class="th" type="button" data-gal="media/links/note-n5.jpg|media/links/note-n5-p5.jpg|media/links/note-n5-p7.jpg" aria-label="JLPT N5 ノートの中を見る">
+          <img src="media/links/note-n5.jpg" alt="カッパとテングの日本語 ノート JLPT N5 の表紙" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+        </button>
+        <div class="bd">
+          <div class="tags"><em class="tag new">NEW 新発売</em></div>
+          <h3>JLPT N5 ノート</h3>
+          <p>漢字・語彙テスト・作文（原稿用紙）· テキストN5とページが対応（紙の本）</p>
+          <div class="acts"><a class="btn" href="https://amzn.asia/d/03ek77Ts" data-k="note5-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HT9QFKK5" data-k="note5-com">Amazon.com</a></div>
+        </div>
+      </article>
+      <article class="p soonc">
+        <div class="th" aria-hidden="true">
+          <img src="media/links/note-n1.jpg" alt="" loading="lazy" width="520" height="673" style="opacity:.75">
+        </div>
+        <div class="bd">
+          <div class="tags"><em class="tag soon">近日発売 Coming soon</em></div>
+          <h3>JLPT N1 テキスト（紙の本）／N4〜N1 ノート</h3>
+          <p>2026年12月に順次発売 · Coming through December 2026</p>
+        </div>
+      </article>
     </div>
-  </div>
+  </section>
 
-  <h2><i></i>先生に直接たのむ · Work with the teacher</h2>
-  <p style="margin:0 4px;color:var(--sub);font-size:14px">指導歴20年の日本語教師が、Fiverr（安全な決済）で受け付けています。· Order safely on Fiverr.</p>
-  <a class="c" href="https://www.fiverr.com/nihongomichi" data-k="fiverr">
-    <b>オンラインレッスン（子ども・初心者）· Japanese lessons for kids &amp; beginners</b>
-    <span>30分 $10〜・絵カードとゲームで楽しく · 30-min lessons from $10, picture cards and games</span>
-    <em class="tag">Fiverr</em>
-  </a>
-  <a class="c" href="https://www.fiverr.com/nihongomichi" data-k="fiverr-proof">
-    <b>日本語の校正・翻訳・教材づくり · Proofreading, translation &amp; custom workbooks</b>
-    <span>英語→自然な日本語、ネイティブチェック、子ども向けひらがなワークブック · English→natural Japanese, native check, kids' workbooks</span>
-    <em class="tag">Fiverr</em>
-  </a>
+  <section id="free">
+    <h2><i></i>無料で学ぶ <small>Free</small></h2>
+    <div class="grid">
+      <article class="p">
+        <a class="th tile wide" href="https://nihongomichi.substack.com/subscribe?utm_source=links" data-k="substack-img" style="--pc:#3a5a8c" aria-label="ニュースレターのページを開く">
+          <span class="ph"><span class="ic">✉️</span><span class="t">Free weekly Japanese lessons</span><span class="s">Newsletter</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag free">無料 Free</em></div>
+          <h3>✉️ Free weekly Japanese lessons (newsletter)</h3>
+          <p>毎週1回、ことば・漢字・文化の短いレッスンをメールでお届け · One short story about Japanese words, kanji and culture every week — free</p>
+          <div class="acts"><a class="btn" href="https://nihongomichi.substack.com/subscribe?utm_source=links" data-k="substack">無料で登録 Subscribe</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th wide" href="https://japaneseculture.gumroad.com/l/jmxscj" data-k="gum-free-img" aria-label="Free PDF: Japanese for Travel, Unit 1 のページを開く">
+          <img src="https://public-files.gumroad.com/4p57mzks2v2xn9vwf2an84djat8k" alt="Free PDF: Japanese for Travel, Unit 1" loading="lazy">
+          <span class="ph" style="--pc:#2e7d5b"><span class="ic">✈️</span><span class="t">Free PDF: Japanese for Travel</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag free">無料 Free</em></div>
+          <h3>🆓 Free PDF: Japanese for Travel, Unit 1</h3>
+          <p>無料サンプル（4ページ・ローマ字と英語つき）· Printable 4-page sample — $0, download instantly</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/jmxscj" data-k="gum-free">無料でもらう Get it free</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th tile wide" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#jlpt" data-k="jlpt-img" style="--pc:#d9462f" aria-label="JLPT無料練習のページを開く">
+          <span class="ph"><span class="ic">📝</span><span class="t">JLPT N5〜N1 無料練習</span><span class="s">ハーフ模試＋苦手分析</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag free">無料 Free</em></div>
+          <h3>JLPT N5〜N1 無料練習・ハーフ模試＋苦手分析</h3>
+          <p>Free JLPT N5–N1 practice, mock tests and skill check (10-language guide)</p>
+          <div class="acts"><a class="btn" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#jlpt" data-k="jlpt">練習をはじめる</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th tile wide" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv" data-k="culture-lesson-img" style="--pc:#1c2f4e" aria-label="無料レッスンを開く">
+          <span class="ph"><span class="ic">🎬</span><span class="t">Japanese Through Culture</span><span class="s">動画・音声・クイズ 5課</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag free">無料 Free</em></div>
+          <h3>無料レッスン｜Japanese Through Culture</h3>
+          <p>動画・音声・クイズで学ぶ「文化の違い」5課（CEFR B1 / JLPT N3）· Videos, audio and quizzes</p>
+          <div class="acts"><a class="btn" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv" data-k="culture-lesson">レッスンを見る</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-  <h2><i></i>フォローする</h2>
-  <div class="row">
-    <a class="btn alt" href="https://www.instagram.com/nihongo_michi00/">Instagram</a>
-    <a class="btn alt" href="https://www.tiktok.com/@nihongomichi00">TikTok</a>
-    <a class="btn alt" href="https://www.youtube.com/channel/UC-I_5xY2hqW3AqOy-mAFfVg">YouTube</a>
-    <a class="btn alt" href="https://note.com/nihongomichi">note</a>
-  </div>
+  <section id="pdf">
+    <h2><i></i>PDF教材（海外の方向け・英語つき）</h2>
+    <a class="sale" href="https://japaneseculture.gumroad.com/l/abuje" data-k="sale-banner" data-until="2026-12-31T23:59:59+09:00">
+      <b>🎁 発売記念セール：PDF教材が30%オフ（12/31まで）</b><span>コード <b style="display:inline">LAUNCH30</b> をお会計で入力 · Use code LAUNCH30 for 30% off new PDFs until Dec 31</span>
+    </a>
+    <p class="lead">ダウンロードしてすぐ使えるPDF。Printable PDFs on Gumroad.</p>
+    <div class="grid">
+      <article class="p">
+        <a class="th" href="https://japaneseculture.gumroad.com/l/tvaqqy" data-k="gum-bundle-img" aria-label="3冊セットのページを開く">
+          <img src="https://public-files.gumroad.com/x5628yhjdtyetbt05xe0749a2g1v" alt="Japanese PDF Bundle：旅行・マンガ・介護の3冊セット" loading="lazy">
+          <span class="ph"><span class="ic">📦</span><span class="t">3冊セット</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">$15</em></div>
+          <h3>📦 3冊セット（旅行・マンガ・介護）</h3>
+          <p>別々に買うより$4おトク · All 3 PDFs, save $4</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/tvaqqy" data-k="gum-bundle">見る・買う $15</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th" href="https://japaneseculture.gumroad.com/l/abuje" data-k="gum-travel-img" aria-label="旅行の日本語のページを開く">
+          <img src="https://public-files.gumroad.com/2ykrao7duq5uc0lj6wre99ujghvo" alt="Japanese You'll Really Use in Japan" loading="lazy">
+          <span class="ph"><span class="ic">✈️</span><span class="t">Japanese You'll Really Use in Japan</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">$6</em></div>
+          <h3>✈️ Japanese You'll Really Use in Japan</h3>
+          <p>旅行で絶対に使う日本語・8つの場面（初級・ローマ字と英語つき）</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/abuje" data-k="gum-travel">見る・買う $6</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th" href="https://japaneseculture.gumroad.com/l/dzpatp" data-k="gum-manga-img" aria-label="マンガの日本語のページを開く">
+          <img src="https://public-files.gumroad.com/qxosoazxazm9ywow5pdg0smqgox4" alt="Understand the Japanese in Manga & Anime" loading="lazy">
+          <span class="ph"><span class="ic">💬</span><span class="t">Japanese in Manga &amp; Anime</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">$8</em></div>
+          <h3>💬 Understand the Japanese in Manga &amp; Anime</h3>
+          <p>マンガの日本語・8レッスン（JLPT N4〜N3）</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/dzpatp" data-k="gum-manga">見る・買う $8</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo-img" aria-label="介護の日本語 模擬テストのページを開く">
+          <img src="https://public-files.gumroad.com/azxce59nlcuwbzo68q4upezu0fe5" alt="Kaigo Japanese Practice Tests 1 & 2" loading="lazy">
+          <span class="ph"><span class="ic">📝</span><span class="t">Kaigo Japanese Practice Tests</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">$5</em></div>
+          <h3>📝 Kaigo Japanese Practice Tests 1 &amp; 2</h3>
+          <p>介護の日本語 模擬テスト2回分（解答・解説つき）</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo">見る・買う $5</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="school">
+    <h2><i></i>学校・先生向け教科書／子ども向け</h2>
+    <div class="grid">
+      <article class="p" data-desc="CEFR B1 / JLPT N3・5課・全問解答つき・無料の教師用手引き · School edition with free Teacher's Guide（紙の本 ¥1,800）">
+        <button class="th" type="button" data-gal="media/links/school-p6.jpg|media/links/school.jpg|media/links/school-p10.jpg" aria-label="日本語で学ぶ 文化の違い 学校版の中を見る">
+          <img src="media/links/school-p6.jpg" alt="日本語で学ぶ 文化の違い 学校版の中のページ" loading="lazy" width="900" height="1165"><span class="peek">👀 中を見る</span>
+        </button>
+        <div class="bd">
+          <div class="tags"><em class="tag free">発売中 On sale</em><em class="tag plain">紙の本 ¥1,800</em></div>
+          <h3>日本語で学ぶ 文化の違い 学校版</h3>
+          <p>CEFR B1 / JLPT N3・5課・全問解答つき・無料の教師用手引き · School edition with free Teacher's Guide</p>
+          <div class="acts"><a class="btn" href="https://www.amazon.co.jp/dp/B0HT2KL9PG" data-k="school-jp">Amazon.co.jp</a><a class="btn alt" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv" data-k="school-trial">無料レッスンで中身をためす</a></div>
+        </div>
+      </article>
+      <article class="p" data-desc="日本語を学ぶ小・中学生（9〜15歳）向け · Workbook for kids learning Japanese（Kindle ¥750）">
+        <button class="th" type="button" data-gal="https://public-files.gumroad.com/qucg8ypu4n0j9rwgit59hdsot3jz|https://public-files.gumroad.com/l1hp3gpuvq711kz6mn63219fglrt|https://public-files.gumroad.com/lfuwvxerly3jsd3u9jzx689dkl5m" aria-label="ココとピピの にほんご大ぼうけんの見本を見る">
+          <img src="https://public-files.gumroad.com/qucg8ypu4n0j9rwgit59hdsot3jz" alt="ココとピピの にほんご大ぼうけん Vol.1" loading="lazy"><span class="peek">👀 見本を見る</span>
+          <span class="ph" style="--pc:#e8a317"><span class="ic">🐣</span><span class="t">ココとピピの にほんご大ぼうけん</span></span>
+        </button>
+        <div class="bd">
+          <div class="tags"><em class="tag plain">Kindle ¥750</em><em class="tag plain">PDF $5〜</em></div>
+          <h3>ココとピピの にほんご大ぼうけん ワークブック Vol.1</h3>
+          <p>日本語を学ぶ小・中学生（9〜15歳）向け · Workbook for kids learning Japanese</p>
+          <div class="acts">
+            <a class="btn" href="https://www.amazon.co.jp/dp/B0HPG2QPZ9" data-k="kids-jp">Amazon.co.jp</a>
+            <a class="btn alt" href="https://japaneseculture.gumroad.com/l/flxfcl" data-k="gum-kids-vol1">PDF版 $5</a>
+            <a class="btn alt" href="https://japaneseculture.gumroad.com/l/tcoxee" data-k="gum-kids-all">全課版（第14〜29課）PDF $10</a>
+            <a class="btn alt" href="https://japaneseculture.gumroad.com/l/wfqhlo" data-k="gum-kids-free">無料サンプル（第14課）</a>
+          </div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th tile" href="https://japaneseculture.gumroad.com/l/snwgr" data-k="gum-baseball-img" style="--pc:#3a5a8c" aria-label="日本の野球のページを開く">
+          <span class="ph"><span class="ic">⚾</span><span class="t">日本文化テーマ教材<br>日本の野球</span><span class="s">JLPT N4 読解・語彙・文型</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">¥500</em></div>
+          <h3>日本文化テーマ教材：日本の野球（N4）</h3>
+          <p>読解・語彙・文型を1テーマで · Japanese baseball culture reader for JLPT N4 (PDF)</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/snwgr" data-k="gum-baseball">見る・買う ¥500</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2><i></i>仕事の日本語・介護</h2>
+    <div class="grid">
+      <article class="p">
+        <a class="th tile" href="kaigo-free5.html" data-k="kaigo-free5-img" style="--pc:#2e7d5b" aria-label="介護福祉士 無料5問を開く">
+          <span class="ph"><span class="ic">✅</span><span class="t">介護福祉士<br>5問でたしかめよう</span><span class="s">無料・ふりがなつき</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag free">無料</em></div>
+          <h3>【無料】介護福祉士 5問でたしかめよう</h3>
+          <p>1月31日の試験に向けて、本番と同じ5択・ふりがな・やさしい解説つき · Free 5 practice questions</p>
+          <div class="acts"><a class="btn" href="kaigo-free5.html" data-k="kaigo-free5">5問をとく</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th tile" href="https://japaneseculture.gumroad.com/l/qenmv" data-k="gum-kaigofukushi-img" style="--pc:#d9462f" aria-label="介護福祉士国家試験対策教材のページを開く">
+          <span class="ph"><span class="ic">📘</span><span class="t">外国人のための<br>介護福祉士国家試験対策</span><span class="s">PDF教材</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">¥1,980</em></div>
+          <h3>外国人のための介護福祉士国家試験対策教材（PDF）</h3>
+          <p>介護福祉士の国家試験をめざす外国人スタッフに · Exam prep for the Japanese Certified Care Worker exam</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/qenmv" data-k="gum-kaigofukushi">見る・買う ¥1,980</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo-work-img" aria-label="介護の日本語 模擬テストのページを開く">
+          <img src="https://public-files.gumroad.com/azxce59nlcuwbzo68q4upezu0fe5" alt="介護の日本語 模擬テスト2回分" loading="lazy">
+          <span class="ph"><span class="ic">📝</span><span class="t">介護の日本語 模擬テスト</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">$5</em></div>
+          <h3>介護の日本語 模擬テスト2回分（PDF）</h3>
+          <p>解答・解説つき · Kaigo Japanese practice tests with answers</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo-work">見る・買う $5</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th tile" href="kaigo-facility.html" data-k="kaigo-facility-img" style="--pc:#1c2f4e" aria-label="施設向け10名セットを開く">
+          <span class="ph"><span class="ic">🏥</span><span class="t">施設向け<br>介護福祉士試験対策 10名セット</span><span class="s">請求書払い対応</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">¥14,800</em></div>
+          <h3>【施設向け】介護福祉士試験対策 10名セット</h3>
+          <p>外国人職員10名分の対策教材。請求書払い対応 · For care facilities, 10 staff</p>
+          <div class="acts"><a class="btn" href="kaigo-facility.html" data-k="kaigo-facility">くわしく見る</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th" href="https://note.com/nihongomichi/n/n4539a7124407" data-k="biz-img" aria-label="ビジネス日本語ワークブックの説明を開く">
+          <img src="https://assets.st-note.com/production/uploads/images/341934940/rectangle_large_type_2_df4991652f4a9ddcb847b5eb4492e0ba.png?fit=bounds&amp;quality=85&amp;width=1280" alt="会議とメールのビジネス日本語ワークブック" loading="lazy">
+          <span class="ph"><span class="ic">💼</span><span class="t">ビジネス日本語ワークブック</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">¥980</em></div>
+          <h3>ビジネス日本語ワークブック（PDF・6課・24ページ）</h3>
+          <p>外国人スタッフと働く職場に · Business Japanese workbook, instant PDF download</p>
+          <div class="acts"><a class="btn" href="https://buy.stripe.com/5kQaEX93ofMIb5G2ULaMU05" data-k="biz-stripe">購入する ¥980</a><a class="btn alt" href="https://note.com/nihongomichi/n/n4539a7124407" data-k="biz-note">noteで購入</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="games">
+    <h2><i></i>ゲームで楽しむ <small>Games</small></h2>
+    <p class="lead">パソコンのブラウザで遊べるゲーム。写真を押すとBOOTHのページが開きます。· Browser games on BOOTH.</p>
+    <div class="grid g4">
+      <article class="p">
+        <a class="th wide cover" href="https://nihongomichi.booth.pm/items/9348107" data-k="booth-kotoba"><img src="media/links/game-kotoba-quest.jpg" alt="Kotoba Quest ことばクエスト" loading="lazy" width="800" height="420"></a>
+        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3>Kotoba Quest</h3><p>会話から広がる作文アドベンチャー</p></div>
+      </article>
+      <article class="p">
+        <a class="th wide cover" href="https://nihongomichi.booth.pm/items/9348375" data-k="booth-ito"><img src="media/links/game-ito-tsumugu.jpg" alt="糸をつむぐ未来" loading="lazy" width="800" height="420"></a>
+        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3>糸をつむぐ未来</h3><p>物語ゲーム</p></div>
+      </article>
+      <article class="p">
+        <a class="th wide cover" href="https://nihongomichi.booth.pm/items/9348551" data-k="booth-bento"><img src="media/links/game-hokkori-bento.jpg" alt="ほっこりお弁当日和" loading="lazy" width="800" height="420"></a>
+        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3>ほっこりお弁当日和</h3><p>お弁当づくりのほっこりゲーム</p></div>
+      </article>
+      <article class="p">
+        <a class="th wide cover" href="https://nihongomichi.booth.pm/items/9348535" data-k="booth-canyon"><img src="media/links/game-canyon-drift.jpg" alt="Canyon Drift Rush" loading="lazy" width="800" height="420"></a>
+        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3>Canyon Drift Rush</h3><p>ドライブゲーム</p></div>
+      </article>
+    </div>
+    <a class="c shop" href="https://nihongomichi.booth.pm/" data-k="booth">
+      <b>🎮 BOOTHショップ：ブラウザゲーム</b><span>物語ゲーム・ドライブゲーム・お弁当づくりなど、パソコンのブラウザで遊べるゲーム · Browser games on BOOTH</span>
+    </a>
+  </section>
+
+  <section id="teacher">
+    <h2><i></i>先生に直接たのむ <small>Work with the teacher</small></h2>
+    <p class="lead">指導歴20年の日本語教師が、Fiverr（安全な決済）で受け付けています。· Order safely on Fiverr.</p>
+    <div class="grid">
+      <article class="p">
+        <a class="th tile wide" href="https://www.fiverr.com/nihongomichi" data-k="fiverr-img" style="--pc:#2e7d5b" aria-label="オンラインレッスンのページを開く">
+          <span class="ph"><span class="ic">🎴</span><span class="t">オンラインレッスン</span><span class="s">子ども・初心者 · 30分 $10〜</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">Fiverr</em></div>
+          <h3>オンラインレッスン（子ども・初心者）· Japanese lessons for kids &amp; beginners</h3>
+          <p>30分 $10〜・絵カードとゲームで楽しく · 30-min lessons from $10, picture cards and games</p>
+          <div class="acts"><a class="btn" href="https://www.fiverr.com/nihongomichi" data-k="fiverr">くわしく見る</a></div>
+        </div>
+      </article>
+      <article class="p">
+        <a class="th tile wide" href="https://www.fiverr.com/nihongomichi" data-k="fiverr-proof-img" style="--pc:#3a5a8c" aria-label="校正・翻訳・教材づくりのページを開く">
+          <span class="ph"><span class="ic">✍️</span><span class="t">校正・翻訳・教材づくり</span><span class="s">Proofreading &amp; custom workbooks</span></span>
+        </a>
+        <div class="bd">
+          <div class="tags"><em class="tag">Fiverr</em></div>
+          <h3>日本語の校正・翻訳・教材づくり · Proofreading, translation &amp; custom workbooks</h3>
+          <p>英語→自然な日本語、ネイティブチェック、子ども向けひらがなワークブック · English→natural Japanese, native check, kids' workbooks</p>
+          <div class="acts"><a class="btn" href="https://www.fiverr.com/nihongomichi" data-k="fiverr-proof">くわしく見る</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="follow">
+    <h2><i></i>フォローする</h2>
+    <div class="acts" style="max-width:620px">
+      <a class="btn alt" href="https://www.instagram.com/nihongo_michi00/">Instagram</a>
+      <a class="btn alt" href="https://www.tiktok.com/@nihongomichi00">TikTok</a>
+      <a class="btn alt" href="https://www.youtube.com/channel/UC-I_5xY2hqW3AqOy-mAFfVg">YouTube</a>
+      <a class="btn alt" href="https://note.com/nihongomichi">note</a>
+    </div>
+  </section>
 </main>
-<footer>指導歴20年の日本語教師がつくる教材です。誇大な表現や、にせのレビューは使いません。<br>Made by a Japanese teacher with 20 years of experience. Honest descriptions only.<br><a href="tokushoho.html" style="color:inherit">特定商取引法に基づく表記</a></footer>
+
+<footer>指導歴20年の日本語教師がつくる教材です。誇大な表現や、にせのレビューは使いません。<br>Made by a Japanese teacher with 20 years of experience. Honest descriptions only.<br><a href="tokushoho.html">特定商取引法に基づく表記</a><br><a href="https://www.jlptbooks.com/">Listed on JLPTBooks.com</a></footer>
+
+<dialog id="vw" aria-label="教材の見本">
+  <div class="vw">
+    <div class="vw-top"><b id="vw-t"></b><button class="x" type="button" id="vw-x" aria-label="閉じる Close">×</button></div>
+    <div class="slides" id="vw-s" tabindex="0"></div>
+    <div class="vw-nav"><button type="button" id="vw-p" aria-label="前へ">‹</button><span id="vw-n"></span><button type="button" id="vw-f" aria-label="次へ">›</button></div>
+    <div class="vw-info"><p id="vw-d"></p><div class="acts" id="vw-a"></div></div>
+  </div>
+</dialog>
+
 <script>
+(function(){
+  /* hide the sale banner after it ends */
+  document.querySelectorAll('[data-until]').forEach(function(el){if(Date.now()>Date.parse(el.getAttribute('data-until')))el.remove();});
+  /* if a picture can't load, show the title tile instead */
+  document.querySelectorAll('.th img').forEach(function(img){
+    function bad(){var t=img.closest('.th');if(t&&t.querySelector('.ph'))t.classList.add('noimg');}
+    img.addEventListener('error',bad); if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))bad();
+  });
+  /* look-inside viewer */
+  var dlg=document.getElementById('vw'),S=document.getElementById('vw-s'),N=document.getElementById('vw-n');
+  function count(){var w=S.clientWidth||1;var i=Math.round(S.scrollLeft/w)+1;N.textContent=i+' / '+S.children.length;}
+  function go(d){S.scrollBy({left:d*S.clientWidth,behavior:'smooth'});}
+  document.querySelectorAll('button.th[data-gal]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var card=b.closest('.p'),h=card.querySelector('h3');
+      var srcs=b.getAttribute('data-gal').split('|');
+      if(!dlg.showModal){window.location.href=card.querySelector('.acts a').href;return;}
+      document.getElementById('vw-t').textContent=h?h.textContent:'';
+      document.getElementById('vw-d').textContent=card.getAttribute('data-desc')||'';
+      S.innerHTML='';
+      srcs.forEach(function(src,i){var im=new Image();im.src=src;im.alt=(h?h.textContent:'')+' '+(i+1);im.onerror=function(){im.remove();count();};S.appendChild(im);});
+      var A=document.getElementById('vw-a');A.innerHTML='';
+      card.querySelectorAll('.acts a').forEach(function(a){var c=a.cloneNode(true);c.classList.toggle('alt',A.children.length>0);A.appendChild(c);});
+      dlg.showModal();S.scrollLeft=0;count();
+    });
+  });
+  S.addEventListener('scroll',function(){window.requestAnimationFrame(count);});
+  document.getElementById('vw-p').onclick=function(){go(-1)};document.getElementById('vw-f').onclick=function(){go(1)};
+  document.getElementById('vw-x').onclick=function(){dlg.close()};
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  S.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+})();
 (function(){var GC='nihongomichi';function hit(p,e){try{var q=new URLSearchParams(location.search).get('from')||'';var u='https://'+GC+'.goatcounter.com/count?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(document.title)+(e?'&e=true':'')+'&r='+encodeURIComponent(q||document.referrer||'')+'&rnd='+Math.random().toString(36).slice(2);if(window.fetch)fetch(u,{mode:'no-cors',keepalive:true}).catch(function(){});else{new Image().src=u}}catch(x){}}
 hit('/links',false);
-document.addEventListener('click',function(ev){var a=ev.target.closest('a');if(!a)return;var k=a.getAttribute('data-k')||(a.textContent||'').trim().slice(0,30);var b=a.closest('.c');var h=b&&b.querySelector('b');hit('click: '+(h?h.textContent.trim().slice(0,30)+' / ':'')+k,true);});})();
+document.addEventListener('click',function(ev){var a=ev.target.closest('a,button.th');if(!a||a.closest('nav.cats'))return;var k=a.getAttribute('data-k')||(a.matches('button')?'peek':(a.textContent||'').trim().slice(0,30));var b=a.closest('.p,.c');var h=b&&b.querySelector('h3,b');hit('click: '+(h?h.textContent.trim().slice(0,30)+' / ':'')+k,true);});})();
 </script>
-<p style="text-align:center;font-size:12px;margin:8px 0"><a href="https://www.jlptbooks.com/">Listed on JLPTBooks.com</a></p>
 </body>
 </html>
-
