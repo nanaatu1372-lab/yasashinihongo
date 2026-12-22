@@ -103,12 +103,29 @@ dialog::backdrop{background:rgba(10,18,32,.72)}
 .vw-info .btn{font-size:14px;min-height:44px}
 footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;max-width:620px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c,.th img{transition:none}}
+
+/* added 2026-12-22: search, furigana ON/OFF, contact */
+ruby{ruby-align:center}rt{font-size:.55em;font-weight:500;letter-spacing:0;color:var(--sub)}
+.hero rt{color:#b9c6dc}.cta1 rt{color:#ffe0da}
+.nofuri rt{display:none}
+.search{position:relative;max-width:640px;margin:12px auto 0}
+.search input{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:10px 14px 10px 42px}
+.search input:focus{outline:2px solid var(--red);border-color:transparent}
+.search::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+.noresult{display:none;text-align:center;color:var(--sub);padding:16px 0 0;margin:0}
+nav.cats .furi{flex:none;font:inherit;font-size:14px;font-weight:700;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:99px;padding:6px 14px;white-space:nowrap;cursor:pointer}
+nav.cats .furi[aria-pressed=false]{background:var(--card);color:var(--ink);border-color:var(--line)}
+nav.cats .furi:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+footer .contact{display:inline-block;margin:8px 0 4px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+.bd p,.lead{line-height:1.75}
+.hide{display:none!important}
+h2 .ht{flex:1 1 12em}
 </style>
 </head>
 <body>
 <header class="hero">
   <h1>Nihongo Michi</h1>
-  <p>日本語と日本の文化を、やさしく。<br>Learn Japanese and Japanese culture, step by step.</p>
+  <p><ruby>日本語<rt>にほんご</rt></ruby>と<ruby>日本<rt>にほん</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>を、やさしく。<br>Learn Japanese and Japanese culture, step by step.</p>
   <div class="soc">
     <a href="https://www.instagram.com/nihongo_michi00/" data-k="sns-ig">Instagram</a>
     <a href="https://www.tiktok.com/@nihongomichi00" data-k="sns-tt">TikTok</a>
@@ -127,102 +144,107 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
 <div class="wrap">
   <div class="start">
     <a class="c cta1" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#level" data-k="level">
-      <b>What's your level? 🇯🇵 あなたの日本語レベルは？</b>
-      <span>1分でわかる無料レベルチェック → あなたに合ったJLPT練習へ · Free 1-minute level check, no sign-up</span>
+      <b>What's your level? 🇯🇵 あなたの<ruby>日本語<rt>にほんご</rt></ruby>レベルは？</b>
+      <span>1<ruby>分<rt>ぷん</rt></ruby>でわかる<ruby>無料<rt>むりょう</rt></ruby>レベルチェック → あなたに<ruby>合<rt>あ</rt></ruby>ったJLPT<ruby>練習<rt>れんしゅう</rt></ruby>へ · Free 1-minute level check, no sign-up</span>
     </a>
     <div class="duo">
       <a class="c" href="https://japaneseculture.gumroad.com/l/wfqhlo" data-k="gum-kids-free-top">
-        <b>🆓 無料サンプル：ココとピピ 第14課</b><span>小・中学生向けワークブック · Free sample for kids</span>
+        <b>🆓 <ruby>無料<rt>むりょう</rt></ruby>サンプル：ココとピピ <ruby>第<rt>だい</rt></ruby>14<ruby>課<rt>か</rt></ruby></b><span><ruby>小<rt>しょう</rt></ruby>・<ruby>中学生<rt>ちゅうがくせい</rt></ruby><ruby>向<rt>む</rt></ruby>けワークブック · Free sample for kids</span>
       </a>
       <a class="c" href="https://japaneseculture.gumroad.com/" data-k="gum-store">
-        <b>📚 PDF教材ストア</b><span>旅行・マンガ・介護・子ども向け · All printable PDFs</span>
+        <b>📚 PDF<ruby>教材<rt>きょうざい</rt></ruby>ストア</b><span><ruby>旅行<rt>りょこう</rt></ruby>・マンガ・<ruby>介護<rt>かいご</rt></ruby>・<ruby>子<rt>こ</rt></ruby>ども<ruby>向<rt>む</rt></ruby>け · All printable PDFs</span>
       </a>
     </div>
   </div>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="さがす Search（例：N3、介護、kids、PDF）" aria-label="教材をさがす Search materials">
+  </div>
+  <p class="noresult" id="noresult">みつかりませんでした · No results</p>
 </div>
 
 <nav class="cats" aria-label="カテゴリー">
   <div>
-    <a href="#books">📚 本 Books</a>
-    <a href="#free">🆓 無料 Free</a>
-    <a href="#pdf">📄 PDF教材</a>
-    <a href="#school">🏫 学校・子ども</a>
-    <a href="#work">💼 仕事・介護</a>
+    <a href="#books">📚 <ruby>本<rt>ほん</rt></ruby> Books</a>
+    <a href="#free">🆓 <ruby>無料<rt>むりょう</rt></ruby> Free</a>
+    <a href="#pdf">📄 PDF<ruby>教材<rt>きょうざい</rt></ruby></a>
+    <a href="#school">🏫 <ruby>学校<rt>がっこう</rt></ruby>・<ruby>子<rt>こ</rt></ruby>ども</a>
+    <a href="#work">💼 <ruby>仕事<rt>しごと</rt></ruby>・<ruby>介護<rt>かいご</rt></ruby></a>
     <a href="#games">🎮 ゲーム</a>
     <a href="#member">⭐ メンバーシップ</a>
-    <a href="#teacher">👩‍🏫 先生にたのむ</a>
+    <a href="#teacher">👩‍🏫 <ruby>先生<rt>せんせい</rt></ruby>にたのむ</a>
+    <button type="button" class="furi" id="furi" aria-pressed="true">ふりがな ON</button>
   </div>
 </nav>
 
 <main class="wrap">
 
   <section id="books">
-    <h2><i></i>カッパとテングの日本語 テキスト・ノート <small>Books</small></h2>
-    <p class="lead">JLPTレベル別の教科書と、書いて覚えるノート。写真を押すと中のページが見られます。· Tap a cover to look inside.</p>
+    <h2><i></i><span class="ht">カッパとテングの<ruby>日本語<rt>にほんご</rt></ruby> テキスト・ノート</span> <small>Books</small></h2>
+    <p class="lead">JLPTレベル<ruby>別<rt>べつ</rt></ruby>の<ruby>教科書<rt>きょうかしょ</rt></ruby>と、<ruby>書<rt>か</rt></ruby>いて<ruby>覚<rt>おぼ</rt></ruby>えるノート。<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>押<rt>お</rt></ruby>すと<ruby>中<rt>なか</rt></ruby>のページが<ruby>見<rt>み</rt></ruby>られます。· Tap a cover to look inside.</p>
     <div class="grid g4 books">
       <article class="p" data-desc="はじめての日本語 · Beginner（紙の本・Kindle）">
         <button class="th" type="button" data-gal="media/links/text-n5.jpg|media/links/text-n5-p4.jpg|media/links/text-n5-p5.jpg" aria-label="JLPT N5 テキストの中を見る">
-          <img src="media/links/text-n5.jpg" alt="カッパとテングの日本語 テキスト JLPT N5" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+          <img src="media/links/text-n5.jpg" alt="カッパとテングの日本語 テキスト JLPT N5" loading="lazy" width="520" height="673"><span class="peek">👀 <ruby>中<rt>なか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</span>
         </button>
         <div class="bd">
-          <div class="tags"><em class="tag plain">紙の本・Kindle</em></div>
+          <div class="tags"><em class="tag plain"><ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>・Kindle</em></div>
           <h3>JLPT N5 テキスト</h3>
-          <p>はじめての日本語 · Beginner</p>
+          <p>はじめての<ruby>日本語<rt>にほんご</rt></ruby> · Beginner</p>
           <div class="acts"><a class="btn" href="https://amzn.asia/d/0amPFUfr" data-k="n5-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HRRXVXWK" data-k="n5-com">Amazon.com</a></div>
         </div>
       </article>
       <article class="p" data-desc="初級の仕上げ · Upper beginner（紙の本・Kindle）">
         <button class="th" type="button" data-gal="media/links/text-n4.jpg|media/links/text-n4-p4.jpg|media/links/text-n4-p5.jpg" aria-label="JLPT N4 テキストの中を見る">
-          <img src="media/links/text-n4.jpg" alt="カッパとテングの日本語 テキスト JLPT N4" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+          <img src="media/links/text-n4.jpg" alt="カッパとテングの日本語 テキスト JLPT N4" loading="lazy" width="520" height="673"><span class="peek">👀 <ruby>中<rt>なか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</span>
         </button>
         <div class="bd">
-          <div class="tags"><em class="tag plain">紙の本・Kindle</em></div>
+          <div class="tags"><em class="tag plain"><ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>・Kindle</em></div>
           <h3>JLPT N4 テキスト</h3>
-          <p>初級の仕上げ · Upper beginner</p>
+          <p><ruby>初級<rt>しょきゅう</rt></ruby>の<ruby>仕上<rt>しあ</rt></ruby>げ · Upper beginner</p>
           <div class="acts"><a class="btn" href="https://amzn.asia/d/0heKZBeM" data-k="n4-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HRRQV3N9" data-k="n4-com">Amazon.com</a></div>
         </div>
       </article>
       <article class="p" data-desc="中級 · Intermediate：旅のトラブル・マンガのキャラ言葉・まつり（紙の本・Kindle）">
         <button class="th" type="button" data-gal="media/links/text-n3.jpg|media/links/text-n3-p4.jpg|media/links/text-n3-p5.jpg" aria-label="JLPT N3 テキストの中を見る">
-          <img src="media/links/text-n3.jpg" alt="カッパとテングの日本語 テキスト JLPT N3" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+          <img src="media/links/text-n3.jpg" alt="カッパとテングの日本語 テキスト JLPT N3" loading="lazy" width="520" height="673"><span class="peek">👀 <ruby>中<rt>なか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</span>
         </button>
         <div class="bd">
-          <div class="tags"><em class="tag new">NEW 新発売</em></div>
+          <div class="tags"><em class="tag new">NEW <ruby>新発売<rt>しんはつばい</rt></ruby></em></div>
           <h3>JLPT N3 テキスト</h3>
-          <p>中級 · Intermediate：旅のトラブル・マンガのキャラ言葉・まつり（紙の本・Kindle）</p>
+          <p><ruby>中級<rt>ちゅうきゅう</rt></ruby> · Intermediate：<ruby>旅<rt>たび</rt></ruby>のトラブル・マンガのキャラ<ruby>言葉<rt>ことば</rt></ruby>・まつり（<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>・Kindle）</p>
           <div class="acts"><a class="btn" href="https://amzn.asia/d/04PzSwPw" data-k="n3-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HT9R17TW" data-k="n3-com">Amazon.com</a></div>
         </div>
       </article>
       <article class="p" data-desc="中上級 · Upper intermediate：観光と地域のくらし・オノマトペとマンガの翻訳・和食と季節（紙の本・Kindle）">
         <button class="th" type="button" data-gal="media/links/text-n2.jpg|media/links/text-n2-p4.jpg|media/links/text-n2-p5.jpg" aria-label="JLPT N2 テキストの中を見る">
-          <img src="media/links/text-n2.jpg" alt="カッパとテングの日本語 テキスト JLPT N2" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+          <img src="media/links/text-n2.jpg" alt="カッパとテングの日本語 テキスト JLPT N2" loading="lazy" width="520" height="673"><span class="peek">👀 <ruby>中<rt>なか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</span>
         </button>
         <div class="bd">
-          <div class="tags"><em class="tag new">NEW 新発売</em></div>
+          <div class="tags"><em class="tag new">NEW <ruby>新発売<rt>しんはつばい</rt></ruby></em></div>
           <h3>JLPT N2 テキスト</h3>
-          <p>中上級 · Upper intermediate：観光と地域のくらし・オノマトペとマンガの翻訳・和食と季節（紙の本・Kindle）</p>
+          <p><ruby>中上級<rt>ちゅうじょうきゅう</rt></ruby> · Upper intermediate：<ruby>観光<rt>かんこう</rt></ruby>と<ruby>地域<rt>ちいき</rt></ruby>のくらし・オノマトペとマンガの<ruby>翻訳<rt>ほんやく</rt></ruby>・<ruby>和食<rt>わしょく</rt></ruby>と<ruby>季節<rt>きせつ</rt></ruby>（<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>・Kindle）</p>
           <div class="acts"><a class="btn" href="https://www.amazon.co.jp/dp/B0HV894GRC?tag=naomi492202-22" data-k="n2-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HV894GRC" data-k="n2-com">Amazon.com</a></div>
         </div>
       </article>
       <article class="p" data-desc="上級 · Advanced：聖地巡礼・マンガは文学か・翻訳できないことば（Kindle）">
         <button class="th" type="button" data-gal="media/links/text-n1.jpg|media/links/text-n1-p4.jpg|media/links/text-n1-p5.jpg" aria-label="JLPT N1 テキストの中を見る">
-          <img src="media/links/text-n1.jpg" alt="カッパとテングの日本語 テキスト JLPT N1" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+          <img src="media/links/text-n1.jpg" alt="カッパとテングの日本語 テキスト JLPT N1" loading="lazy" width="520" height="673"><span class="peek">👀 <ruby>中<rt>なか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</span>
         </button>
         <div class="bd">
-          <div class="tags"><em class="tag new">NEW 新発売</em></div>
+          <div class="tags"><em class="tag new">NEW <ruby>新発売<rt>しんはつばい</rt></ruby></em></div>
           <h3>JLPT N1 テキスト</h3>
-          <p>上級 · Advanced：聖地巡礼・マンガは文学か・翻訳できないことば（Kindle）</p>
+          <p><ruby>上級<rt>じょうきゅう</rt></ruby> · Advanced：<ruby>聖地<rt>せいち</rt></ruby><ruby>巡礼<rt>じゅんれい</rt></ruby>・マンガは<ruby>文学<rt>ぶんがく</rt></ruby>か・<ruby>翻訳<rt>ほんやく</rt></ruby>できないことば（Kindle）</p>
           <div class="acts"><a class="btn" href="https://www.amazon.co.jp/dp/B0HTKH4MLQ?tag=naomi492202-22" data-k="n1-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HTKH4MLQ" data-k="n1-com">Amazon.com</a></div>
         </div>
       </article>
       <article class="p" data-desc="漢字・語彙テスト・作文（原稿用紙）· テキストN5とページが対応 · Notebook matching the N5 textbook（紙の本）">
         <button class="th" type="button" data-gal="media/links/note-n5.jpg|media/links/note-n5-p5.jpg|media/links/note-n5-p7.jpg" aria-label="JLPT N5 ノートの中を見る">
-          <img src="media/links/note-n5.jpg" alt="カッパとテングの日本語 ノート JLPT N5 の表紙" loading="lazy" width="520" height="673"><span class="peek">👀 中を見る</span>
+          <img src="media/links/note-n5.jpg" alt="カッパとテングの日本語 ノート JLPT N5 の表紙" loading="lazy" width="520" height="673"><span class="peek">👀 <ruby>中<rt>なか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</span>
         </button>
         <div class="bd">
-          <div class="tags"><em class="tag new">NEW 新発売</em></div>
+          <div class="tags"><em class="tag new">NEW <ruby>新発売<rt>しんはつばい</rt></ruby></em></div>
           <h3>JLPT N5 ノート</h3>
-          <p>漢字・語彙テスト・作文（原稿用紙）· テキストN5とページが対応（紙の本）</p>
+          <p><ruby>漢字<rt>かんじ</rt></ruby>・<ruby>語彙<rt>ごい</rt></ruby>テスト・<ruby>作文<rt>さくぶん</rt></ruby>（<ruby>原稿<rt>げんこう</rt></ruby><ruby>用紙<rt>ようし</rt></ruby>）· テキストN5とページが<ruby>対応<rt>たいおう</rt></ruby>（<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>）</p>
           <div class="acts"><a class="btn" href="https://amzn.asia/d/03ek77Ts" data-k="note5-jp">Amazon.co.jp</a><a class="btn alt" href="https://www.amazon.com/dp/B0HT9QFKK5" data-k="note5-com">Amazon.com</a></div>
         </div>
       </article>
@@ -231,43 +253,43 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
           <img src="media/links/note-n1.jpg" alt="" loading="lazy" width="520" height="673" style="opacity:.75">
         </div>
         <div class="bd">
-          <div class="tags"><em class="tag soon">近日発売 Coming soon</em></div>
-          <h3>JLPT N1 テキスト（紙の本）／N4〜N1 ノート</h3>
-          <p>2026年12月に順次発売 · Coming through December 2026</p>
+          <div class="tags"><em class="tag soon"><ruby>近日<rt>きんじつ</rt></ruby><ruby>発売<rt>はつばい</rt></ruby> Coming soon</em></div>
+          <h3>JLPT N1 テキスト（<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>）／N4〜N1 ノート</h3>
+          <p>2026<ruby>年<rt>ねん</rt></ruby>12<ruby>月<rt>がつ</rt></ruby>に<ruby>順次<rt>じゅんじ</rt></ruby>発売 · Coming through December 2026</p>
         </div>
       </article>
     </div>
   </section>
 
   <section id="member">
-    <h2><i></i>もっと深く学ぶ（noteメンバーシップ）</h2>
+    <h2><i></i><span class="ht">もっと<ruby>深<rt>ふか</rt></ruby>く<ruby>学<rt>まな</rt></ruby>ぶ（noteメンバーシップ）</span></h2>
     <div class="grid">
       <article class="p">
         <a class="th tile" href="https://note.com/nihongomichi/membership/info" data-k="membership-img" style="--pc:#2e7d5b" aria-label="noteメンバーシップのページを開く">
-          <span class="ph"><span class="ic">🧭</span><span class="t">ことばと文化の探検隊</span><span class="s">note メンバーシップ</span></span>
+          <span class="ph"><span class="ic">🧭</span><span class="t">ことばと<ruby>文化<rt>ぶんか</rt></ruby>の<ruby>探検隊<rt>たんけんたい</rt></ruby></span><span class="s">note メンバーシップ</span></span>
         </a>
         <div class="bd">
-          <div class="tags"><em class="tag">月500円</em></div>
-          <h3>ことばと文化の探検隊プラン（月500円）</h3>
-          <p>ドラマ・映画で学ぶ語彙と文化のちがい、漢字や古代文字の「ふしぎ」、JLPT N2・N1の練習問題をメンバー限定記事で · Members-only articles on Japanese words, kanji history and culture</p>
-          <div class="acts"><a class="btn" href="https://note.com/nihongomichi/membership/info" data-k="membership">くわしく見る</a></div>
+          <div class="tags"><em class="tag"><ruby>月<rt>つき</rt></ruby>500<ruby>円<rt>えん</rt></ruby></em></div>
+          <h3>ことばと<ruby>文化<rt>ぶんか</rt></ruby>の<ruby>探検隊<rt>たんけんたい</rt></ruby>プラン（<ruby>月<rt>つき</rt></ruby>500<ruby>円<rt>えん</rt></ruby>）</h3>
+          <p>ドラマ・<ruby>映画<rt>えいが</rt></ruby>で<ruby>学<rt>まな</rt></ruby>ぶ<ruby>語彙<rt>ごい</rt></ruby>と<ruby>文化<rt>ぶんか</rt></ruby>のちがい、<ruby>漢字<rt>かんじ</rt></ruby>や<ruby>古代<rt>こだい</rt></ruby><ruby>文字<rt>もじ</rt></ruby>の「ふしぎ」、JLPT N2・N1の<ruby>練習<rt>れんしゅう</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>をメンバー<ruby>限定<rt>げんてい</rt></ruby><ruby>記事<rt>きじ</rt></ruby>で · Members-only articles on Japanese words, kanji history and culture</p>
+          <div class="acts"><a class="btn" href="https://note.com/nihongomichi/membership/info" data-k="membership">くわしく<ruby>見<rt>み</rt></ruby>る</a></div>
         </div>
       </article>
     </div>
   </section>
 
   <section id="free">
-    <h2><i></i>無料で学ぶ <small>Free</small></h2>
+    <h2><i></i><span class="ht"><ruby>無料<rt>むりょう</rt></ruby>で<ruby>学<rt>まな</rt></ruby>ぶ</span> <small>Free</small></h2>
     <div class="grid">
       <article class="p">
         <a class="th tile wide" href="https://nihongomichi.substack.com/subscribe?utm_source=links" data-k="substack-img" style="--pc:#3a5a8c" aria-label="ニュースレターのページを開く">
           <span class="ph"><span class="ic">✉️</span><span class="t">Free weekly Japanese lessons</span><span class="s">Newsletter</span></span>
         </a>
         <div class="bd">
-          <div class="tags"><em class="tag free">無料 Free</em></div>
+          <div class="tags"><em class="tag free"><ruby>無料<rt>むりょう</rt></ruby> Free</em></div>
           <h3>✉️ Free weekly Japanese lessons (newsletter)</h3>
-          <p>毎週1回、ことば・漢字・文化の短いレッスンをメールでお届け · One short story about Japanese words, kanji and culture every week — free</p>
-          <div class="acts"><a class="btn" href="https://nihongomichi.substack.com/subscribe?utm_source=links" data-k="substack">無料で登録 Subscribe</a></div>
+          <p><ruby>毎週<rt>まいしゅう</rt></ruby>1<ruby>回<rt>かい</rt></ruby>、ことば・<ruby>漢字<rt>かんじ</rt></ruby>・<ruby>文化<rt>ぶんか</rt></ruby>の<ruby>短<rt>みじか</rt></ruby>いレッスンをメールでお<ruby>届<rt>とど</rt></ruby>け · One short story about Japanese words, kanji and culture every week — free</p>
+          <div class="acts"><a class="btn" href="https://nihongomichi.substack.com/subscribe?utm_source=links" data-k="substack"><ruby>無料<rt>むりょう</rt></ruby>で<ruby>登録<rt>とうろく</rt></ruby> Subscribe</a></div>
         </div>
       </article>
       <article class="p">
@@ -276,54 +298,54 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
           <span class="ph" style="--pc:#2e7d5b"><span class="ic">✈️</span><span class="t">Free PDF: Japanese for Travel</span></span>
         </a>
         <div class="bd">
-          <div class="tags"><em class="tag free">無料 Free</em></div>
+          <div class="tags"><em class="tag free"><ruby>無料<rt>むりょう</rt></ruby> Free</em></div>
           <h3>🆓 Free PDF: Japanese for Travel, Unit 1</h3>
-          <p>無料サンプル（4ページ・ローマ字と英語つき）· Printable 4-page sample — $0, download instantly</p>
-          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/jmxscj" data-k="gum-free">無料でもらう Get it free</a></div>
+          <p><ruby>無料<rt>むりょう</rt></ruby>サンプル（4ページ・ローマ<ruby>字<rt>じ</rt></ruby>と<ruby>英語<rt>えいご</rt></ruby>つき）· Printable 4-page sample — $0, download instantly</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/jmxscj" data-k="gum-free"><ruby>無料<rt>むりょう</rt></ruby>でもらう Get it free</a></div>
         </div>
       </article>
       <article class="p">
         <a class="th tile wide" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#jlpt" data-k="jlpt-img" style="--pc:#d9462f" aria-label="JLPT無料練習のページを開く">
-          <span class="ph"><span class="ic">📝</span><span class="t">JLPT N5〜N1 無料練習</span><span class="s">ハーフ模試＋苦手分析</span></span>
+          <span class="ph"><span class="ic">📝</span><span class="t">JLPT N5〜N1 <ruby>無料<rt>むりょう</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby></span><span class="s">ハーフ<ruby>模試<rt>もし</rt></ruby>＋<ruby>苦手<rt>にがて</rt></ruby><ruby>分析<rt>ぶんせき</rt></ruby></span></span>
         </a>
         <div class="bd">
-          <div class="tags"><em class="tag free">無料 Free</em></div>
-          <h3>JLPT N5〜N1 無料練習・ハーフ模試＋苦手分析</h3>
+          <div class="tags"><em class="tag free"><ruby>無料<rt>むりょう</rt></ruby> Free</em></div>
+          <h3>JLPT N5〜N1 <ruby>無料<rt>むりょう</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>・ハーフ<ruby>模試<rt>もし</rt></ruby>＋<ruby>苦手<rt>にがて</rt></ruby><ruby>分析<rt>ぶんせき</rt></ruby></h3>
           <p>Free JLPT N5–N1 practice, mock tests and skill check (10-language guide)</p>
-          <div class="acts"><a class="btn" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#jlpt" data-k="jlpt">練習をはじめる</a></div>
+          <div class="acts"><a class="btn" href="https://nanaatu1372-lab.github.io/yasashinihongo/michi/?from=links#jlpt" data-k="jlpt"><ruby>練習<rt>れんしゅう</rt></ruby>をはじめる</a></div>
         </div>
       </article>
       <article class="p">
         <a class="th tile wide" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv" data-k="culture-lesson-img" style="--pc:#1c2f4e" aria-label="無料レッスンを開く">
-          <span class="ph"><span class="ic">🎬</span><span class="t">Japanese Through Culture</span><span class="s">動画・音声・クイズ 5課</span></span>
+          <span class="ph"><span class="ic">🎬</span><span class="t">Japanese Through Culture</span><span class="s"><ruby>動画<rt>どうが</rt></ruby>・<ruby>音声<rt>おんせい</rt></ruby>・クイズ 5<ruby>課<rt>か</rt></ruby></span></span>
         </a>
         <div class="bd">
-          <div class="tags"><em class="tag free">無料 Free</em></div>
-          <h3>無料レッスン｜Japanese Through Culture</h3>
-          <p>動画・音声・クイズで学ぶ「文化の違い」5課（CEFR B1 / JLPT N3）· Videos, audio and quizzes</p>
-          <div class="acts"><a class="btn" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv" data-k="culture-lesson">レッスンを見る</a></div>
+          <div class="tags"><em class="tag free"><ruby>無料<rt>むりょう</rt></ruby> Free</em></div>
+          <h3><ruby>無料<rt>むりょう</rt></ruby>レッスン｜Japanese Through Culture</h3>
+          <p><ruby>動画<rt>どうが</rt></ruby>・<ruby>音声<rt>おんせい</rt></ruby>・クイズで<ruby>学<rt>まな</rt></ruby>ぶ「<ruby>文化<rt>ぶんか</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>い」5<ruby>課<rt>か</rt></ruby>（CEFR B1 / JLPT N3）· Videos, audio and quizzes</p>
+          <div class="acts"><a class="btn" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv" data-k="culture-lesson">レッスンを<ruby>見<rt>み</rt></ruby>る</a></div>
         </div>
       </article>
     </div>
   </section>
 
   <section id="pdf">
-    <h2><i></i>PDF教材（海外の方向け・英語つき）</h2>
+    <h2><i></i><span class="ht">PDF<ruby>教材<rt>きょうざい</rt></ruby>（<ruby>海外<rt>かいがい</rt></ruby>の<ruby>方<rt>かた</rt></ruby><ruby>向<rt>む</rt></ruby>け・<ruby>英語<rt>えいご</rt></ruby>つき）</span></h2>
     <a class="sale" href="https://japaneseculture.gumroad.com/l/abuje" data-k="sale-banner" data-until="2026-12-31T23:59:59+09:00">
-      <b>🎁 発売記念セール：PDF教材が30%オフ（12/31まで）</b><span>コード <b style="display:inline">LAUNCH30</b> をお会計で入力 · Use code LAUNCH30 for 30% off new PDFs until Dec 31</span>
+      <b>🎁 <ruby>発売<rt>はつばい</rt></ruby><ruby>記念<rt>きねん</rt></ruby>セール：PDF<ruby>教材<rt>きょうざい</rt></ruby>が30%オフ（12/31まで）</b><span>コード <b style="display:inline">LAUNCH30</b> をお<ruby>会計<rt>かいけい</rt></ruby>で<ruby>入力<rt>にゅうりょく</rt></ruby> · Use code LAUNCH30 for 30% off new PDFs until Dec 31</span>
     </a>
-    <p class="lead">ダウンロードしてすぐ使えるPDF。Printable PDFs on Gumroad.</p>
+    <p class="lead">ダウンロードしてすぐ<ruby>使<rt>つか</rt></ruby>えるPDF。Printable PDFs on Gumroad.</p>
     <div class="grid">
       <article class="p">
         <a class="th" href="https://japaneseculture.gumroad.com/l/tvaqqy" data-k="gum-bundle-img" aria-label="3冊セットのページを開く">
           <img src="https://public-files.gumroad.com/x5628yhjdtyetbt05xe0749a2g1v" alt="Japanese PDF Bundle：旅行・マンガ・介護の3冊セット" loading="lazy">
-          <span class="ph"><span class="ic">📦</span><span class="t">3冊セット</span></span>
+          <span class="ph"><span class="ic">📦</span><span class="t">3<ruby>冊<rt>さつ</rt></ruby>セット</span></span>
         </a>
         <div class="bd">
           <div class="tags"><em class="tag">$15</em></div>
-          <h3>📦 3冊セット（旅行・マンガ・介護）</h3>
-          <p>別々に買うより$4おトク · All 3 PDFs, save $4</p>
-          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/tvaqqy" data-k="gum-bundle">見る・買う $15</a></div>
+          <h3>📦 3<ruby>冊<rt>さつ</rt></ruby>セット（<ruby>旅行<rt>りょこう</rt></ruby>・マンガ・<ruby>介護<rt>かいご</rt></ruby>）</h3>
+          <p><ruby>別々<rt>べつべつ</rt></ruby>に<ruby>買<rt>か</rt></ruby>うより$4おトク · All 3 PDFs, save $4</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/tvaqqy" data-k="gum-bundle"><ruby>見<rt>み</rt></ruby>る・<ruby>買<rt>か</rt></ruby>う $15</a></div>
         </div>
       </article>
       <article class="p">
@@ -334,8 +356,8 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
         <div class="bd">
           <div class="tags"><em class="tag">$6</em></div>
           <h3>✈️ Japanese You'll Really Use in Japan</h3>
-          <p>旅行で絶対に使う日本語・8つの場面（初級・ローマ字と英語つき）</p>
-          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/abuje" data-k="gum-travel">見る・買う $6</a></div>
+          <p><ruby>旅行<rt>りょこう</rt></ruby>で<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>日本語<rt>にほんご</rt></ruby>・8つの<ruby>場面<rt>ばめん</rt></ruby>（<ruby>初級<rt>しょきゅう</rt></ruby>・ローマ<ruby>字<rt>じ</rt></ruby>と<ruby>英語<rt>えいご</rt></ruby>つき）</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/abuje" data-k="gum-travel"><ruby>見<rt>み</rt></ruby>る・<ruby>買<rt>か</rt></ruby>う $6</a></div>
         </div>
       </article>
       <article class="p">
@@ -346,8 +368,8 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
         <div class="bd">
           <div class="tags"><em class="tag">$8</em></div>
           <h3>💬 Understand the Japanese in Manga &amp; Anime</h3>
-          <p>マンガの日本語・8レッスン（JLPT N4〜N3）</p>
-          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/dzpatp" data-k="gum-manga">見る・買う $8</a></div>
+          <p>マンガの<ruby>日本語<rt>にほんご</rt></ruby>・8レッスン（JLPT N4〜N3）</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/dzpatp" data-k="gum-manga"><ruby>見<rt>み</rt></ruby>る・<ruby>買<rt>か</rt></ruby>う $8</a></div>
         </div>
       </article>
       <article class="p">
@@ -358,136 +380,136 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
         <div class="bd">
           <div class="tags"><em class="tag">$5</em></div>
           <h3>📝 Kaigo Japanese Practice Tests 1 &amp; 2</h3>
-          <p>介護の日本語 模擬テスト2回分（解答・解説つき）</p>
-          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo">見る・買う $5</a></div>
+          <p><ruby>介護<rt>かいご</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby> <ruby>模擬<rt>もぎ</rt></ruby>テスト2<ruby>回分<rt>かいぶん</rt></ruby>（<ruby>解答<rt>かいとう</rt></ruby>・<ruby>解説<rt>かいせつ</rt></ruby>つき）</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo"><ruby>見<rt>み</rt></ruby>る・<ruby>買<rt>か</rt></ruby>う $5</a></div>
         </div>
       </article>
     </div>
   </section>
 
   <section id="school">
-    <h2><i></i>学校・先生向け教科書／子ども向け</h2>
+    <h2><i></i><span class="ht"><ruby>学校<rt>がっこう</rt></ruby>・<ruby>先生<rt>せんせい</rt></ruby><ruby>向<rt>む</rt></ruby>け<ruby>教科書<rt>きょうかしょ</rt></ruby>／<ruby>子<rt>こ</rt></ruby>ども<ruby>向<rt>む</rt></ruby>け</span></h2>
     <div class="grid">
       <article class="p" data-desc="CEFR B1 / JLPT N3・5課・全問解答つき・無料の教師用手引き · School edition with free Teacher's Guide（紙の本 ¥1,800）">
         <button class="th" type="button" data-gal="media/links/school-p6.jpg|media/links/school.jpg|media/links/school-p10.jpg" aria-label="日本語で学ぶ 文化の違い 学校版の中を見る">
-          <img src="media/links/school-p6.jpg" alt="日本語で学ぶ 文化の違い 学校版の中のページ" loading="lazy" width="900" height="1165"><span class="peek">👀 中を見る</span>
+          <img src="media/links/school-p6.jpg" alt="日本語で学ぶ 文化の違い 学校版の中のページ" loading="lazy" width="900" height="1165"><span class="peek">👀 <ruby>中<rt>なか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</span>
         </button>
         <div class="bd">
-          <div class="tags"><em class="tag free">発売中 On sale</em><em class="tag plain">紙の本 ¥1,800</em></div>
-          <h3>日本語で学ぶ 文化の違い 学校版</h3>
-          <p>CEFR B1 / JLPT N3・5課・全問解答つき・無料の教師用手引き · School edition with free Teacher's Guide</p>
-          <div class="acts"><a class="btn" href="https://www.amazon.co.jp/dp/B0HT2KL9PG" data-k="school-jp">Amazon.co.jp</a><a class="btn alt" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv" data-k="school-trial">無料レッスンで中身をためす</a></div>
+          <div class="tags"><em class="tag free"><ruby>発売中<rt>はつばいちゅう</rt></ruby> On sale</em><em class="tag plain"><ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby> ¥1,800</em></div>
+          <h3><ruby>日本語<rt>にほんご</rt></ruby>で<ruby>学<rt>まな</rt></ruby>ぶ <ruby>文化<rt>ぶんか</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>い <ruby>学校版<rt>がっこうばん</rt></ruby></h3>
+          <p>CEFR B1 / JLPT N3・5<ruby>課<rt>か</rt></ruby>・<ruby>全問<rt>ぜんもん</rt></ruby><ruby>解答<rt>かいとう</rt></ruby>つき・<ruby>無料<rt>むりょう</rt></ruby>の<ruby>教師用<rt>きょうしよう</rt></ruby><ruby>手引<rt>てび</rt></ruby>き · School edition with free Teacher's Guide</p>
+          <div class="acts"><a class="btn" href="https://www.amazon.co.jp/dp/B0HT2KL9PG" data-k="school-jp">Amazon.co.jp</a><a class="btn alt" href="https://claude.ai/artifact/XHZzWjTApSweQG5uTJkBYv" data-k="school-trial"><ruby>無料<rt>むりょう</rt></ruby>レッスンで<ruby>中身<rt>なかみ</rt></ruby>をためす</a></div>
         </div>
       </article>
       <article class="p" data-desc="日本語を学ぶ小・中学生（9〜15歳）向け · Workbook for kids learning Japanese（Kindle ¥750）">
         <button class="th" type="button" data-gal="https://public-files.gumroad.com/qucg8ypu4n0j9rwgit59hdsot3jz|https://public-files.gumroad.com/l1hp3gpuvq711kz6mn63219fglrt|https://public-files.gumroad.com/lfuwvxerly3jsd3u9jzx689dkl5m" aria-label="ココとピピの にほんご大ぼうけんの見本を見る">
-          <img src="https://public-files.gumroad.com/qucg8ypu4n0j9rwgit59hdsot3jz" alt="ココとピピの にほんご大ぼうけん Vol.1" loading="lazy"><span class="peek">👀 見本を見る</span>
-          <span class="ph" style="--pc:#e8a317"><span class="ic">🐣</span><span class="t">ココとピピの にほんご大ぼうけん</span></span>
+          <img src="https://public-files.gumroad.com/qucg8ypu4n0j9rwgit59hdsot3jz" alt="ココとピピの にほんご大ぼうけん Vol.1" loading="lazy"><span class="peek">👀 <ruby>見本<rt>みほん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</span>
+          <span class="ph" style="--pc:#e8a317"><span class="ic">🐣</span><span class="t">ココとピピの にほんご<ruby>大<rt>だい</rt></ruby>ぼうけん</span></span>
         </button>
         <div class="bd">
           <div class="tags"><em class="tag plain">Kindle ¥750</em><em class="tag plain">PDF $5〜</em></div>
-          <h3>ココとピピの にほんご大ぼうけん ワークブック Vol.1</h3>
-          <p>日本語を学ぶ小・中学生（9〜15歳）向け · Workbook for kids learning Japanese</p>
+          <h3>ココとピピの にほんご<ruby>大<rt>だい</rt></ruby>ぼうけん ワークブック Vol.1</h3>
+          <p><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ<ruby>小<rt>しょう</rt></ruby>・<ruby>中学生<rt>ちゅうがくせい</rt></ruby>（9〜15<ruby>歳<rt>さい</rt></ruby>）<ruby>向<rt>む</rt></ruby>け · Workbook for kids learning Japanese</p>
           <div class="acts">
             <a class="btn" href="https://www.amazon.co.jp/dp/B0HPG2QPZ9" data-k="kids-jp">Amazon.co.jp</a>
-            <a class="btn alt" href="https://japaneseculture.gumroad.com/l/flxfcl" data-k="gum-kids-vol1">PDF版 $5</a>
-            <a class="btn alt" href="https://japaneseculture.gumroad.com/l/tcoxee" data-k="gum-kids-all">全課版（第14〜29課）PDF $10</a>
-            <a class="btn alt" href="https://japaneseculture.gumroad.com/l/wfqhlo" data-k="gum-kids-free">無料サンプル（第14課）</a>
+            <a class="btn alt" href="https://japaneseculture.gumroad.com/l/flxfcl" data-k="gum-kids-vol1">PDF<ruby>版<rt>ばん</rt></ruby> $5</a>
+            <a class="btn alt" href="https://japaneseculture.gumroad.com/l/tcoxee" data-k="gum-kids-all"><ruby>全課版<rt>ぜんかばん</rt></ruby>（<ruby>第<rt>だい</rt></ruby>14〜29<ruby>課<rt>か</rt></ruby>）PDF $10</a>
+            <a class="btn alt" href="https://japaneseculture.gumroad.com/l/wfqhlo" data-k="gum-kids-free"><ruby>無料<rt>むりょう</rt></ruby>サンプル（<ruby>第<rt>だい</rt></ruby>14<ruby>課<rt>か</rt></ruby>）</a>
           </div>
         </div>
       </article>
       <article class="p">
         <a class="th tile" href="https://japaneseculture.gumroad.com/l/snwgr" data-k="gum-baseball-img" style="--pc:#3a5a8c" aria-label="日本の野球のページを開く">
-          <span class="ph"><span class="ic">⚾</span><span class="t">日本文化テーマ教材<br>日本の野球</span><span class="s">JLPT N4 読解・語彙・文型</span></span>
+          <span class="ph"><span class="ic">⚾</span><span class="t"><ruby>日本<rt>にほん</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>テーマ<ruby>教材<rt>きょうざい</rt></ruby><br><ruby>日本<rt>にほん</rt></ruby>の<ruby>野球<rt>やきゅう</rt></ruby></span><span class="s">JLPT N4 <ruby>読解<rt>どっかい</rt></ruby>・<ruby>語彙<rt>ごい</rt></ruby>・<ruby>文型<rt>ぶんけい</rt></ruby></span></span>
         </a>
         <div class="bd">
           <div class="tags"><em class="tag">¥500</em></div>
-          <h3>日本文化テーマ教材：日本の野球（N4）</h3>
-          <p>読解・語彙・文型を1テーマで · Japanese baseball culture reader for JLPT N4 (PDF)</p>
-          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/snwgr" data-k="gum-baseball">見る・買う ¥500</a></div>
+          <h3><ruby>日本<rt>にほん</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>テーマ<ruby>教材<rt>きょうざい</rt></ruby>：<ruby>日本<rt>にほん</rt></ruby>の<ruby>野球<rt>やきゅう</rt></ruby>（N4）</h3>
+          <p><ruby>読解<rt>どっかい</rt></ruby>・<ruby>語彙<rt>ごい</rt></ruby>・<ruby>文型<rt>ぶんけい</rt></ruby>を1テーマで · Japanese baseball culture reader for JLPT N4 (PDF)</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/snwgr" data-k="gum-baseball"><ruby>見<rt>み</rt></ruby>る・<ruby>買<rt>か</rt></ruby>う ¥500</a></div>
         </div>
       </article>
     </div>
   </section>
 
   <section id="work">
-    <h2><i></i>仕事の日本語・介護</h2>
+    <h2><i></i><span class="ht"><ruby>仕事<rt>しごと</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby>・<ruby>介護<rt>かいご</rt></ruby></span></h2>
     <div class="grid">
       <article class="p">
         <a class="th tile" href="kaigo-free5.html" data-k="kaigo-free5-img" style="--pc:#2e7d5b" aria-label="介護福祉士 無料5問を開く">
-          <span class="ph"><span class="ic">✅</span><span class="t">介護福祉士<br>5問でたしかめよう</span><span class="s">無料・ふりがなつき</span></span>
+          <span class="ph"><span class="ic">✅</span><span class="t"><ruby>介護福祉士<rt>かいごふくしし</rt></ruby><br>5<ruby>問<rt>もん</rt></ruby>でたしかめよう</span><span class="s"><ruby>無料<rt>むりょう</rt></ruby>・ふりがなつき</span></span>
         </a>
         <div class="bd">
-          <div class="tags"><em class="tag free">無料</em></div>
-          <h3>【無料】介護福祉士 5問でたしかめよう</h3>
-          <p>1月31日の試験に向けて、本番と同じ5択・ふりがな・やさしい解説つき · Free 5 practice questions</p>
-          <div class="acts"><a class="btn" href="kaigo-free5.html" data-k="kaigo-free5">5問をとく</a></div>
+          <div class="tags"><em class="tag free"><ruby>無料<rt>むりょう</rt></ruby></em></div>
+          <h3>【<ruby>無料<rt>むりょう</rt></ruby>】<ruby>介護福祉士<rt>かいごふくしし</rt></ruby> 5<ruby>問<rt>もん</rt></ruby>でたしかめよう</h3>
+          <p>1<ruby>月<rt>がつ</rt></ruby>31<ruby>日<rt>にち</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>本番<rt>ほんばん</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ5<ruby>択<rt>たく</rt></ruby>・ふりがな・やさしい<ruby>解説<rt>かいせつ</rt></ruby>つき · Free 5 practice questions</p>
+          <div class="acts"><a class="btn" href="kaigo-free5.html" data-k="kaigo-free5">5<ruby>問<rt>もん</rt></ruby>をとく</a></div>
         </div>
       </article>
       <article class="p">
         <a class="th tile" href="https://japaneseculture.gumroad.com/l/qenmv" data-k="gum-kaigofukushi-img" style="--pc:#d9462f" aria-label="介護福祉士国家試験対策教材のページを開く">
-          <span class="ph"><span class="ic">📘</span><span class="t">外国人のための<br>介護福祉士国家試験対策</span><span class="s">PDF教材</span></span>
+          <span class="ph"><span class="ic">📘</span><span class="t"><ruby>外国人<rt>がいこくじん</rt></ruby>のための<br><ruby>介護福祉士<rt>かいごふくしし</rt></ruby><ruby>国家<rt>こっか</rt></ruby><ruby>試験<rt>しけん</rt></ruby><ruby>対策<rt>たいさく</rt></ruby></span><span class="s">PDF<ruby>教材<rt>きょうざい</rt></ruby></span></span>
         </a>
         <div class="bd">
           <div class="tags"><em class="tag">¥1,980</em></div>
-          <h3>外国人のための介護福祉士国家試験対策教材（PDF）</h3>
-          <p>介護福祉士の国家試験をめざす外国人スタッフに · Exam prep for the Japanese Certified Care Worker exam</p>
-          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/qenmv" data-k="gum-kaigofukushi">見る・買う ¥1,980</a></div>
+          <h3><ruby>外国人<rt>がいこくじん</rt></ruby>のための<ruby>介護福祉士<rt>かいごふくしし</rt></ruby><ruby>国家<rt>こっか</rt></ruby><ruby>試験<rt>しけん</rt></ruby><ruby>対策<rt>たいさく</rt></ruby><ruby>教材<rt>きょうざい</rt></ruby>（PDF）</h3>
+          <p><ruby>介護福祉士<rt>かいごふくしし</rt></ruby>の<ruby>国家<rt>こっか</rt></ruby><ruby>試験<rt>しけん</rt></ruby>をめざす<ruby>外国人<rt>がいこくじん</rt></ruby>スタッフに · Exam prep for the Japanese Certified Care Worker exam</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/qenmv" data-k="gum-kaigofukushi"><ruby>見<rt>み</rt></ruby>る・<ruby>買<rt>か</rt></ruby>う ¥1,980</a></div>
         </div>
       </article>
       <article class="p">
         <a class="th" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo-work-img" aria-label="介護の日本語 模擬テストのページを開く">
           <img src="https://public-files.gumroad.com/azxce59nlcuwbzo68q4upezu0fe5" alt="介護の日本語 模擬テスト2回分" loading="lazy">
-          <span class="ph"><span class="ic">📝</span><span class="t">介護の日本語 模擬テスト</span></span>
+          <span class="ph"><span class="ic">📝</span><span class="t"><ruby>介護<rt>かいご</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby> <ruby>模擬<rt>もぎ</rt></ruby>テスト</span></span>
         </a>
         <div class="bd">
           <div class="tags"><em class="tag">$5</em></div>
-          <h3>介護の日本語 模擬テスト2回分（PDF）</h3>
-          <p>解答・解説つき · Kaigo Japanese practice tests with answers</p>
-          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo-work">見る・買う $5</a></div>
+          <h3><ruby>介護<rt>かいご</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby> <ruby>模擬<rt>もぎ</rt></ruby>テスト2<ruby>回分<rt>かいぶん</rt></ruby>（PDF）</h3>
+          <p><ruby>解答<rt>かいとう</rt></ruby>・<ruby>解説<rt>かいせつ</rt></ruby>つき · Kaigo Japanese practice tests with answers</p>
+          <div class="acts"><a class="btn" href="https://japaneseculture.gumroad.com/l/asedlq" data-k="gum-kaigo-work"><ruby>見<rt>み</rt></ruby>る・<ruby>買<rt>か</rt></ruby>う $5</a></div>
         </div>
       </article>
       <article class="p">
         <a class="th tile" href="kaigo-facility.html" data-k="kaigo-facility-img" style="--pc:#1c2f4e" aria-label="施設向け10名セットを開く">
-          <span class="ph"><span class="ic">🏥</span><span class="t">施設向け<br>介護福祉士試験対策 10名セット</span><span class="s">請求書払い対応</span></span>
+          <span class="ph"><span class="ic">🏥</span><span class="t"><ruby>施設<rt>しせつ</rt></ruby><ruby>向<rt>む</rt></ruby>け<br><ruby>介護福祉士<rt>かいごふくしし</rt></ruby><ruby>試験<rt>しけん</rt></ruby><ruby>対策<rt>たいさく</rt></ruby> 10<ruby>名<rt>めい</rt></ruby>セット</span><span class="s"><ruby>請求書<rt>せいきゅうしょ</rt></ruby><ruby>払<rt>ばら</rt></ruby>い<ruby>対応<rt>たいおう</rt></ruby></span></span>
         </a>
         <div class="bd">
           <div class="tags"><em class="tag">¥14,800</em></div>
-          <h3>【施設向け】介護福祉士試験対策 10名セット</h3>
-          <p>外国人職員10名分の対策教材。請求書払い対応 · For care facilities, 10 staff</p>
-          <div class="acts"><a class="btn" href="kaigo-facility.html" data-k="kaigo-facility">くわしく見る</a></div>
+          <h3>【<ruby>施設<rt>しせつ</rt></ruby><ruby>向<rt>む</rt></ruby>け】<ruby>介護福祉士<rt>かいごふくしし</rt></ruby><ruby>試験<rt>しけん</rt></ruby><ruby>対策<rt>たいさく</rt></ruby> 10<ruby>名<rt>めい</rt></ruby>セット</h3>
+          <p><ruby>外国人<rt>がいこくじん</rt></ruby><ruby>職員<rt>しょくいん</rt></ruby>10<ruby>名分<rt>めいぶん</rt></ruby>の<ruby>対策<rt>たいさく</rt></ruby><ruby>教材<rt>きょうざい</rt></ruby>。<ruby>請求書<rt>せいきゅうしょ</rt></ruby><ruby>払<rt>ばら</rt></ruby>い<ruby>対応<rt>たいおう</rt></ruby> · For care facilities, 10 staff</p>
+          <div class="acts"><a class="btn" href="kaigo-facility.html" data-k="kaigo-facility">くわしく<ruby>見<rt>み</rt></ruby>る</a></div>
         </div>
       </article>
       <article class="p">
         <a class="th" href="https://note.com/nihongomichi/n/n4539a7124407" data-k="biz-img" aria-label="ビジネス日本語ワークブックの説明を開く">
           <img src="https://assets.st-note.com/production/uploads/images/341934940/rectangle_large_type_2_df4991652f4a9ddcb847b5eb4492e0ba.png?fit=bounds&amp;quality=85&amp;width=1280" alt="会議とメールのビジネス日本語ワークブック" loading="lazy">
-          <span class="ph"><span class="ic">💼</span><span class="t">ビジネス日本語ワークブック</span></span>
+          <span class="ph"><span class="ic">💼</span><span class="t">ビジネス<ruby>日本語<rt>にほんご</rt></ruby>ワークブック</span></span>
         </a>
         <div class="bd">
           <div class="tags"><em class="tag">¥980</em></div>
-          <h3>ビジネス日本語ワークブック（PDF・6課・24ページ）</h3>
-          <p>外国人スタッフと働く職場に · Business Japanese workbook, instant PDF download</p>
-          <div class="acts"><a class="btn" href="https://buy.stripe.com/5kQaEX93ofMIb5G2ULaMU05" data-k="biz-stripe">購入する ¥980</a><a class="btn alt" href="https://note.com/nihongomichi/n/n4539a7124407" data-k="biz-note">noteで購入</a></div>
+          <h3>ビジネス<ruby>日本語<rt>にほんご</rt></ruby>ワークブック（PDF・6<ruby>課<rt>か</rt></ruby>・24ページ）</h3>
+          <p><ruby>外国人<rt>がいこくじん</rt></ruby>スタッフと<ruby>働<rt>はたら</rt></ruby>く<ruby>職場<rt>しょくば</rt></ruby>に · Business Japanese workbook, instant PDF download</p>
+          <div class="acts"><a class="btn" href="https://buy.stripe.com/5kQaEX93ofMIb5G2ULaMU05" data-k="biz-stripe"><ruby>購入<rt>こうにゅう</rt></ruby>する ¥980</a><a class="btn alt" href="https://note.com/nihongomichi/n/n4539a7124407" data-k="biz-note">noteで<ruby>購入<rt>こうにゅう</rt></ruby></a></div>
         </div>
       </article>
     </div>
   </section>
 
   <section id="games">
-    <h2><i></i>ゲームで楽しむ <small>Games</small></h2>
-    <p class="lead">パソコンのブラウザで遊べるゲーム。写真を押すとBOOTHのページが開きます。· Browser games on BOOTH.</p>
+    <h2><i></i><span class="ht">ゲームで<ruby>楽<rt>たの</rt></ruby>しむ</span> <small>Games</small></h2>
+    <p class="lead">パソコンのブラウザで<ruby>遊<rt>あそ</rt></ruby>べるゲーム。<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>押<rt>お</rt></ruby>すとBOOTHのページが<ruby>開<rt>ひら</rt></ruby>きます。· Browser games on BOOTH.</p>
     <div class="grid g4">
       <article class="p">
         <a class="th wide cover" href="https://nihongomichi.booth.pm/items/9348107" data-k="booth-kotoba"><img src="media/links/game-kotoba-quest.jpg" alt="Kotoba Quest ことばクエスト" loading="lazy" width="800" height="420"></a>
-        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3>Kotoba Quest</h3><p>会話から広がる作文アドベンチャー</p></div>
+        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3>Kotoba Quest</h3><p><ruby>会話<rt>かいわ</rt></ruby>から<ruby>広<rt>ひろ</rt></ruby>がる<ruby>作文<rt>さくぶん</rt></ruby>アドベンチャー</p></div>
       </article>
       <article class="p">
         <a class="th wide cover" href="https://nihongomichi.booth.pm/items/9348375" data-k="booth-ito"><img src="media/links/game-ito-tsumugu.jpg" alt="糸をつむぐ未来" loading="lazy" width="800" height="420"></a>
-        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3>糸をつむぐ未来</h3><p>物語ゲーム</p></div>
+        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3><ruby>糸<rt>いと</rt></ruby>をつむぐ<ruby>未来<rt>みらい</rt></ruby></h3><p><ruby>物語<rt>ものがたり</rt></ruby>ゲーム</p></div>
       </article>
       <article class="p">
         <a class="th wide cover" href="https://nihongomichi.booth.pm/items/9348551" data-k="booth-bento"><img src="media/links/game-hokkori-bento.jpg" alt="ほっこりお弁当日和" loading="lazy" width="800" height="420"></a>
-        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3>ほっこりお弁当日和</h3><p>お弁当づくりのほっこりゲーム</p></div>
+        <div class="bd"><div class="tags"><em class="tag">¥500</em></div><h3>ほっこりお<ruby>弁当<rt>べんとう</rt></ruby><ruby>日和<rt>びより</rt></ruby></h3><p>お<ruby>弁当<rt>べんとう</rt></ruby>づくりのほっこりゲーム</p></div>
       </article>
       <article class="p">
         <a class="th wide cover" href="https://nihongomichi.booth.pm/items/9348535" data-k="booth-canyon"><img src="media/links/game-canyon-drift.jpg" alt="Canyon Drift Rush" loading="lazy" width="800" height="420"></a>
@@ -495,41 +517,41 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
       </article>
     </div>
     <a class="c shop" href="https://nihongomichi.booth.pm/" data-k="booth">
-      <b>🎮 BOOTHショップ：ブラウザゲーム</b><span>物語ゲーム・ドライブゲーム・お弁当づくりなど、パソコンのブラウザで遊べるゲーム · Browser games on BOOTH</span>
+      <b>🎮 BOOTHショップ：ブラウザゲーム</b><span><ruby>物語<rt>ものがたり</rt></ruby>ゲーム・ドライブゲーム・お<ruby>弁当<rt>べんとう</rt></ruby>づくりなど、パソコンのブラウザで<ruby>遊<rt>あそ</rt></ruby>べるゲーム · Browser games on BOOTH</span>
     </a>
   </section>
 
   <section id="teacher">
-    <h2><i></i>先生に直接たのむ <small>Work with the teacher</small></h2>
-    <p class="lead">指導歴20年の日本語教師が、Fiverr（安全な決済）で受け付けています。· Order safely on Fiverr.</p>
+    <h2><i></i><span class="ht"><ruby>先生<rt>せんせい</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby>たのむ</span> <small>Work with the teacher</small></h2>
+    <p class="lead"><ruby>指導歴<rt>しどうれき</rt></ruby>20<ruby>年<rt>ねん</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby><ruby>教師<rt>きょうし</rt></ruby>が、Fiverr（<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>決済<rt>けっさい</rt></ruby>）で<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けています。· Order safely on Fiverr.</p>
     <div class="grid">
       <article class="p">
         <a class="th tile wide" href="https://www.fiverr.com/nihongomichi" data-k="fiverr-img" style="--pc:#2e7d5b" aria-label="オンラインレッスンのページを開く">
-          <span class="ph"><span class="ic">🎴</span><span class="t">オンラインレッスン</span><span class="s">子ども・初心者 · 30分 $10〜</span></span>
+          <span class="ph"><span class="ic">🎴</span><span class="t">オンラインレッスン</span><span class="s"><ruby>子<rt>こ</rt></ruby>ども・<ruby>初心者<rt>しょしんしゃ</rt></ruby> · 30分 $10〜</span></span>
         </a>
         <div class="bd">
           <div class="tags"><em class="tag">Fiverr</em></div>
-          <h3>オンラインレッスン（子ども・初心者）· Japanese lessons for kids &amp; beginners</h3>
-          <p>30分 $10〜・絵カードとゲームで楽しく · 30-min lessons from $10, picture cards and games</p>
-          <div class="acts"><a class="btn" href="https://www.fiverr.com/nihongomichi" data-k="fiverr">くわしく見る</a></div>
+          <h3>オンラインレッスン（<ruby>子<rt>こ</rt></ruby>ども・<ruby>初心者<rt>しょしんしゃ</rt></ruby>）· Japanese lessons for kids &amp; beginners</h3>
+          <p>30分 $10〜・<ruby>絵<rt>え</rt></ruby>カードとゲームで<ruby>楽<rt>たの</rt></ruby>しく · 30-min lessons from $10, picture cards and games</p>
+          <div class="acts"><a class="btn" href="https://www.fiverr.com/nihongomichi" data-k="fiverr">くわしく<ruby>見<rt>み</rt></ruby>る</a></div>
         </div>
       </article>
       <article class="p">
         <a class="th tile wide" href="https://www.fiverr.com/nihongomichi" data-k="fiverr-proof-img" style="--pc:#3a5a8c" aria-label="校正・翻訳・教材づくりのページを開く">
-          <span class="ph"><span class="ic">✍️</span><span class="t">校正・翻訳・教材づくり</span><span class="s">Proofreading &amp; custom workbooks</span></span>
+          <span class="ph"><span class="ic">✍️</span><span class="t"><ruby>校正<rt>こうせい</rt></ruby>・<ruby>翻訳<rt>ほんやく</rt></ruby>・<ruby>教材<rt>きょうざい</rt></ruby>づくり</span><span class="s">Proofreading &amp; custom workbooks</span></span>
         </a>
         <div class="bd">
           <div class="tags"><em class="tag">Fiverr</em></div>
-          <h3>日本語の校正・翻訳・教材づくり · Proofreading, translation &amp; custom workbooks</h3>
-          <p>英語→自然な日本語、ネイティブチェック、子ども向けひらがなワークブック · English→natural Japanese, native check, kids' workbooks</p>
-          <div class="acts"><a class="btn" href="https://www.fiverr.com/nihongomichi" data-k="fiverr-proof">くわしく見る</a></div>
+          <h3><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>校正<rt>こうせい</rt></ruby>・<ruby>翻訳<rt>ほんやく</rt></ruby>・<ruby>教材<rt>きょうざい</rt></ruby>づくり · Proofreading, translation &amp; custom workbooks</h3>
+          <p><ruby>英語<rt>えいご</rt></ruby>→<ruby>自然<rt>しぜん</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>、ネイティブチェック、<ruby>子<rt>こ</rt></ruby>ども<ruby>向<rt>む</rt></ruby>けひらがなワークブック · English→natural Japanese, native check, kids' workbooks</p>
+          <div class="acts"><a class="btn" href="https://www.fiverr.com/nihongomichi" data-k="fiverr-proof">くわしく<ruby>見<rt>み</rt></ruby>る</a></div>
         </div>
       </article>
     </div>
   </section>
 
   <section id="follow">
-    <h2><i></i>フォローする</h2>
+    <h2><i></i><span class="ht">フォローする</span></h2>
     <div class="acts" style="max-width:620px">
       <a class="btn alt" href="https://www.instagram.com/nihongo_michi00/">Instagram</a>
       <a class="btn alt" href="https://www.tiktok.com/@nihongomichi00">TikTok</a>
@@ -539,7 +561,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
   </section>
 </main>
 
-<footer>指導歴20年の日本語教師がつくる教材です。誇大な表現や、にせのレビューは使いません。<br>Made by a Japanese teacher with 20 years of experience. Honest descriptions only.<br><a href="tokushoho.html">特定商取引法に基づく表記</a><br><a href="https://www.jlptbooks.com/">Listed on JLPTBooks.com</a></footer>
+<footer><ruby>指導歴<rt>しどうれき</rt></ruby>20<ruby>年<rt>ねん</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby><ruby>教師<rt>きょうし</rt></ruby>がつくる<ruby>教材<rt>きょうざい</rt></ruby>です。<ruby>誇大<rt>こだい</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>や、にせのレビューは<ruby>使<rt>つか</rt></ruby>いません。<br>Made by a Japanese teacher with 20 years of experience. Honest descriptions only.<br><a class="contact" href="mailto:nihongomichi.support@gmail.com" data-k="contact">✉️ お<ruby>問<rt>と</rt></ruby>い<ruby>合<rt>あ</rt></ruby>わせ Contact：nihongomichi.support@gmail.com</a><br><a href="tokushoho.html">特定商取引法に基づく表記</a><br><a href="https://www.jlptbooks.com/">Listed on JLPTBooks.com</a></footer>
 
 <dialog id="vw" aria-label="教材の見本">
   <div class="vw">
@@ -560,6 +582,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
     img.addEventListener('error',bad); if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))bad();
   });
   /* look-inside viewer */
+  function plain(el){var c=el.cloneNode(true);c.querySelectorAll('rt').forEach(function(r){r.remove()});return c.textContent.trim();}
   var dlg=document.getElementById('vw'),S=document.getElementById('vw-s'),N=document.getElementById('vw-n');
   function count(){var w=S.clientWidth||1;var i=Math.round(S.scrollLeft/w)+1;N.textContent=i+' / '+S.children.length;}
   function go(d){S.scrollBy({left:d*S.clientWidth,behavior:'smooth'});}
@@ -568,10 +591,10 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
       var card=b.closest('.p'),h=card.querySelector('h3');
       var srcs=b.getAttribute('data-gal').split('|');
       if(!dlg.showModal){window.location.href=card.querySelector('.acts a').href;return;}
-      document.getElementById('vw-t').textContent=h?h.textContent:'';
+      document.getElementById('vw-t').textContent=h?plain(h):'';
       document.getElementById('vw-d').textContent=card.getAttribute('data-desc')||'';
       S.innerHTML='';
-      srcs.forEach(function(src,i){var im=new Image();im.src=src;im.alt=(h?h.textContent:'')+' '+(i+1);im.onerror=function(){im.remove();count();};S.appendChild(im);});
+      srcs.forEach(function(src,i){var im=new Image();im.src=src;im.alt=(h?plain(h):'')+' '+(i+1);im.onerror=function(){im.remove();count();};S.appendChild(im);});
       var A=document.getElementById('vw-a');A.innerHTML='';
       card.querySelectorAll('.acts a').forEach(function(a){var c=a.cloneNode(true);c.classList.toggle('alt',A.children.length>0);A.appendChild(c);});
       dlg.showModal();S.scrollLeft=0;count();
@@ -583,9 +606,23 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 30px;
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
   S.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
 })();
+
+/* added 2026-12-22: furigana ON/OFF (remembered) */
+(function(){var b=document.getElementById('furi'),r=document.documentElement;if(!b)return;function set(on){r.classList.toggle('nofuri',!on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'ふりがな ON':'ふりがな OFF';try{localStorage.setItem('nm_furi',on?'1':'0')}catch(e){}}
+var v=null;try{v=localStorage.getItem('nm_furi')}catch(e){}set(v!=='0');b.addEventListener('click',function(){set(r.classList.contains('nofuri'))});})();
+/* added 2026-12-22: search (hides cards that don't match; readings and English match too) */
+(function(){var q=document.getElementById('q'),nr=document.getElementById('noresult');if(!q)return;
+var items=[].slice.call(document.querySelectorAll('main .p, main a.c, main .sale'));
+items.forEach(function(el){el._t=((el.textContent||'')+' '+(el.getAttribute('data-desc')||'')).toLowerCase()});
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(el){var ok=!v||el._t.indexOf(v)>-1;el.classList.toggle('hide',!ok);if(ok)n++});
+document.querySelectorAll('main section').forEach(function(sec){var any=sec.querySelector('.p:not(.hide), a.c:not(.hide), .sale:not(.hide)');sec.classList.toggle('hide',!!v&&!any&&!sec.querySelector('.follow, .soc2'))});
+if(v){var first=document.querySelector('main section:not(.hide)');}
+nr.style.display=n?'none':'block'});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=document.querySelector('main section:not(.hide)');if(f)f.scrollIntoView({behavior:'smooth'})}});})();
 (function(){var GC='nihongomichi';function hit(p,e){try{var q=new URLSearchParams(location.search).get('from')||'';var u='https://'+GC+'.goatcounter.com/count?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(document.title)+(e?'&e=true':'')+'&r='+encodeURIComponent(q||document.referrer||'')+'&rnd='+Math.random().toString(36).slice(2);if(window.fetch)fetch(u,{mode:'no-cors',keepalive:true}).catch(function(){});else{new Image().src=u}}catch(x){}}
 hit('/links',false);
-document.addEventListener('click',function(ev){var a=ev.target.closest('a,button.th');if(!a||a.closest('nav.cats'))return;var k=a.getAttribute('data-k')||(a.matches('button')?'peek':(a.textContent||'').trim().slice(0,30));var b=a.closest('.p,.c');var h=b&&b.querySelector('h3,b');hit('click: '+(h?h.textContent.trim().slice(0,30)+' / ':'')+k,true);});})();
+document.addEventListener('click',function(ev){var a=ev.target.closest('a,button.th');if(!a||a.closest('nav.cats'))return;var k=a.getAttribute('data-k')||(a.matches('button')?'peek':(a.textContent||'').trim().slice(0,30));var b=a.closest('.p,.c');var h=b&&b.querySelector('h3,b');var ht='';if(h){var hc=h.cloneNode(true);hc.querySelectorAll('rt').forEach(function(r){r.remove()});ht=hc.textContent.trim().slice(0,30)+' / ';}hit('click: '+ht+k,true);});})();
 </script>
 </body>
 </html>
