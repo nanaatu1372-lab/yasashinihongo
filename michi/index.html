@@ -5137,10 +5137,6 @@ function viewKaigo(){
 
 // ===== Nihongo Michi について (mission & honesty rules) =====
 function viewAbout(){
- const cmp=[
-  ['🚃','電車{でんしゃ}の 中{なか}で 電話{でんわ}を しない','日本{にほん}では まわりの 人{ひと}の 静{しず}けさを 大切{たいせつ}に します。','On trains in Japan people keep quiet for others. In many countries a phone call on the bus is normal. What is polite where you live?'],
-  ['⏰','時間{じかん}を 守{まも}る','日本{にほん}では、相手{あいて}の 時間{じかん}を 大切{たいせつ}に する ことだと 考{かんが}えます。','Being on time means respecting the other person’s time. Some cultures value flexible time to put relationships first. Both have reasons.'],
-  ['🙇','「すみません」','あやまる ときだけで なく、お礼{れい}や 声{こえ}かけにも 使{つか}います。','“Sumimasen” is not only “sorry”: it also says “thank you” and “excuse me”. Which word does that job in your language?']];
  setMain(`<article class="stack about"><header class="stack" style="gap:6px"><span class="eyebrow">About · Nihongo Michi について</span>
  </header>
 
@@ -5153,22 +5149,12 @@ function viewAbout(){
   <li><b>無料サンプル</b>：教材のサンプルを無料で試せます。</li>
   <li><b>教材を選ぶ</b>：レベルに合ったテキストとノートを選んで、続けて勉強できます。</li>
   </ol>
-  <p style="margin:0;color:var(--muted)">Start with the free level test to find your JLPT level (N5–N1). Practice kanji, vocabulary, grammar, reading, and listening with quizzes. Save words in your own wordbook and review them before you forget. Try a free sample, then choose the workbook that fits your level. No sign-up needed.</p></section>
+  <p style="margin:0;color:var(--muted)">Start with the free level test to find your JLPT level (N5–N1). Practice kanji, vocabulary, grammar, reading, and listening with quizzes. Save words in your own wordbook and review them before you forget. Try a free sample, then choose the workbook that fits your level. No sign-up needed.</p>
+  <div class="row" style="gap:10px;flex-wrap:wrap"><a class="cta" href="https://japaneseculture.gumroad.com/l/wfqhlo" target="_blank" rel="noopener">無料サンプルを試す · Free sample</a><a class="cta" href="https://japaneseculture.gumroad.com/l/tcoxee" target="_blank" rel="noopener">教材を購入する · Buy the workbook</a><a class="cta ghost" href="https://www.amazon.co.jp/dp/B0HV5NZWXM?tag=naomi492202-22" target="_blank" rel="noopener sponsored">Amazonで見る</a></div>
+  <p style="margin:0;color:var(--muted)"><small>Amazonのリンクはアソシエイトリンクです。購入されると紹介料が入ることがあります。</small></p></section>
 
- <section class="stack" style="gap:10px"><h2 style="margin:0;font-size:1.25rem">🌏 くらべて 学{まな}ぶ · Learn by comparing</h2>
- <p style="margin:0">「日本{にほん}が 正{ただ}しい」では なく、「日本{にほん}では こう。あなたの 国{くに}では？」と くらべて 考{かんが}えます。</p>
- <p style="margin:0;color:var(--muted)"><small>We never say “Japan is right”. We ask: “This is how it works in Japan. How about where you live?”</small></p>
- <div class="kggrid">${cmp.map(c=>`<div class="kgw"><span style="font-size:1.6rem">${c[0]}</span><b>${c[1]}</b><span>${c[2]}</span><small style="color:var(--muted)">${esc(c[3])}</small></div>`).join('')}</div>
- <div class="row"><a class="cta ghost" href="#culture">文化{ぶんか}の ページへ · Culture</a><a class="cta ghost" href="#kaigo">介護{かいご}の 日本語{にほんご}</a></div></section>
 
- <section class="card stack" style="gap:8px"><h2 style="margin:0;font-size:1.25rem">💡 サイトの お金{かね}の しくみ · How the site is funded</h2>
- <p style="margin:0">広告{こうこく}は のせません。サイトは、講座{こうざ}や 教材{きょうざい}、法人{ほうじん}研修{けんしゅう}の 収入{しゅうにゅう}で 続{つづ}けて います。有料{ゆうりょう}の ものは、何{なに}が 入{はい}って いて いくらか を、買{か}う 前{まえ}に はっきり 書{か}きます。</p>
- <p style="margin:0;color:var(--muted)"><small>No ads. The site is funded by our courses, workbooks and training for organizations. For anything paid, we show exactly what you get and the price before you buy.</small></p>
- <div class="row"><a class="cta ghost" href="#plus">💼 講座{こうざ}・法人{ほうじん} · Courses &amp; business</a></div></section>
 
- <section class="stack" style="gap:8px"><h2 style="margin:0;font-size:1.25rem">✉️ まちがいの 報告{ほうこく}・ご意見{いけん} · Report a mistake</h2>
- <p style="margin:0">まちがいを 見{み}つけたら、Instagram の メッセージで 教{おし}えて ください。直{なお}した ことも お知{し}らせします。</p>
- <div class="row">${IGBTN}${shareBar('Nihongo Michi — free Japanese, culture and manners for everyone. No ads, no fake reviews.')}</div></section>
  </article>`);
 }
 
@@ -5213,25 +5199,16 @@ function plusCard(ctx){ // contextual next step
  return `<section class="card plus stack" style="gap:8px"><b style="font-size:1.05rem">🎓 ${t[0]}</b><small style="color:var(--muted)">${t[1]}</small>
  <div class="row" style="gap:8px">${mBtn(MONEY.udemy,'🎓 介護福祉士{かいごふくしし} 国試{こくし}対策{たいさく} (Udemy)','udbtn')}${gumBtns(ctx)}${MONEY.shop?mBtn(MONEY.shop,'📘 ワークブック'):''}${MONEY.lessons?mBtn(MONEY.lessons,'🗣 オンラインレッスン'):''}<a class="cta ghost" href="#plus">💼 講座{こうざ}・法人{ほうじん} · All options</a></div></section>`;}
 function viewPlus(){
- setMain(`<article class="stack plusp"><header class="stack" style="gap:6px"><span class="eyebrow">Nihongo Michi Plus</span><h1 style="margin:0">💼 講座{こうざ}・教材{きょうざい}・法人{ほうじん}サービス</h1>
- <p style="margin:0">このサイトは ずっと 無料{むりょう}です。講座{こうざ}や 教材{きょうざい}、法人{ほうじん}研修{けんしゅう}の 収益{しゅうえき}で 運営{うんえい}して います。</p>
- <p style="margin:0;color:var(--muted)">The site stays free forever. It is funded by the courses, workbooks and organization services below.</p><p style="margin:0;color:var(--muted)"><small>🔒 学習{がくしゅう}記録{きろく}は あなたの ブラウザの 中{なか}だけに 保存{ほぞん}されます。サイトを よくするため、ページの 表示{ひょうじ}回数{かいすう}だけを 数{かぞ}えます（GoatCounter。クッキーなし、名前{なまえ}や メールなど 個人{こじん}を 特定{とくてい}する 情報{じょうほう}は 集{あつ}めません）。<br>Your study records stay in your browser. We count page views only (GoatCounter: no cookies, no personal data).</small></p></header>
+ setMain(`<article class="stack plusp"><header class="stack" style="gap:6px"><span class="eyebrow">Nihongo Michi Plus</span><h1 style="margin:0">このサイトの使い方 · How to use this site</h1>
+  <p style="margin:0">まず無料レベルチェックで今のレベルを測り、クイズで練習し、マイ単語帳で復習します。教材の無料サンプルを試して、レベルに合ったテキストとノートを選んでください。</p>
+  <p style="margin:0;color:var(--muted)">Start with the free level test, practice with quizzes, and review with your own wordbook. Try a free sample, then choose the workbook and notebook that fit your level.</p></header>
 
  <section class="stack" style="gap:10px"><h2 style="margin:0">👤 学習者{がくしゅうしゃ}の 方{かた}へ · For learners</h2><div class="plusgrid">
   <div class="card stack"><span class="tag">ONLINE COURSE</span><b>🎓 外国人{がいこくじん}のための 介護福祉士{かいごふくしし} 国家試験{こっかしけん}対策{たいさく}</b><small>技能実習{ぎのうじっしゅう}・特定技能{とくていぎのう}・EPA の 方{かた}へ。ふりがな付{つ}き 動画{どうが}＋小{しょう}テスト＋課題{かだい}。<br>For care workers in Japan: furigana videos, quizzes and assignments.</small>${mBtn(MONEY.udemy,'Udemy で 見{み}る','udbtn')}</div>
   <div class="card stack"><span class="tag">PDF</span><b>📘 JLPT 弱点{じゃくてん}対策{たいさく} ワークブック</b><small>このサイトの 模試{もし}分析{ぶんせき}に 合{あ}わせた 印刷用{いんさつよう} ドリル。<br>Printable drills matched to the mock-test analysis.</small>${mBtn(MONEY.shop,'ショップ')}</div>
   <div class="card stack"><span class="tag">PDF · Gumroad</span><b>📄 すぐ 使{つか}える PDF 教材{きょうざい}</b><small style="color:#c41e3a"><b>🎁 12/31まで 30%オフ：コード LAUNCH30</b> · 30% off with code LAUNCH30 until Dec 31</small><small>旅行{りょこう}・マンガ・介護{かいご}の 日本語{にほんご}。英語{えいご}つき、ダウンロードして すぐ 使{つか}えます。<br>Printable PDFs with English: travel, manga and kaigo Japanese.</small><div class="row" style="gap:6px;flex-wrap:wrap">${mBtn(GUM.travel,'✈️ Travel $6')}${mBtn(GUM.manga,'💬 Manga $8')}${mBtn(GUM.kaigo,'📝 Kaigo $5')}${mBtn('https://japaneseculture.gumroad.com/l/tvaqqy','📦 3-pack $15')}${mBtn('https://japaneseculture.gumroad.com/l/jmxscj','🆓 Free sample')}</div></div>
   <div class="card stack"><span class="tag">AI · CUSTOM</span><b>🤖 AI診断{しんだん}＋あなた専用{せんよう}教材{きょうざい}</b><small>レベルチェックの結果から弱点を分析し、専用ワークブックと単語帳50語を作ります。単語帳はサイトの復習プログラムに連動します。<br>Personalized workbook + 50-word deck from your level-check diagnosis.</small><div class="row" style="gap:6px;flex-wrap:wrap"><a class="cta" href="#level">診断を受ける</a><a class="cta ghost" href="#words">📒 マイ単語帳</a><a class="cta ghost" href="sample-pack.html" target="_blank" rel="noopener">📄 サンプル教材</a></div><small>Standard $${CUSTOM.standard.price} · Premium $${CUSTOM.premium.price}</small></div>
-  <div class="card stack"><span class="tag">1 : 1</span><b>🗣 オンライン レッスン</b><small>会話{かいわ}・面接{めんせつ}・作文{さくぶん}・JLPT。経験{けいけん}20年{ねん}の 日本語{にほんご}教師{きょうし}。<br>Conversation, interview, essay and JLPT coaching.</small>${mBtn(MONEY.lessons,'予約{よやく}する')}</div>
  </div></section>
-
- <section class="stack" style="gap:10px"><h2 style="margin:0">🏢 法人{ほうじん}・団体{だんたい}の 方{かた}へ · For organizations</h2>
- <p style="margin:0">介護{かいご}施設{しせつ}、外国人{がいこくじん}を 雇用{こよう}する 企業{きぎょう}、登録{とうろく}支援{しえん}機関{きかん}、監理{かんり}団体{だんたい}、日本語{にほんご}学校{がっこう}向{む}け。</p><div class="plusgrid">
-  <div class="card stack"><b>👩‍⚕️ 外国人{がいこくじん}職員{しょくいん}の 日本語{にほんご}研修{けんしゅう}</b><small>介護{かいご}・現場{げんば}の 日本語{にほんご}、申{もう}し送{おく}り、記録{きろく}の 書{か}き方{かた}、国試{こくし}対策{たいさく}。オンライン／訪問{ほうもん}。<br>Workplace Japanese, handovers, care records, exam prep.</small></div>
-  <div class="card stack"><b>📊 サイトの 団体{だんたい}利用{りよう}</b><small>レベルチェック・JLPT模試{もし}を 研修{けんしゅう}に 使{つか}い、結果{けっか}を もとに 学習{がくしゅう}計画{けいかく}を 作成{さくせい}。<br>Use the level check and mock tests in your training, with study plans.</small></div>
-  <div class="card stack"><b>✏️ オリジナル 教材{きょうざい}・動画{どうが} 制作{せいさく}</b><small>職場{しょくば}の マニュアルを やさしい日本語{にほんご}・多言語{たげんご}に。<br>Easy-Japanese and multilingual versions of your manuals and videos.</small></div>
- </div>
- <div class="row">${mBtn(MONEY.contact,'📩 相談{そうだん}する（Instagram DM）','igbtn')}<small style="color:var(--muted)">料金{りょうきん}は 内容{ないよう}・人数{にんずう}に 合{あ}わせて お見積{みつ}もり します · Quote on request</small></div></section>
 
  <section class="stack" style="gap:10px"><h2 style="margin:0">💛 応援{おうえん}する · Support the site</h2>
  <div class="row"><a class="cta ytsub" href="${YTSUB}" target="_blank" rel="noopener">▶ チャンネル登録{とうろく}</a>${IGBTN}${MONEY.donate?mBtn(MONEY.donate,'☕ 寄付{きふ} · Donate'):''}${shareBar()}</div>
