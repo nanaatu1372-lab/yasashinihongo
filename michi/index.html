@@ -5137,14 +5137,6 @@ function viewKaigo(){
 
 // ===== Nihongo Michi について (mission & honesty rules) =====
 function viewAbout(){
- const promise=[
-  ['出典{しゅってん}を 書{か}きます','We cite our sources. When we summarize, we say what we summarized.'],
-  ['AIを 使{つか}った ことを 隠{かく}しません','We say when AI helped make something.'],
-  ['合格{ごうかく}や 結果{けっか}を 約束{やくそく}しません','We never promise a pass. Test results here are practice estimates, not official scores.'],
-  ['にせの レビューや あおる 表示{ひょうじ}を 使{つか}いません','No fake reviews, no fake countdowns, no “only 2 left”.'],
-  ['無料{むりょう}の 機能{きのう}は、あとから 有料{ゆうりょう}に しません','What is free today stays free.'],
-  ['個人{こじん}情報{じょうほう}を 集{あつ}めません','No sign-up and no ad trackers. Your progress stays in your own browser.'],
-  ['まちがいは すぐ 直{なお}します','If you find a mistake, tell us and we will fix it and say so.']];
  const cmp=[
   ['🚃','電車{でんしゃ}の 中{なか}で 電話{でんわ}を しない','日本{にほん}では まわりの 人{ひと}の 静{しず}けさを 大切{たいせつ}に します。','On trains in Japan people keep quiet for others. In many countries a phone call on the bus is normal. What is polite where you live?'],
   ['⏰','時間{じかん}を 守{まも}る','日本{にほん}では、相手{あいて}の 時間{じかん}を 大切{たいせつ}に する ことだと 考{かんが}えます。','Being on time means respecting the other person’s time. Some cultures value flexible time to put relationships first. Both have reasons.'],
@@ -5153,8 +5145,15 @@ function viewAbout(){
  </header>
 
 
- <section class="stack" style="gap:10px"><h2 style="margin:0;font-size:1.25rem">🤝 わたしたちの 約束{やくそく} · Our promises</h2>
- <ol class="promise">${promise.map(x=>`<li><b>${x[0]}</b><br><small style="color:var(--muted)">${esc(x[1])}</small></li>`).join('')}</ol></section>
+  <section class="stack" style="gap:10px"><h2 style="margin:0;font-size:1.25rem">このサイトの使い方 · How to use this site</h2>
+  <ol style="margin:0;padding-left:1.4em;line-height:1.8">
+  <li><b>無料レベルチェック</b>：まず今のレベルを測ります。JLPT N5〜N1の目安が分かります。</li>
+  <li><b>クイズで練習</b>：漢字・語彙・文法・読解・聞き取りを、レベルに合わせて練習できます。</li>
+  <li><b>マイ単語帳</b>：覚えたい言葉を保存して、忘れる前に復習できます。登録は不要です。</li>
+  <li><b>無料サンプル</b>：教材のサンプルを無料で試せます。</li>
+  <li><b>教材を選ぶ</b>：レベルに合ったテキストとノートを選んで、続けて勉強できます。</li>
+  </ol>
+  <p style="margin:0;color:var(--muted)">Start with the free level test to find your JLPT level (N5–N1). Practice kanji, vocabulary, grammar, reading, and listening with quizzes. Save words in your own wordbook and review them before you forget. Try a free sample, then choose the workbook that fits your level. No sign-up needed.</p></section>
 
  <section class="stack" style="gap:10px"><h2 style="margin:0;font-size:1.25rem">🌏 くらべて 学{まな}ぶ · Learn by comparing</h2>
  <p style="margin:0">「日本{にほん}が 正{ただ}しい」では なく、「日本{にほん}では こう。あなたの 国{くに}では？」と くらべて 考{かんが}えます。</p>
